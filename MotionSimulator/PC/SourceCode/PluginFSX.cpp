@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginFSX.h"
 
 CPluginFSX::CPluginFSX()
@@ -94,11 +94,11 @@ unsigned int CPluginFSX::ThreadFunction()
 					//if (_GetTimer(m_Timer) < gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) 
 					{
 						m_Geometry.m_Roll = m_MotionFilter.Do_LowPassFilter(0, -m_TelemetryData.PlaneRoll) + 128;//
-						if(m_TelemetryData.PlaneOnGround == 1.0) //ÀÌ·úÀüÀÏ ‹š
-							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
-						else //ÀÌ·úÈÄ
-							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
+						if(m_TelemetryData.PlaneOnGround == 1.0) //ì´ë¥™ì „ì¼ ë–„
+							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
+						else //ì´ë¥™í›„
+							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
 						//m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + m_MotionFilter.Do_HighPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 10000) + 128;
 						m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 
@@ -252,11 +252,11 @@ unsigned int CPluginFSX::ThreadFunction()
 					m_Geometry.m_EnginRPM = m_TelemetryData.EnginRPM;
 
 					m_Geometry.m_Roll = m_MotionFilter.Do_LowPassFilter(0, -m_TelemetryData.PlaneRoll) + 128;//
-					if (m_TelemetryData.PlaneOnGround == 1.0) //ÀÌ·úÀüÀÏ ‹š
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
-					else //ÀÌ·úÈÄ
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
-					m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90µµ ÀÏ¶§ ÃÖ´ë°¢µµ°¡ µÇµµ·Ï 90 * 1.4 = 128
+					if (m_TelemetryData.PlaneOnGround == 1.0) //ì´ë¥™ì „ì¼ ë–„
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
+					else //ì´ë¥™í›„
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
+					m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90ë„ ì¼ë•Œ ìµœëŒ€ê°ë„ê°€ ë˜ë„ë¡ 90 * 1.4 = 128
 																													   //m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + m_MotionFilter.Do_HighPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 10000) + 128;
 					m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 

@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 #include "afxwin.h"
 
 #include "SerialComm.h"
 
-// CDlgDebug ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CDlgDebug ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CDlgDebug : public CDialogEx
 {
 	DECLARE_DYNAMIC(CDlgDebug)
 
 public:
-	CDlgDebug(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CDlgDebug(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CDlgDebug();
 
 	void SendFrame(int Command);
@@ -18,13 +18,13 @@ public:
 	CSerialComm m_Serial;
 	BYTE m_Buffer[65536];
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DEBUG };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

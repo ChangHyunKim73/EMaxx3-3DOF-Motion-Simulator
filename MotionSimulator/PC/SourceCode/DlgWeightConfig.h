@@ -1,27 +1,27 @@
-#pragma once
+ï»¿#pragma once
 #include "MSControl/MSButton8.h"
 
-// CDlgWeightConfig ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CDlgWeightConfig ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CDlgWeightConfig : public CMSDialog
 {
 	DECLARE_DYNAMIC(CDlgWeightConfig)
 
 public:
-	CDlgWeightConfig(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CDlgWeightConfig(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CDlgWeightConfig();
 
 	int m_DOFno;
 	double m_WeightMinusFactor;
 	double m_WeightPlusFactor;
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_WEIGHT_CONFIG };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

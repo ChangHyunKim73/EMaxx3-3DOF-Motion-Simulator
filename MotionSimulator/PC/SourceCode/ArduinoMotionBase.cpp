@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "ArduinoMotionBase.h"
 
 
@@ -39,7 +39,7 @@ bool CArduinoMotionBase::InitialMotion()
 		SetScaleRange(m_MotionValue_Heave, 0, 255);
 		SetScaleRange(m_MotionValue_WindPower, 0, 255);
 
-		SetScaleRange(&m_AxisPosition[0], 0, 255);//220 //#1È£±âÀÇ +¸®¹ÌÆ®°¡ 255°¡ µÇ¾úÀ» ¶§ ³Ê¹« ¸¹ÀÌ ¿Ã¶ó°¡´Â ¹®Á¦·Î 220À¸·Î Á¦¾àÀ» °É¾î ³õÀ½
+		SetScaleRange(&m_AxisPosition[0], 0, 255);//220 //#1í˜¸ê¸°ì˜ +ë¦¬ë¯¸íŠ¸ê°€ 255ê°€ ë˜ì—ˆì„ ë•Œ ë„ˆë¬´ ë§ì´ ì˜¬ë¼ê°€ëŠ” ë¬¸ì œë¡œ 220ìœ¼ë¡œ ì œì•½ì„ ê±¸ì–´ ë†“ìŒ
 		SetScaleRange(&m_AxisPosition[1], 0, 255);
 		SetScaleRange(&m_AxisPosition[2], 0, 255);
 		SetScaleRange(&m_AxisPosition[3], 0, 127);
@@ -212,7 +212,7 @@ bool CArduinoMotionBase::SetPIDControlFactorAxis(int AxisNo, int UpDown, double 
 		m_nError = 99;
 		return false;
 	}
-	// °¢ Ãàº° PID°ªÀ» ¼³Á¤ÇÑ´Ù. (±âº»ÀûÀ¸·Ğ ÇÑ°³ÀÇ PID·Î 3ÃàÀ» ¸ğµÎ Á¦¾îÇÏÁö¸¸ °¢Ãàº° ¼³Á¤ÇÏ¸é °³º°Á¦¾î¸ğµå·Î ÀüÈ¯µÈ´Ù.)
+	// ê° ì¶•ë³„ PIDê°’ì„ ì„¤ì •í•œë‹¤. (ê¸°ë³¸ì ìœ¼ë¡  í•œê°œì˜ PIDë¡œ 3ì¶•ì„ ëª¨ë‘ ì œì–´í•˜ì§€ë§Œ ê°ì¶•ë³„ ì„¤ì •í•˜ë©´ ê°œë³„ì œì–´ëª¨ë“œë¡œ ì „í™˜ëœë‹¤.)
 	// {AxisNo-UP/DOWN 0~5} {0000} {0000} {0000}
 	// AxisNo : 0 ~ 2
 	// Up/Down: 0-UP, 1:DOWN
@@ -359,7 +359,7 @@ bool CArduinoMotionBase::SetMotionInitialPosition(double Roll, double Pitch, dou
 
 bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Heave, double WindPower)
 {
-	// idleÀ§Ä¡·Î ÀÌµ¿ ÈÄ Ã³À½ µ¥ÀÌÅÍ°¡ IdleÀ§Ä¡·ÎºÎÅÍ ¸Ö °æ¿ì ¸ğ¼ÇÀÇ Ãæ°İÀÌ Å©¹Ç·Î ÃµÃµÈ÷ ±× À§Ä¡±îÁö À§µ¿ÇÏµµ·Ï Ã³¸®ÇÑ´Ù.
+	// idleìœ„ì¹˜ë¡œ ì´ë™ í›„ ì²˜ìŒ ë°ì´í„°ê°€ Idleìœ„ì¹˜ë¡œë¶€í„° ë©€ ê²½ìš° ëª¨ì…˜ì˜ ì¶©ê²©ì´ í¬ë¯€ë¡œ ì²œì²œíˆ ê·¸ ìœ„ì¹˜ê¹Œì§€ ìœ„ë™í•˜ë„ë¡ ì²˜ë¦¬í•œë‹¤.
 	if (m_bMoveIdleDone) {
 		switch (m_FadeInStep) {
 		case 0:
@@ -372,7 +372,7 @@ bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Hea
 			break;
 		case 1:
 			if (_GetTimer(m_FadeInTimer) < 1500) return true;
-			if (fabs(Roll - 128) <= 10 && fabs(Pitch - 128) <= 10) {// ±Ş°İÇÑ º¯È­°¡ ¾øÀ¸¸é ºÎµå·¯¿îÃ³¸®¸¦ ÇÏÁö ¾Ê°í ¹Ù·Î Ã³¸®ÇÑ´Ù.
+			if (fabs(Roll - 128) <= 10 && fabs(Pitch - 128) <= 10) {// ê¸‰ê²©í•œ ë³€í™”ê°€ ì—†ìœ¼ë©´ ë¶€ë“œëŸ¬ìš´ì²˜ë¦¬ë¥¼ í•˜ì§€ ì•Šê³  ë°”ë¡œ ì²˜ë¦¬í•œë‹¤.
 				m_bMoveIdleDone = false;
 				m_FadeInStep = 0;
 			}
@@ -415,7 +415,7 @@ bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Hea
 bool CArduinoMotionBase::ConvertRealPosition()
 {
 #define _MOVING_SCALE	1
-	//Dead zone ¹®Á¦·Î 
+	//Dead zone ë¬¸ì œë¡œ 
 	//if (m_MotionValue_Pitch->ScaleValue < 55 && m_MotionValue_Heave->ScaleValue > 150) m_MotionValue_Pitch->ScaleValue = 55;
 	//else if (m_MotionValue_Pitch->ScaleValue > 200 && m_MotionValue_Heave->ScaleValue < 105) m_MotionValue_Pitch->ScaleValue = 200;
 
@@ -470,8 +470,8 @@ void CArduinoMotionBase::Process()
 		case 0:
 			if(m_bProcessingCommand == false){
 				if (m_bMovingCommand == false){
-					// TargetÀ§Ä¡°¡ ¹Ù²î¾úÀ» °æ¿ì¿¡¸¸ À§Ä¡µ¥ÀÌÅÍ¸¦ º¸³»µµ·Ï ÇÑ´Ù.
-					// °ÔÀÓÀ» ÇÏÁö ¾Ê°í ÀÖÀ» °æ¿ì ÆÄ¿ö¼¼ÀÌºê¸ğµå·Î ºüÁö±âÀ§ÇØ
+					// Targetìœ„ì¹˜ê°€ ë°”ë€Œì—ˆì„ ê²½ìš°ì—ë§Œ ìœ„ì¹˜ë°ì´í„°ë¥¼ ë³´ë‚´ë„ë¡ í•œë‹¤.
+					// ê²Œì„ì„ í•˜ì§€ ì•Šê³  ìˆì„ ê²½ìš° íŒŒì›Œì„¸ì´ë¸Œëª¨ë“œë¡œ ë¹ ì§€ê¸°ìœ„í•´
 					double sum = 0;
 					for (int Index = 0; Index < 3; Index++) {
 						if(m_AxisPosition[Index].PrevScaleValue != -9999) sum += fabs(m_AxisPosition[Index].ScaleValue - m_AxisPosition[Index].PrevScaleValue);

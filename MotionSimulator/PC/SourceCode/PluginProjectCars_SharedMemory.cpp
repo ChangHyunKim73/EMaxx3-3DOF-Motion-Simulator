@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginProjectCars_SharedMemory.h"
 
 
@@ -72,11 +72,11 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData.mLocalAcceleration[2] * 0.4);
 						m_Geometry.m_Pitch = sus_pitch + MainPitch + CollisionPitch + 128;
 
-						// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®
+						// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬
 						m_Geometry.m_Roll += (m_TelemetryData.mOrientation[2] * _CONVERT_RAD_ROLL);
 						m_Geometry.m_Pitch -= (m_TelemetryData.mOrientation[0] * _CONVERT_RAD_PITCH);
 
-						// Ãæµ¹»óÈ²ÀÌ ¾Æ´Ò ¶§ ±Şºê·¹ÀÌÅ©¸¦ ¹âÀ¸¸é ÃÖ´ëÀÇ ÇÇÄ¡·Î Ã³¸®µÇ¾î ÀÜÁøµ¿Ã³¸®°¡ ¹¯È÷´Â ¹®Á¦¸¦ º¸¿Ï
+						// ì¶©ëŒìƒí™©ì´ ì•„ë‹ ë•Œ ê¸‰ë¸Œë ˆì´í¬ë¥¼ ë°Ÿìœ¼ë©´ ìµœëŒ€ì˜ í”¼ì¹˜ë¡œ ì²˜ë¦¬ë˜ì–´ ì”ì§„ë™ì²˜ë¦¬ê°€ ë¬»íˆëŠ” ë¬¸ì œë¥¼ ë³´ì™„
 						if (fabs(CollisionPitch) < 64) {
 							if (m_Geometry.m_Pitch > 255) m_Geometry.m_Pitch = 255 - (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 							else if (m_Geometry.m_Pitch < 0) m_Geometry.m_Pitch = 0 + (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
@@ -86,7 +86,7 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 							m_TelemetryData.mLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.mLocalAcceleration[1] * 0.6) + 128;
 
 						//TRACE(_T("\n %f "), (double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 4.0);
-						// tacking loss Ã³¸®
+						// tacking loss ì²˜ë¦¬
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 4.0, m_Geometry.m_Roll) + 128;
 
@@ -105,7 +105,7 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						}
 						else {
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Ãâ¹ßÀü Á¤Áö¼±¿¡¼­ ¾Ç¼¿¹ßÀ» ¶§ Â÷ÀÇ Áøµ¿À» Ç¥Çö
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//ì¶œë°œì „ ì •ì§€ì„ ì—ì„œ ì•…ì…€ë°œì„ ë•Œ ì°¨ì˜ ì§„ë™ì„ í‘œí˜„
 																												  //m_Geometry.m_Roll = 128 + (m_TelemetryData.sRpm - 1000.0) / 2000.0;
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.mRpm > 0)

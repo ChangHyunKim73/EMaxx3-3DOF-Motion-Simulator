@@ -1,14 +1,14 @@
-#pragma once
+ï»¿#pragma once
 #include "MSControl/MSButton8.h"
 
-// CPageTunningMotion ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPageTunningMotion ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CPageTunningMotion : public CMSTabPage
 {
 	DECLARE_DYNAMIC(CPageTunningMotion)
 
 public:
-	CPageTunningMotion(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CPageTunningMotion(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CPageTunningMotion();
 
 	void ListupParameter();
@@ -26,13 +26,13 @@ public:
 	CMSLabel *m_plblMotionFilter[4];
 	CMSLabel *m_plblWindEffect[4];
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PAGE_TUNNING_MOTION };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

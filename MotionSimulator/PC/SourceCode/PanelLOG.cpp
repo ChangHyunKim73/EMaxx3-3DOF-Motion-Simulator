@@ -1,4 +1,4 @@
-// PanelLOG.cpp : ���� �����Դϴ�.
+﻿// PanelLOG.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPanelLOG ��ȭ �����Դϴ�.
+// CPanelLOG 대화 상자입니다.
 
 IMPLEMENT_DYNAMIC(CPanelLOG, CMSPanel)
 
@@ -34,23 +34,23 @@ BEGIN_MESSAGE_MAP(CPanelLOG, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelLOG �޽��� ó�����Դϴ�.
+// CPanelLOG 메시지 처리기입니다.
 
 
 BOOL CPanelLOG::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  ���⿡ �߰� �ʱ�ȭ �۾��� �߰��մϴ�.
+	// TODO:  여기에 추가 초기화 작업을 추가합니다.
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ����: OCX �Ӽ� �������� FALSE�� ��ȯ�ؾ� �մϴ�.
+				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
 }
 
 
 void CPanelLOG::PostNcDestroy()
 {
-	// TODO: ���⿡ Ư��ȭ�� �ڵ带 �߰� ��/�Ǵ� �⺻ Ŭ������ ȣ���մϴ�.
+	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
 	delete this;
 	CMSPanel::PostNcDestroy();
 }

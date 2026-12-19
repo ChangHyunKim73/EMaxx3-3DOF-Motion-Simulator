@@ -1,4 +1,4 @@
-// PanelTunning.cpp : ±¸Çö ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// PanelTunning.cpp : êµ¬í˜„ íŒŒì¼ìž…ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPanelTunning ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPanelTunning ëŒ€í™” ìƒìžìž…ë‹ˆë‹¤.
 
 IMPLEMENT_DYNAMIC(CPanelTunning, CMSPanel)
 
@@ -51,14 +51,14 @@ BEGIN_MESSAGE_MAP(CPanelTunning, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelTunning ¸Þ½ÃÁö Ã³¸®±âÀÔ´Ï´Ù.
+// CPanelTunning ë©”ì‹œì§€ ì²˜ë¦¬ê¸°ìž…ë‹ˆë‹¤.
 
 
 BOOL CPanelTunning::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  ¿©±â¿¡ Ãß°¡ ÃÊ±âÈ­ ÀÛ¾÷À» Ãß°¡ÇÕ´Ï´Ù.
+	// TODO:  ì—¬ê¸°ì— ì¶”ê°€ ì´ˆê¸°í™” ìž‘ì—…ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_TabList.m_OrientationSize = 0;
 	m_TabList.m_clrSelectTab = RGB(73, 78, 89);//RGB(38,43,52);
 	m_TabList.m_clrTab = RGB(21, 24, 30);
@@ -93,13 +93,13 @@ BOOL CPanelTunning::OnInitDialog()
 	ListupParameter();
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ¿¹¿Ü: OCX ¼Ó¼º ÆäÀÌÁö´Â FALSE¸¦ ¹ÝÈ¯ÇØ¾ß ÇÕ´Ï´Ù.
+				  // ì˜ˆì™¸: OCX ì†ì„± íŽ˜ì´ì§€ëŠ” FALSEë¥¼ ë°˜í™˜í•´ì•¼ í•©ë‹ˆë‹¤.
 }
 
 
 void CPanelTunning::PostNcDestroy()
 {
-	// TODO: ¿©±â¿¡ Æ¯¼öÈ­µÈ ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº» Å¬·¡½º¸¦ È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— íŠ¹ìˆ˜í™”ëœ ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ í´ëž˜ìŠ¤ë¥¼ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	delete this;
 	CMSPanel::PostNcDestroy();
 }
@@ -107,7 +107,7 @@ void CPanelTunning::PostNcDestroy()
 
 void CPanelTunning::OnBnClickedButtonUpdate()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	CWaitCursor cur;
 	UpdateParameter();
 	gINI.Save();
@@ -117,7 +117,7 @@ void CPanelTunning::OnBnClickedButtonUpdate()
 
 void CPanelTunning::OnBnClickedOptLevel1()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	UpdateParameter();
 	m_PageTunningAxis.m_nCurrentUserMode = 0;
 	m_PageTunningMotion.m_nCurrentUserMode = 0;
@@ -127,7 +127,7 @@ void CPanelTunning::OnBnClickedOptLevel1()
 
 void CPanelTunning::OnBnClickedOptLevel2()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	UpdateParameter();
 	m_PageTunningAxis.m_nCurrentUserMode = 1;
 	m_PageTunningMotion.m_nCurrentUserMode = 1;
@@ -137,7 +137,7 @@ void CPanelTunning::OnBnClickedOptLevel2()
 
 void CPanelTunning::OnBnClickedOptLevel3()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	UpdateParameter();
 	m_PageTunningAxis.m_nCurrentUserMode = 2;
 	m_PageTunningMotion.m_nCurrentUserMode = 2;
@@ -172,7 +172,7 @@ void CPanelTunning::UpdateParameter()
 
 void CPanelTunning::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: ¿©±â¿¡ ¸Þ½ÃÁö Ã³¸®±â ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº»°ªÀ» È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ë©”ì‹œì§€ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ê°’ì„ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	/*
 	UINT tPos;
 	if (pScrollBar->m_hWnd == m_Slider_VibrationIdle.m_hWnd) tPos = gVision.m_Brightness[m_CurrentCameraNo];

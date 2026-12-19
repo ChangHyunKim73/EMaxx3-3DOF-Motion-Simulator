@@ -1,4 +1,4 @@
-// PanelSetup.cpp : ±¸Çö ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// PanelSetup.cpp : êµ¬í˜„ íŒŒì¼ìž…ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "SerialComm.h"
 
 
-// CPanelSetup ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPanelSetup ëŒ€í™” ìƒìžìž…ë‹ˆë‹¤.
 
 IMPLEMENT_DYNAMIC(CPanelSetup, CMSPanel)
 
@@ -54,14 +54,14 @@ BEGIN_MESSAGE_MAP(CPanelSetup, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelSetup ¸Þ½ÃÁö Ã³¸®±âÀÔ´Ï´Ù.
+// CPanelSetup ë©”ì‹œì§€ ì²˜ë¦¬ê¸°ìž…ë‹ˆë‹¤.
 
 
 BOOL CPanelSetup::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  ¿©±â¿¡ Ãß°¡ ÃÊ±âÈ­ ÀÛ¾÷À» Ãß°¡ÇÕ´Ï´Ù.
+	// TODO:  ì—¬ê¸°ì— ì¶”ê°€ ì´ˆê¸°í™” ìž‘ì—…ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
 	int Index;
 	CString tmp;
 
@@ -90,13 +90,13 @@ BOOL CPanelSetup::OnInitDialog()
 
 	ListupParameter();
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ¿¹¿Ü: OCX ¼Ó¼º ÆäÀÌÁö´Â FALSE¸¦ ¹ÝÈ¯ÇØ¾ß ÇÕ´Ï´Ù.
+				  // ì˜ˆì™¸: OCX ì†ì„± íŽ˜ì´ì§€ëŠ” FALSEë¥¼ ë°˜í™˜í•´ì•¼ í•©ë‹ˆë‹¤.
 }
 
 
 void CPanelSetup::PostNcDestroy()
 {
-	// TODO: ¿©±â¿¡ Æ¯¼öÈ­µÈ ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº» Å¬·¡½º¸¦ È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— íŠ¹ìˆ˜í™”ëœ ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ í´ëž˜ìŠ¤ë¥¼ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	delete this;
 	CMSPanel::PostNcDestroy();
 }
@@ -143,20 +143,20 @@ bool CPanelSetup::ClosePanel()
 
 void CPanelSetup::OnChangeData()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bModify = true;
 }
 
 
 void CPanelSetup::OnBnClickedButtonConfig()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 }
 
 
 void CPanelSetup::OnBnClickedButtonUpdate()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	CFileDialog dlg(TRUE, _T("hex"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Program (*.hex)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\Firmware");
 	dlg.m_ofn.lpstrInitialDir = sPath;
@@ -253,7 +253,7 @@ void CPanelSetup::OnBnClickedButtonUpdate()
 
 void CPanelSetup::OnBnClickedButtonVersion()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	CWaitCursor cur;
 	gMotion->GetVersion();
 	while (gMotion->m_bProcessingCommand && gMotion->m_nError == 0) Sleep(10);

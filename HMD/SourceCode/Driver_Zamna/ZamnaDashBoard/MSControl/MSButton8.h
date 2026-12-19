@@ -1,4 +1,4 @@
-#if !defined(AFX_MSBUTTON8_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_)
+ï»¿#if !defined(AFX_MSBUTTON8_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_)
 #define AFX_MSBUTTON8_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -33,7 +33,7 @@ public:
 	CSize m_csIconSize;
 	CPoint	m_IconOffset;
 
-	//2005/04/22 Ãß»ç
+	//2005/04/22 ì¶”ì‚¬
 	bool		m_bVisibleLamp;
 	bool		m_bLampON;
 	CPoint		m_LampPosition;
@@ -41,7 +41,7 @@ public:
 	COLORREF	m_LampColor_Active;
 	COLORREF	m_LampColor_InActive;
 
-	bool		m_bAutoAlign;//¾ÆÀÌÄÜ°ú ±ÛÀÚÀÇ À§Ä¡¸¦ ÀÚµ¿À¸·Î ¹èÄ¡ÇÑ´Ù.
+	bool		m_bAutoAlign;//ì•„ì´ì½˜ê³¼ ê¸€ìì˜ ìœ„ì¹˜ë¥¼ ìë™ìœ¼ë¡œ ë°°ì¹˜í•œë‹¤.
 	CPoint		m_IconPosition;
 	CPoint		m_TextPosition;
 	
@@ -85,7 +85,7 @@ public:
 	void SetTextColor(COLORREF Color);
 	void SetFontSize(int Size);
 
-	//2005/04/22 Ãß°¡
+	//2005/04/22 ì¶”ê°€
 	void SetLampEnable(bool bVisible);
 	void SetLampDimension(CPoint Position = CPoint(5,5),CSize LampSize = CSize(5,5),COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));
 	void SetLampDimension(int X = 5,int Y = 5,int CX = 5,int CY = 5,COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));

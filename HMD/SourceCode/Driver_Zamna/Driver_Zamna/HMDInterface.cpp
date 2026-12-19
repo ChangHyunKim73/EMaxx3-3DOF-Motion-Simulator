@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "HMDInterface.h"
 
 #pragma data_seg(".sharememory")
@@ -95,7 +95,7 @@ unsigned CHMDInterface::ThreadFunction()
 		} while (((end.QuadPart - start.QuadPart) * 1000000L / freq.QuadPart) < 100L);//scan interval : 100usec
 	}
 	
-	// Ã³¸®ÁßÀÎ ¸í·ÉÀÌ ¿Ï·áµÉ ¶§ ±îÁö ±â´Ù¸²
+	// ì²˜ë¦¬ì¤‘ì¸ ëª…ë ¹ì´ ì™„ë£Œë  ë•Œ ê¹Œì§€ ê¸°ë‹¤ë¦¼
 	while (m_bIsProcessing) {
 		Process();
 		Parser();
@@ -104,7 +104,7 @@ unsigned CHMDInterface::ThreadFunction()
 
 	unsigned long tmr;
 	_TimerReset(tmr);
-	// Bulk¸ðµåÀÏ ¼ö ÀÖÀ¸´Ï 
+	// Bulkëª¨ë“œì¼ ìˆ˜ ìžˆìœ¼ë‹ˆ 
 	//StopBulkMode();
 	StopBulkModeRealData();
 

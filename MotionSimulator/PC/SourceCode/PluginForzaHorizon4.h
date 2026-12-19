@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "PluginGame.h"
 
 // ptach
@@ -23,7 +23,7 @@ public:
 	struct sTelemetryData {
 		static const   u32 sPacketSize = 312;// 1024;
 
-		s32 IsRaceOn; // = 1 when race is on. = 0 when in menus/race stopped ¡¦
+		s32 IsRaceOn; // = 1 when race is on. = 0 when in menus/race stopped â€¦
 		u32 TimestampMS; //Can overflow to 0 eventually
 		f32 EngineMaxRpm;
 		f32 EngineIdleRpm;

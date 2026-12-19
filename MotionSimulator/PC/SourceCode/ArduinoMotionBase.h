@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "MotionBase.h"
 
 class CArduinoMotionBase :
@@ -32,8 +32,8 @@ public:
 	unsigned int ThreadFunction(void);
 	void Process();
 
-	bool	m_bFrontTwoAxes;//¾ÕÂÊ¿¡ Ãà µÎ°³°¡ ¹èÄ¡µÈ ±¸Á¶
-	bool	m_bRollInverse;//µÎÃàÀÇ µ¿ÀÛÀ» ¹İÀú½ÃÅ³Áö..
+	bool	m_bFrontTwoAxes;//ì•ìª½ì— ì¶• ë‘ê°œê°€ ë°°ì¹˜ëœ êµ¬ì¡°
+	bool	m_bRollInverse;//ë‘ì¶•ì˜ ë™ì‘ì„ ë°˜ì €ì‹œí‚¬ì§€..
 	double m_CorrectionTable[256];
 
 	bool m_bMovingCommand;

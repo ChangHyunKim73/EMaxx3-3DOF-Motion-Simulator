@@ -1,4 +1,4 @@
-// INI.h: interface for the CINI class.
+ï»¿// INI.h: interface for the CINI class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -25,7 +25,7 @@ public:
 	int				GetUserLevel();
 	void			SetUserLevel(int Level);
 
-	bool			m_bRecoverINIMode;//INIÆÄÀÏÀÌ ±úÁ³À» ¶§ º¹±¸¸ğµå
+	bool			m_bRecoverINIMode;//INIíŒŒì¼ì´ ê¹¨ì¡Œì„ ë•Œ ë³µêµ¬ëª¨ë“œ
 	double			m_Version;
 	CString			m_strPath;
 	CString			m_strLanguage;
@@ -34,10 +34,10 @@ public:
 	CString			m_strMasterPassword;
 	CString			m_strEngineerPassword;
 
-	int				m_nCurrentPasswordLevel;//Çö»ç¿ëÀÚÀÇ »ç¿ë±ÇÇÑ	0:Operator , 1:Engineer , 2:Master , 3:super
+	int				m_nCurrentPasswordLevel;//í˜„ì‚¬ìš©ìì˜ ì‚¬ìš©ê¶Œí•œ	0:Operator , 1:Engineer , 2:Master , 3:super
 
-	CString			m_Operator;				// ÀÛ¾÷ÀÚ ÀÌ¸§
-	CString			m_DeviceName;			// µğ¹ÙÀÌ½º ÀÌ¸§
+	CString			m_Operator;				// ì‘ì—…ì ì´ë¦„
+	CString			m_DeviceName;			// ë””ë°”ì´ìŠ¤ ì´ë¦„
 };
 
 #endif // !defined(AFX_INI_H__898C0BD0_EFF3_4416_921A_E704F2D5B361__INCLUDED_)

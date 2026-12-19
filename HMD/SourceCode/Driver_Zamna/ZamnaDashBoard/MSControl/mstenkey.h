@@ -1,4 +1,4 @@
-#if !defined(AFX_MSTENKEY_H__6F695BCB_73A4_42F1_A175_A31A3B3B65BA__INCLUDED_)
+ï»¿#if !defined(AFX_MSTENKEY_H__6F695BCB_73A4_42F1_A175_A31A3B3B65BA__INCLUDED_)
 #define AFX_MSTENKEY_H__6F695BCB_73A4_42F1_A175_A31A3B3B65BA__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -26,7 +26,7 @@ public:
 
 	CString m_strValue;
 private:
-	bool m_bFirstKeyIn;//Å°º¸µå¸¦ Ã³À½ ´©¸£´Â°ÇÁö
+	bool m_bFirstKeyIn;//í‚¤ë³´ë“œë¥¼ ì²˜ìŒ ëˆ„ë¥´ëŠ”ê±´ì§€
 	
 
 // Dialog Data

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "IMU.h"
 #include <math.h>
 #include <memory.h>
@@ -798,7 +798,7 @@ void CIMU::Update9DOF(double sampleTime)
 
 // ax,ay,az : Acceleration [G]
 // gx,gy,gz : Gyro [degree/sec] -> conert to Radian
-// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Tesla°ª¿¡ 100À» ³ª´©¸é Gauss ´ÜÀ§·Î ¹Ù²ï´Ù.
+// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Teslaê°’ì— 100ì„ ë‚˜ëˆ„ë©´ Gauss ë‹¨ìœ„ë¡œ ë°”ë€ë‹¤.
 void CIMU::MadgwickQuaternionUpdate(double samplingTime, double ax, double ay, double az, double gx, double gy, double gz, double mx, double my, double mz)
 {
 	double g1 = g[0], g2 = g[1], g3 = g[2], g4 = g[3];   // short name local variable for readability

@@ -1,4 +1,4 @@
-/* ===================================================================
+ï»¿/* ===================================================================
 
 C2DPushGraph Control (2DPushGraph.h and 2DPushGraph.cpp)
 
@@ -747,7 +747,7 @@ void C2DPushGraph::internal_DrawLines(CDC &dc, CRect& rect,long Offset)
 
 
 		/* Now prepare to draw the line or bar */
-		penLine.CreatePen(PS_SOLID, 1, m_aLines[n]->crLine);	// Ææ ±½±â
+		penLine.CreatePen(PS_SOLID, 1, m_aLines[n]->crLine);	// íŽœ êµµê¸°
 
 
 		pOldPen = dc.SelectObject(&penLine);
@@ -964,7 +964,7 @@ bool C2DPushGraph::RedrawGraph()
 
 void C2DPushGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: ¿©±â¿¡ ¸Þ½ÃÁö Ã³¸®±â ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº»°ªÀ» È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ë©”ì‹œì§€ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ê°’ì„ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	if (nSBCode >= SB_LINELEFT && SB_LINELEFT <= SB_PAGERIGHT) {
 		m_ScrollOffset = m_ScrollBar.GetScrollPos();
 	}
@@ -1015,12 +1015,12 @@ void C2DPushGraph::UpdateScrollBar()
 	if (MaxPos < 1) MaxPos = 1;
 	m_ScrollBar.SetScrollRange(1, MaxPos);
 
-	//¸¶Áö¸·À§Ä¡·Î ¼³Á¤ÇÏ°íÀÚ ÇÒ ¶§ ¾Æ·¡ÄÚµå »ç¿ë
+	//ë§ˆì§€ë§‰ìœ„ì¹˜ë¡œ ì„¤ì •í•˜ê³ ìž í•  ë•Œ ì•„ëž˜ì½”ë“œ ì‚¬ìš©
 	//m_ScrollBar.SetScrollPos(MaxPos);
 	//m_ScrollOffset = MaxPos / m_ScrollScale;
 	//if (m_ScrollOffset < 0) m_ScrollOffset = 0;
 
-	//Ã³À½À§Ä¡·Î ¼³Á¤ÇÏ°íÀÚ ÇÒ ¶§
+	//ì²˜ìŒìœ„ì¹˜ë¡œ ì„¤ì •í•˜ê³ ìž í•  ë•Œ
 	m_ScrollBar.SetScrollPos(1);
 	m_ScrollOffset = 0;
 }

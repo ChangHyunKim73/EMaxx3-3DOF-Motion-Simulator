@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginProjectCars2_SharedMemory.h"
 
 
@@ -106,7 +106,7 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.2);
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.4);
 
-						// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®
+						// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬
 						m_Geometry.m_Roll = (m_TelemetryData.mOrientation[2] * _CONVERT_RAD_ROLL);
 						m_Geometry.m_Pitch = -(m_TelemetryData.mOrientation[0] * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -122,11 +122,11 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 							m_TelemetryData.mLocalAcceleration[1] * 0.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData.mLocalAcceleration[1] * 0.2);
 
 
-						// tacking loss Ã³¸®
+						// tacking loss ì²˜ë¦¬
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 6.0, m_TelemetryData.mLocalAcceleration[0] * 0.15);
 
-						// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ý½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ýµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
+						// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.mSpeed);
 							if (speed > 60) {
@@ -152,7 +152,7 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						}
 						else {
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Ãâ¹ßÀü Á¤Áö¼±¿¡¼­ ¾Ç¼¿¹ßÀ» ¶§ Â÷ÀÇ Áøµ¿À» Ç¥Çö
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//ì¶œë°œì „ ì •ì§€ì„ ì—ì„œ ì•…ì…€ë°œì„ ë•Œ ì°¨ì˜ ì§„ë™ì„ í‘œí˜„
 																													
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.mRpm > 0)

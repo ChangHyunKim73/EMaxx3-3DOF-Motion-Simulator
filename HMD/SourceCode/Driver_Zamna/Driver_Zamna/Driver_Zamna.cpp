@@ -1,4 +1,4 @@
-// Driver_Zamna.cpp : ÇØ´ç DLLÀÇ ÃÊ±âÈ­ ·çÆ¾À» Á¤ÀÇÇÕ´Ï´Ù.
+ï»¿// Driver_Zamna.cpp : í•´ë‹¹ DLLì˜ ì´ˆê¸°í™” ë£¨í‹´ì„ ì •ì˜í•©ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -9,28 +9,28 @@
 #endif
 
 //
-//TODO: ÀÌ DLLÀÌ MFC DLL¿¡ ´ëÇØ µ¿ÀûÀ¸·Î ¸µÅ©µÇ¾î ÀÖ´Â °æ¿ì
-//		MFC·Î È£ÃâµÇ´Â ÀÌ DLL¿¡¼­ ³»º¸³»Áö´Â ¸ðµç ÇÔ¼öÀÇ
-//		½ÃÀÛ ºÎºÐ¿¡ AFX_MANAGE_STATE ¸ÅÅ©·Î°¡
-//		µé¾î ÀÖ¾î¾ß ÇÕ´Ï´Ù.
+//TODO: ì´ DLLì´ MFC DLLì— ëŒ€í•´ ë™ì ìœ¼ë¡œ ë§í¬ë˜ì–´ ìžˆëŠ” ê²½ìš°
+//		MFCë¡œ í˜¸ì¶œë˜ëŠ” ì´ DLLì—ì„œ ë‚´ë³´ë‚´ì§€ëŠ” ëª¨ë“  í•¨ìˆ˜ì˜
+//		ì‹œìž‘ ë¶€ë¶„ì— AFX_MANAGE_STATE ë§¤í¬ë¡œê°€
+//		ë“¤ì–´ ìžˆì–´ì•¼ í•©ë‹ˆë‹¤.
 //
-//		¿¹:
+//		ì˜ˆ:
 //
 //		extern "C" BOOL PASCAL EXPORT ExportedFunction()
 //		{
 //			AFX_MANAGE_STATE(AfxGetStaticModuleState());
-//			// ÀÏ¹ÝÀûÀÎ ÇÔ¼ö º»¹®Àº ¿©±â¿¡ ¿É´Ï´Ù.
+//			// ì¼ë°˜ì ì¸ í•¨ìˆ˜ ë³¸ë¬¸ì€ ì—¬ê¸°ì— ì˜µë‹ˆë‹¤.
 //		}
 //
-//		ÀÌ ¸ÅÅ©·Î´Â MFC·Î È£ÃâÇÏ±â Àü¿¡
-//		°¢ ÇÔ¼ö¿¡ ¹Ýµå½Ã µé¾î ÀÖ¾î¾ß ÇÕ´Ï´Ù.
-//		Áï, ¸ÅÅ©·Î´Â ÇÔ¼öÀÇ Ã¹ ¹øÂ° ¹®ÀÌ¾î¾ß ÇÏ¸ç 
-//		°³Ã¼ º¯¼öÀÇ »ý¼ºÀÚ°¡ MFC DLL·Î
-//		È£ÃâÇÒ ¼ö ÀÖÀ¸¹Ç·Î °³Ã¼ º¯¼ö°¡ ¼±¾ðµÇ±â Àü¿¡
-//		³ª¿Í¾ß ÇÕ´Ï´Ù.
+//		ì´ ë§¤í¬ë¡œëŠ” MFCë¡œ í˜¸ì¶œí•˜ê¸° ì „ì—
+//		ê° í•¨ìˆ˜ì— ë°˜ë“œì‹œ ë“¤ì–´ ìžˆì–´ì•¼ í•©ë‹ˆë‹¤.
+//		ì¦‰, ë§¤í¬ë¡œëŠ” í•¨ìˆ˜ì˜ ì²« ë²ˆì§¸ ë¬¸ì´ì–´ì•¼ í•˜ë©° 
+//		ê°œì²´ ë³€ìˆ˜ì˜ ìƒì„±ìžê°€ MFC DLLë¡œ
+//		í˜¸ì¶œí•  ìˆ˜ ìžˆìœ¼ë¯€ë¡œ ê°œì²´ ë³€ìˆ˜ê°€ ì„ ì–¸ë˜ê¸° ì „ì—
+//		ë‚˜ì™€ì•¼ í•©ë‹ˆë‹¤.
 //
-//		ÀÚ¼¼ÇÑ ³»¿ëÀº
-//		MFC Technical Note 33 ¹× 58À» ÂüÁ¶ÇÏ½Ê½Ã¿À.
+//		ìžì„¸í•œ ë‚´ìš©ì€
+//		MFC Technical Note 33 ë° 58ì„ ì°¸ì¡°í•˜ì‹­ì‹œì˜¤.
 //
 
 // CDriver_ZamnaApp
@@ -39,16 +39,16 @@ BEGIN_MESSAGE_MAP(CDriver_ZamnaApp, CWinApp)
 END_MESSAGE_MAP()
 
 
-// CDriver_ZamnaApp »ý¼º
+// CDriver_ZamnaApp ìƒì„±
 
 CDriver_ZamnaApp::CDriver_ZamnaApp()
 {
-	// TODO: ¿©±â¿¡ »ý¼º ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
-	// InitInstance¿¡ ¸ðµç Áß¿äÇÑ ÃÊ±âÈ­ ÀÛ¾÷À» ¹èÄ¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ìƒì„± ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
+	// InitInstanceì— ëª¨ë“  ì¤‘ìš”í•œ ì´ˆê¸°í™” ìž‘ì—…ì„ ë°°ì¹˜í•©ë‹ˆë‹¤.
 }
 
 
-// À¯ÀÏÇÑ CDriver_ZamnaApp °³Ã¼ÀÔ´Ï´Ù.
+// ìœ ì¼í•œ CDriver_ZamnaApp ê°œì²´ìž…ë‹ˆë‹¤.
 
 CDriver_ZamnaApp theApp;
 
@@ -57,7 +57,7 @@ CDebugThread *gpDebugThread = NULL;
 CDlgDebug *gpDlgDebug = NULL;
 
 
-// CDriver_ZamnaApp ÃÊ±âÈ­
+// CDriver_ZamnaApp ì´ˆê¸°í™”
 
 BOOL CDriver_ZamnaApp::InitInstance()
 {
@@ -107,7 +107,7 @@ BOOL CDriver_ZamnaApp::InitInstance()
 
 int CDriver_ZamnaApp::ExitInstance()
 {
-	// TODO: ¿©±â¿¡ Æ¯¼öÈ­µÈ ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº» Å¬·¡½º¸¦ È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— íŠ¹ìˆ˜í™”ëœ ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ í´ëž˜ìŠ¤ë¥¼ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	//if (gpDlgDebug && gpDlgDebug->GetSafeHwnd() && gpDlgDebug->IsWindowVisible()) {
 		//gpDlgDebug->DestroyWindow();
 	//}

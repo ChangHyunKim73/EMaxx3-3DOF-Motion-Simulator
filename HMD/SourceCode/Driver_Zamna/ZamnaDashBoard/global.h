@@ -1,4 +1,4 @@
-#ifndef __GLOBAL_H
+ï»¿#ifndef __GLOBAL_H
 #define __GLOBAL_H
 
 
@@ -34,7 +34,7 @@ extern TCHAR						gWorkingDirectory[];
 #define _TimerReset(ReferenceTime)	ReferenceTime = GetTickCount()
 #define _GetTimer(ReferenceTime)	(unsigned long)(GetTickCount() - (unsigned long)ReferenceTime)
 /*
-// »ç¿ë¹æ¹ý
+// ì‚¬ìš©ë°©ë²•
 case 0:
 	_TimerReset(ReferenceTime);
 	break;

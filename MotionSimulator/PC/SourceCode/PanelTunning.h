@@ -1,17 +1,17 @@
-#pragma once
+ï»¿#pragma once
 #include "PageTunningAxis.h"
 #include "PageTunningMotion.h"
 #include "PageTunningGraph.h"
 
 
-// CPanelTunning ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPanelTunning ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CPanelTunning : public CMSPanel
 {
 	DECLARE_DYNAMIC(CPanelTunning)
 
 public:
-	CPanelTunning(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CPanelTunning(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CPanelTunning();
 
 	void ListupParameter();
@@ -23,13 +23,13 @@ public:
 	CPageTunningMotion	m_PageTunningMotion;
 	CPageTunningGraph	m_PageTunningGraph;
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PANEL_TUNNING };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

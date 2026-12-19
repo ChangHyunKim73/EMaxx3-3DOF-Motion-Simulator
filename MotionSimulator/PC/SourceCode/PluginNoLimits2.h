@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "PluginGame.h"
 
 //
 // PATCH
-// 1) SteamÀ» »ç¿ëÇÒ ¶§ NoLimits2ÀÇ ¼Ó¼º->½ÃÀÛ¿É¼Ç¿¡ '--telemetry' ¸¦ »ğÀÔ
+// 1) Steamì„ ì‚¬ìš©í•  ë•Œ NoLimits2ì˜ ì†ì„±->ì‹œì‘ì˜µì…˜ì— '--telemetry' ë¥¼ ì‚½ì…
 class CPluginNoLimits2 :
 	public CPluginGame , public CAsyncSocket
 {

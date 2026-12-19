@@ -1,17 +1,17 @@
-// Driver_Zamna.h : Driver_Zamna DLLÀÇ ±âº» Çì´õ ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// Driver_Zamna.h : Driver_Zamna DLLì˜ ê¸°ë³¸ í—¤ë” íŒŒì¼ì…ë‹ˆë‹¤.
 //
 
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "PCH¿¡ ´ëÇØ ÀÌ ÆÄÀÏÀ» Æ÷ÇÔÇÏ±â Àü¿¡ 'stdafx.h'¸¦ Æ÷ÇÔÇÕ´Ï´Ù."
+	#error "PCHì— ëŒ€í•´ ì´ íŒŒì¼ì„ í¬í•¨í•˜ê¸° ì „ì— 'stdafx.h'ë¥¼ í¬í•¨í•©ë‹ˆë‹¤."
 #endif
 
-#include "resource.h"		// ÁÖ ±âÈ£ÀÔ´Ï´Ù.
+#include "resource.h"		// ì£¼ ê¸°í˜¸ì…ë‹ˆë‹¤.
 
 
 // CDriver_ZamnaApp
-// ÀÌ Å¬·¡½ºÀÇ ±¸ÇöÀ» º¸·Á¸é Driver_Zamna.cpp¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+// ì´ í´ë˜ìŠ¤ì˜ êµ¬í˜„ì„ ë³´ë ¤ë©´ Driver_Zamna.cppë¥¼ ì°¸ì¡°í•˜ì‹­ì‹œì˜¤.
 //
 
 class CDriver_ZamnaApp : public CWinApp
@@ -19,7 +19,7 @@ class CDriver_ZamnaApp : public CWinApp
 public:
 	CDriver_ZamnaApp();
 
-// ÀçÁ¤ÀÇÀÔ´Ï´Ù.
+// ì¬ì •ì˜ì…ë‹ˆë‹¤.
 public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();

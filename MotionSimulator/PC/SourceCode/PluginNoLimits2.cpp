@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginNoLimits2.h"
 
 
@@ -59,7 +59,7 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 	m_bExitGame = false;
 	int nStep = 0;
 	_TimerReset(m_Timer);
-	//(16ºñÆ® µ¥ÀÌÅÍ¸¦ ³ÖÀ» ¶§ »óÀ§ÇÏÀ§¹ÙÀÌÆ®¸¦ °Å²Ù·Î ³Ö¾î¾ß ÇÑ´Ù, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(16ë¹„íŠ¸ ë°ì´í„°ë¥¼ ë„£ì„ ë•Œ ìƒìœ„í•˜ìœ„ë°”ì´íŠ¸ë¥¼ ê±°ê¾¸ë¡œ ë„£ì–´ì•¼ í•œë‹¤, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendBuffer[0] = 'N';
 	//Message Type : Get Telemetry  0x5 
@@ -76,10 +76,10 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 	m_SendBuffer[9] = 'L';
 
 	while (IsStopped() == FALSE) {
-		//CAsyncSocketÀÇ ÀÌº¥Æ®´Â Thread³»¿¡¼­ Ã³¸®°¡ µÇÁö ¾Ê°í ¸Ş¼¼Áö ±â¹İÀÇ Thread¿¡¼­ °¡´ÉÇÑ´Ù.
-		// cbythead¸¦ »ç¿ëÇÏ°íÀÚ ÇÑ´Ù¸é ¸Ş¼¼Áö ÆßÇÎÀ» ÇØ¾ßÇÑ´Ù.
-		//DoEvents(1, 1);//¸Ş¼¼Áö ÆßÇÎ
-		//socket message Ã³¸®
+		//CAsyncSocketì˜ ì´ë²¤íŠ¸ëŠ” Threadë‚´ì—ì„œ ì²˜ë¦¬ê°€ ë˜ì§€ ì•Šê³  ë©”ì„¸ì§€ ê¸°ë°˜ì˜ Threadì—ì„œ ê°€ëŠ¥í•œë‹¤.
+		// cbytheadë¥¼ ì‚¬ìš©í•˜ê³ ì í•œë‹¤ë©´ ë©”ì„¸ì§€ íŒí•‘ì„ í•´ì•¼í•œë‹¤.
+		//DoEvents(1, 1);//ë©”ì„¸ì§€ íŒí•‘
+		//socket message ì²˜ë¦¬
 		if (PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
 			TranslateMessage(&Msg);
 			DispatchMessage(&Msg);
@@ -87,7 +87,7 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 
 		if (m_bCreateSocket == false) {
 			if (!Create()) {
-				//AfxMessageBox("SocketÀ» »ı¼ºÇÒ ¼ö ¾øÀ¸¹Ç·Î Åë½ÅÀº ÇÒ ¼ö ¾ø½À´Ï´Ù.",MB_OK + MB_ICONEXCLAMATION);
+				//AfxMessageBox("Socketì„ ìƒì„±í•  ìˆ˜ ì—†ìœ¼ë¯€ë¡œ í†µì‹ ì€ í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.",MB_OK + MB_ICONEXCLAMATION);
 				m_bCreateSocket = false;
 				Sleep(1000);
 			}
@@ -229,7 +229,7 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 			switch (m_nGameStep) {
 			case 0:
 				if (m_TelemetryData.CurrentRenderFrame == 0) goto extfunc;// Game start
-				//m_MotionFilter.m_LowPassFilterRatio[0] = 0.2;//RollÀÌ °æ¿ì¿¡ µû¶ó ±Ş°İÈ÷ ¿òÁ÷ÀÌ´Â ±¸°£ÀÌ ÀÖ¾î ¸ğµÎ Ç¥ÇöÀ» ÇÏµÇ Ãæ°İÀ» ÁÙÀÌ±â À§ÇØ ·ÎÆĞ½º ÇÊÅÍ·®À» ³ôÀÓ
+				//m_MotionFilter.m_LowPassFilterRatio[0] = 0.2;//Rollì´ ê²½ìš°ì— ë”°ë¼ ê¸‰ê²©íˆ ì›€ì§ì´ëŠ” êµ¬ê°„ì´ ìˆì–´ ëª¨ë‘ í‘œí˜„ì„ í•˜ë˜ ì¶©ê²©ì„ ì¤„ì´ê¸° ìœ„í•´ ë¡œíŒ¨ìŠ¤ í•„í„°ëŸ‰ì„ ë†’ì„
 				m_bGameStart = true;
 				m_bEffectOn = false;
 
@@ -247,9 +247,9 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 			case 1:
 				if (m_TelemetryData.CurrentRenderFrame != 0) {// Game start
 
-					// °©ÀÚ±â ºÎÈ£°¡ ¹Ù²î¸é
+					// ê°‘ìê¸° ë¶€í˜¸ê°€ ë°”ë€Œë©´
 					if (m_bEventSignChange == false) {
-						if (fabs(m_PreviousPitchAngle - m_TelemetryData.RotationX) > 0.2) {//0.25ºÎÅÍ °©ÀÚ±â ºÎÈ£°¡ ¹Ù²ï´Ù
+						if (fabs(m_PreviousPitchAngle - m_TelemetryData.RotationX) > 0.2) {//0.25ë¶€í„° ê°‘ìê¸° ë¶€í˜¸ê°€ ë°”ë€ë‹¤
 							m_bEventSignChange = true;
 							m_AngleSign = m_TelemetryData.RotationX >= 0 ? 1 : -1;
 							m_ConvertSign = -1;
@@ -265,22 +265,22 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_Speed = m_TelemetryData.Speed;
 					m_Geometry.m_EnginRPM = 0;
 
-					//ÃÊ±â ½ÃÀÛ½Ã ¾²·¹±â°ªÀÌ µé¾î¿Í¼­ 1º¸´Ù ÀÛÀº °ªÀ¸·Î ÇÊÅÍ¸µ ÇÔ
+					//ì´ˆê¸° ì‹œì‘ì‹œ ì“°ë ˆê¸°ê°’ì´ ë“¤ì–´ì™€ì„œ 1ë³´ë‹¤ ì‘ì€ ê°’ìœ¼ë¡œ í•„í„°ë§ í•¨
 					//if(fabs(m_TelemetryData.GForceX < 1)) 
-					// ±âÁ¸¹æ½Ä (¼î¹Ì´õVR)
+					// ê¸°ì¡´ë°©ì‹ (ì‡¼ë¯¸ë”VR)
 					//m_Geometry.m_Roll = m_TelemetryData.GForceX * 125; //m_MotionFilter.Do_LowPassFilter(0,m_TelemetryData.GForceX * 125);
 					//m_Geometry.m_Pitch = (m_TelemetryData.RotationX) * -_CONVERT_RAD_PITCH * m_ConvertSign + (1 - m_TelemetryData.GForceY) * 10;
 					
-					// »õ·Î¿î¹æ½Ä
+					// ìƒˆë¡œìš´ë°©ì‹
 					//m_MotionFilter.ConvertEulerAngle(m_TelemetryData.RotationW, m_TelemetryData.RotationX, m_TelemetryData.RotationY, m_TelemetryData.RotationZ, m_Geometry.m_Roll, m_Geometry.m_Pitch, m_Geometry.m_Yaw);
 					//m_Geometry.m_Roll *= (_CONVERT_RAD_ROLL_HALF / 2.0);
 					//m_Geometry.m_Pitch *= -_CONVERT_RAD_PITCH_HALF;
 
-					// ConvertEulerAngleÇÔ¼ö´Â Á¤È®È÷ °¢µµ¸¦ ±¸ÇÏÁö¸¸ 360È¸ÀüÇÒ ¶§ ¹®Á¦°¡ ¹ß»ıµÇ¾î »ç¿ëÇÒ ¼ö ¾øÀ½
+					// ConvertEulerAngleí•¨ìˆ˜ëŠ” ì •í™•íˆ ê°ë„ë¥¼ êµ¬í•˜ì§€ë§Œ 360íšŒì „í•  ë•Œ ë¬¸ì œê°€ ë°œìƒë˜ì–´ ì‚¬ìš©í•  ìˆ˜ ì—†ìŒ
 					m_Geometry.m_Roll = 0;
 					m_Geometry.m_Pitch = (m_TelemetryData.RotationX) * -_CONVERT_RAD_PITCH * m_ConvertSign * 1.5;
 					
-					//¼Óµµ¿¡ µû¶ó Pitch¸¦ ÀÛ°Ô ÀÛ¿ëÇÏ°í Surge°¡ ´õ °­ÇÏ°Ô ´À³¢µµ·Ï, ¼Óµµ°¡ 60KmÀÌ»óÀÏ ¶§ Pitch´Â 20%¸¸ Ã³¸®
+					//ì†ë„ì— ë”°ë¼ Pitchë¥¼ ì‘ê²Œ ì‘ìš©í•˜ê³  Surgeê°€ ë” ê°•í•˜ê²Œ ëŠë¼ë„ë¡, ì†ë„ê°€ 60Kmì´ìƒì¼ ë•Œ PitchëŠ” 20%ë§Œ ì²˜ë¦¬
 					if (m_TelemetryData.Speed > 0) {
 						double ratio = 0.2;
 						if (m_TelemetryData.Speed < 60) ratio = 1 - (m_TelemetryData.Speed / 60 * 0.8);
@@ -290,13 +290,13 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_Sway = m_TelemetryData.GForceX * 125;
 					m_Geometry.m_Surge = (1 - m_TelemetryData.GForceY);
 					if(m_Geometry.m_Surge >= 0) m_Geometry.m_Surge *= 40;
-					if (m_Geometry.m_Surge < 0) m_Geometry.m_Surge *= 80;//°¡¼Ó¿¡ ´ëÇØ ´õ Å©°Ô´À³¢µµ·Ï
+					if (m_Geometry.m_Surge < 0) m_Geometry.m_Surge *= 80;//ê°€ì†ì— ëŒ€í•´ ë” í¬ê²ŒëŠë¼ë„ë¡
 					//m_Geometry.m_Yaw *= 10.0;
 					
 
 					m_PreviousPitchAngle = m_TelemetryData.RotationX;
 
-					//¾Æ·¡·Î °¡¼ÓÀº °­ÇÏ°Ô ´À³¢°Ô ÇÏ°í À§ÂÊÀ¸·Î´Â ¾àÇÏ°Ô °É¾î ·Ñ·¯ÄÚ½ºÅÍ°¡ °æ»ç°¡ Å«°÷À» ÃµÃµÈ÷ ¿Ã¶ó°¥ ¶§ Pitch°¡ Àß Ç¥ÇöµÇµµ·Ï
+					//ì•„ë˜ë¡œ ê°€ì†ì€ ê°•í•˜ê²Œ ëŠë¼ê²Œ í•˜ê³  ìœ„ìª½ìœ¼ë¡œëŠ” ì•½í•˜ê²Œ ê±¸ì–´ ë¡¤ëŸ¬ì½”ìŠ¤í„°ê°€ ê²½ì‚¬ê°€ í°ê³³ì„ ì²œì²œíˆ ì˜¬ë¼ê°ˆ ë•Œ Pitchê°€ ì˜ í‘œí˜„ë˜ë„ë¡
 					if(m_TelemetryData.GForceZ < 0) m_Geometry.m_Heave = m_TelemetryData.GForceZ * 100;
 					else m_Geometry.m_Heave = m_TelemetryData.GForceZ * 25;
 
@@ -374,7 +374,7 @@ void CPluginNoLimits2::ConvertTelemetry(u8 *pData)
 	m_TelemetryData.CurrentTrain = Convert8toS32(&pData[20]);
 	m_TelemetryData.CurrentCar = Convert8toS32(&pData[24]);
 	m_TelemetryData.CurrentSeat = Convert8toS32(&pData[28]);
-	m_TelemetryData.Speed = (FLOAT)fabs(_CONVERT_SPEED_MILE_KM(Convert8toF32(&pData[32])));// Shuttle railÀÇ °æ¿ì ¼Óµµ°¡ À½¼ö·Î ³ª¿À´Â °æ¿ìµµ ÀÖ´Ù.
+	m_TelemetryData.Speed = (FLOAT)fabs(_CONVERT_SPEED_MILE_KM(Convert8toF32(&pData[32])));// Shuttle railì˜ ê²½ìš° ì†ë„ê°€ ìŒìˆ˜ë¡œ ë‚˜ì˜¤ëŠ” ê²½ìš°ë„ ìˆë‹¤.
 	m_TelemetryData.PositionX = Convert8toF32(&pData[36]);
 	m_TelemetryData.PositionY = Convert8toF32(&pData[40]);
 	m_TelemetryData.PositionZ = Convert8toF32(&pData[44]);
@@ -423,7 +423,7 @@ bool CPluginNoLimits2::SetAttractionMode(bool bMode)
 {
 	if (m_bSendCommand) return false;
 
-	//(16ºñÆ® µ¥ÀÌÅÍ¸¦ ³ÖÀ» ¶§ »óÀ§ÇÏÀ§¹ÙÀÌÆ®¸¦ °Å²Ù·Î ³Ö¾î¾ß ÇÑ´Ù, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(16ë¹„íŠ¸ ë°ì´í„°ë¥¼ ë„£ì„ ë•Œ ìƒìœ„í•˜ìœ„ë°”ì´íŠ¸ë¥¼ ê±°ê¾¸ë¡œ ë„£ì–´ì•¼ í•œë‹¤, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendCommand[0] = 'N';
 	//Message Type : Get Telemetry  0x5 
@@ -453,7 +453,7 @@ bool CPluginNoLimits2::LoadPark(CString ParkName)
 	sParkName.Replace("\\", "/");
 	int Index, Length = sParkName.GetLength();
 
-	//(16ºñÆ® µ¥ÀÌÅÍ¸¦ ³ÖÀ» ¶§ »óÀ§ÇÏÀ§¹ÙÀÌÆ®¸¦ °Å²Ù·Î ³Ö¾î¾ß ÇÑ´Ù, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(16ë¹„íŠ¸ ë°ì´í„°ë¥¼ ë„£ì„ ë•Œ ìƒìœ„í•˜ìœ„ë°”ì´íŠ¸ë¥¼ ê±°ê¾¸ë¡œ ë„£ì–´ì•¼ í•œë‹¤, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendCommand[0] = 'N';
 	//Message Type : Get Telemetry  0x5 

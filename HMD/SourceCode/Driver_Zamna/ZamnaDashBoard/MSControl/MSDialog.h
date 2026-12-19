@@ -1,4 +1,4 @@
-#if !defined(AFX_MSDIALOG_H__INCLUDED_)
+ï»¿#if !defined(AFX_MSDIALOG_H__INCLUDED_)
 #define AFX_MSDIALOG_H__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -23,7 +23,7 @@ public:
 	void SetDimmingWindow(bool bEnable);
 // Operations
 public:
-	bool		m_bEnableMove;	//trueÀÏ °æ¿ì Caption bar·Î ¿òÁ÷ÀÏ ¼ö ÀÖ´Ù
+	bool		m_bEnableMove;	//trueì¼ ê²½ìš° Caption barë¡œ ì›€ì§ì¼ ìˆ˜ ìˆë‹¤
 	bool		m_bVisibleCaptionBar;
 	bool		m_bDimmingBackground;
 	CString		m_strTitle;

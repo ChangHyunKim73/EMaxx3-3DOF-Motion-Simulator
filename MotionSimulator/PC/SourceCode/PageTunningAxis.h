@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
-// CPageTunningAxis ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPageTunningAxis ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CPageTunningAxis : public CMSTabPage
 {
 	DECLARE_DYNAMIC(CPageTunningAxis)
 
 public:
-	CPageTunningAxis(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CPageTunningAxis(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CPageTunningAxis();
 
 	void OnMouseUpGrid();
@@ -24,13 +24,13 @@ public:
 	bool	m_bModify;
 	int		m_nCurrentUserMode;
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PAGE_TUNNING_AXIS };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

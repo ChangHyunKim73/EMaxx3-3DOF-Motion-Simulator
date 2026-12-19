@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginAssetoCorsa.h"
 
 
@@ -178,7 +178,7 @@ unsigned int CPluginAssetoCorsa::ThreadFunction()
 							//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40));
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40));
 						
-						// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®   - (m_TelemetryData->pitch * 300)
+						// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬   - (m_TelemetryData->pitch * 300)
 						m_Geometry.m_Roll = -(m_TelemetryData->roll * _CONVERT_RAD_ROLL);//_CONVERT_RAD_ROLL_HALF  2020/03/13
 						m_Geometry.m_Pitch = -(m_TelemetryData->pitch * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -196,13 +196,13 @@ unsigned int CPluginAssetoCorsa::ThreadFunction()
 							+ m_TelemetryData->suspensionTravel[1] + m_TelemetryData->suspensionTravel[3]) / 4.0) * -10.0 + //10.0
 							m_TelemetryData->accG[1] * 50 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->accG[1] * 20);
 
-						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//ºê·¹ÀÌÅ· ½Ã ¾Æ·¡·Î ´Ù¿îµÇ´Â ´À³¦À» ÁÖ±âÀ§ÇØ
+						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//ë¸Œë ˆì´í‚¹ ì‹œ ì•„ëž˜ë¡œ ë‹¤ìš´ë˜ëŠ” ëŠë‚Œì„ ì£¼ê¸°ìœ„í•´
 
-						// tacking loss Ã³¸®
+						// tacking loss ì²˜ë¦¬
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData->wheelSlip[0] + m_TelemetryData->wheelSlip[1] + m_TelemetryData->wheelSlip[2] + m_TelemetryData->wheelSlip[3]) / 4.0, (int)(m_TelemetryData->accG[0] * 80));
 
-						// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ý½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ýµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
+						// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = m_TelemetryData->speedKmh;
 							if (speed > 60) {

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "PluginGame.h"
 
 #include "FSX\SimConnect.h"
@@ -43,7 +43,7 @@ public:
 		double PlanePitch;
 		double PlaneRoll;//bank angle
 		double EnginRPM;
-		double PlaneOnGround;//ÇöÀç ¶¥À§¿¡ ÀÖ´Â°¡?
+		double PlaneOnGround;//í˜„ì¬ ë•…ìœ„ì— ìˆëŠ”ê°€?
 		double WindVelocityX;
 		double WindVelocityY;
 		double WindVelocityZ;

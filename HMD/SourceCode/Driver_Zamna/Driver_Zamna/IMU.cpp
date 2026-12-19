@@ -1,9 +1,9 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "IMU.h"
 #include <math.h>
 #include <memory.h>
 
-// Âü°í»çÀÌÆ® http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
+// ì°¸ê³ ì‚¬ì´íŠ¸ http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
 
 //#define _TEST
 
@@ -39,7 +39,7 @@ GetLinearAccelInWorld(&accelWorld, &accelReal, &q);
 */
 
 // MPU-9250
-// Direction : ÀüÈÄÁø:Z(Roll) , ÁÂ¿ì:X(Pitch) , À§¾Æ·¡:Y(Yaw)  -> ¹æÇâÀ» È¸ÀüÃàÀÌ¶ó »ı°¢ÇÏ¸é ÀÌÇØÇÏ±â ½±´Ù.
+// Direction : ì „í›„ì§„:Z(Roll) , ì¢Œìš°:X(Pitch) , ìœ„ì•„ë˜:Y(Yaw)  -> ë°©í–¥ì„ íšŒì „ì¶•ì´ë¼ ìƒê°í•˜ë©´ ì´í•´í•˜ê¸° ì‰½ë‹¤.
 
 #pragma data_seg(".sharememory")
 double CIMU::m_Bias_Accel[3] = { 0, };
@@ -335,9 +335,9 @@ void CIMU::GetGravity(float *gravity)
 
 void CIMU::GetEuler(float *data)
 {
-	//roll -> À§¾Æ·¡È¸ÀüÀÌµ¿(pitch)
-	//pitch->ÁÂ¿ìÈ¸ÀüÀÌµ¿(yaw)
-	//Yaw->roll¿òÁ÷ÀÓ(¾ÕÀ» º¸°íÀÖ°í ¸Ó¸®¸¦ ¿ŞÂÊ¿À¸¥ÂÊ °¼¿ì¶×ÇÏ´Â»óÈ²)
+	//roll -> ìœ„ì•„ë˜íšŒì „ì´ë™(pitch)
+	//pitch->ì¢Œìš°íšŒì „ì´ë™(yaw)
+	//Yaw->rollì›€ì§ì„(ì•ì„ ë³´ê³ ìˆê³  ë¨¸ë¦¬ë¥¼ ì™¼ìª½ì˜¤ë¥¸ìª½ ê°¸ìš°ëš±í•˜ëŠ”ìƒí™©)
 #ifdef _TEST
 	static float roll = 0, pitch = 0, yaw = 0;// 90 * 3.141592 / 180.0;
 	static clock_t timer = 0;
@@ -387,9 +387,9 @@ void CIMU::GetEuler(float *data)
 void CIMU::GetPosistion(float *data)
 {
 #ifdef _TEST
-	// x : ÁÂ¿ìÀÌµ¿
-	// y : À§¾Æ·¡ÀÌµ¿
-	// z : ¾ÕµÚÀÌµ¿
+	// x : ì¢Œìš°ì´ë™
+	// y : ìœ„ì•„ë˜ì´ë™
+	// z : ì•ë’¤ì´ë™
 	static float x = 0, y = 0, z= 0;
 	static clock_t timer = 0;
 	static int step = 0;
@@ -642,7 +642,7 @@ void CIMU::UpdateGyroSensor6DOF(float *Gyro,float *Accel)
 	Gyro[2] -= 0.777;
 	Accel[0] += 0.015;
 	Accel[1] += 0.045;
-	Accel[2] -= (1.012 - 1.0);//Áß·Â °ª Á¦°Å 1G=9.8mm/sec2
+	Accel[2] -= (1.012 - 1.0);//ì¤‘ë ¥ ê°’ ì œê±° 1G=9.8mm/sec2
 
 	
 	m_fdata[GYRO][0] = Deg2Rad(Gyro[0]);
@@ -662,7 +662,7 @@ void CIMU::UpdateGyroSensor9DOF(float *Gyro, float *Accel, float *Compass)
 	Gyro[2] -= 0.777;
 	Accel[0] += 0.015;
 	Accel[1] += 0.045;
-	Accel[2] -= (1.012 - 1.0);//Áß·Â °ª Á¦°Å 1G=9.8mm/sec2
+	Accel[2] -= (1.012 - 1.0);//ì¤‘ë ¥ ê°’ ì œê±° 1G=9.8mm/sec2
 
 	//Compass[0] = (Compass[0] - 296.879) * 1.034;
 	//Compass[1] = (Compass[1] + 340.361) * 0.892;
@@ -926,7 +926,7 @@ void CIMU::Update9DOF(float sampleTime)
 
 // ax,ay,az : Acceleration [G]
 // gx,gy,gz : Gyro [degree/sec] -> conert to Radian
-// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Tesla°ª¿¡ 100À» ³ª´©¸é Gauss ´ÜÀ§·Î ¹Ù²ï´Ù.
+// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Teslaê°’ì— 100ì„ ë‚˜ëˆ„ë©´ Gauss ë‹¨ìœ„ë¡œ ë°”ë€ë‹¤.
 void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, float az, float gx, float gy, float gz, float mx, float my, float mz)
 {
 	float g1 = g[0], g2 = g[1], g3 = g[2], g4 = g[3];   // short name local variable for readability
@@ -964,7 +964,7 @@ void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, floa
 	gz -= 0.777;
 	ax += 0.015;
 	ay += 0.045;
-	az -= (1.012 - 1.0);//Áß·Â °ª Á¦°Å 1G=9.8mm/sec2
+	az -= (1.012 - 1.0);//ì¤‘ë ¥ ê°’ ì œê±° 1G=9.8mm/sec2
 	mx = (mx - 296.879) * 1.034;
 	my = (my + 300.361) * 0.892;
 	mz = (mz + 173.179) * 1.097;
@@ -1098,7 +1098,7 @@ void CIMU::MahonyQuaternionUpdate(float samplingTime, float ax, float ay, float 
 	gz -= 0.777;
 	ax += 0.015;
 	ay += 0.045;
-	az -= (1.012 - 1.0);//Áß·Â °ª Á¦°Å 1G=9.8mm/sec2
+	az -= (1.012 - 1.0);//ì¤‘ë ¥ ê°’ ì œê±° 1G=9.8mm/sec2
 	mx = (mx - 296.879) * 1.034;
 	my = (my + 300.361) * 0.892;
 	mz = (mz + 173.179) * 1.097;

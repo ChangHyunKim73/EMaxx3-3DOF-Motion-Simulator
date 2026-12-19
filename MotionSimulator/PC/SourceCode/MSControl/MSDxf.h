@@ -1,4 +1,4 @@
-// MSDxf.h: interface for the CMSDxf class.
+Ôªø// MSDxf.h: interface for the CMSDxf class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -57,7 +57,7 @@ public:
 	vector <_dxf_buffer *> m_dxfbuffer;
 	_block	m_dxfBlocks[_MAX_BLOCK_COUNT];
 	int		m_nBlockCount;
-	bool	m_bProcessingInBlock;//Block√≥∏Æ ¡ﬂ¿Œ∞°?
+	bool	m_bProcessingInBlock;//BlockÏ≤òÎ¶¨ Ï§ëÏù∏Í∞Ä?
 	double	m_offsetX,m_offsetY;
 
 	void	ClearDXFBuffer();

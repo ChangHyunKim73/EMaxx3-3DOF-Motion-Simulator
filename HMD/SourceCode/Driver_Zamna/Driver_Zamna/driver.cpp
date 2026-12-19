@@ -1,6 +1,6 @@
-// µğ¹ö±ë->¸í·É : $(TargetPath)
-// µğ¹ö±ë->ÀÛ¾÷µğ·ºÅä¸® : $(ProjectDir)
-// ¸µÄ¿->Ãâ·ÂÆÄÀÏ : $(OutDir)$(TargetName)$(TargetExt)
+ï»¿// ë””ë²„ê¹…->ëª…ë ¹ : $(TargetPath)
+// ë””ë²„ê¹…->ì‘ì—…ë””ë ‰í† ë¦¬ : $(ProjectDir)
+// ë§ì»¤->ì¶œë ¥íŒŒì¼ : $(OutDir)$(TargetName)$(TargetExt)
 #include "stdafx.h"
 #include "openvr/openvr_driver.h"
 #include "driverlog.h"
@@ -559,9 +559,9 @@ public:
 			MyHMD.Y = 0;; //gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[1];
 			MyHMD.Z = 0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[0];
 			//gHMDInterface.m_IMUDevice.GetEuler(data);
-			//[0]:ÁÂ¿ì [1]:°¼À¯¶×, [2]:À§¾Æ·¡
-			//OpenVR ÁÂÇ¥¹æÇâ XÃà:ÁÂ¿ì , YÃà:À§¾Æ·¡ , Z:¾ÕµÚ
-			//                XÃàÀÌ ÁÂ¿ì¸£¹Ç·Î Pitch, YÃàÀÌ À§¾Æ·¡ÀÌ¹Ç·Î Yaw, ZÃàÀÌ ¾ÕµÚÀÌ¹Ç·Î Roll
+			//[0]:ì¢Œìš° [1]:ê°¸ìœ ëš±, [2]:ìœ„ì•„ë˜
+			//OpenVR ì¢Œí‘œë°©í–¥ Xì¶•:ì¢Œìš° , Yì¶•:ìœ„ì•„ë˜ , Z:ì•ë’¤
+			//                Xì¶•ì´ ì¢Œìš°ë¥´ë¯€ë¡œ Pitch, Yì¶•ì´ ìœ„ì•„ë˜ì´ë¯€ë¡œ Yaw, Zì¶•ì´ ì•ë’¤ì´ë¯€ë¡œ Roll
 			//MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[1] - gHMDInterface.m_IMUDevice.m_Roll_Base;// roll
 			//MyHMD.Pitch = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[0] - gHMDInterface.m_IMUDevice.m_Yaw_Base;//yaw
 			//MyHMD.Roll = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[2] - gHMDInterface.m_IMUDevice.m_Pitch_Base;//pitch
@@ -936,7 +936,7 @@ public:
 		//Centring
 		if ((MyCtrl.Buttons & SYS_BTN) && (MyCtrl.Buttons & GRIP_BTN) && (MyCtrl2.Buttons & SYS_BTN) && (MyCtrl2.Buttons & GRIP_BTN))
 		{
-			//SetCentering(0);// CenteringÀ» Ã³¸®ÇÑ´Ù.
+			//SetCentering(0);// Centeringì„ ì²˜ë¦¬í•œë‹¤.
 			//SetCentering(1);
 			//SetCentering(2);
 		}
@@ -970,7 +970,7 @@ public:
 		{
 			if (vrEvent.data.hapticVibration.componentHandle == m_compHaptic)
 			{
-				//SetControllerData(ControllerIndex, 100);  // Controller¿¡ µ¥ÀÌÅÍ¸¦ º¸³½´Ù.
+				//SetControllerData(ControllerIndex, 100);  // Controllerì— ë°ì´í„°ë¥¼ ë³´ë‚¸ë‹¤.
 				// This is where you would send a signal to your hardware to trigger actual haptic feedback
 			}
 		}
@@ -1080,7 +1080,7 @@ void CServerDriver_Zamna::RunFrame()
 		m_pNullHmdLatest->RunFrame();
 	}
 	if (ctrlsConnected) {
-		//GetControllersData(&MyCtrl, &MyCtrl2);  //ControllerÀÇ À§Ä¡»óÅÂ¸¦ °¡Á®¿Â´Ù.
+		//GetControllersData(&MyCtrl, &MyCtrl2);  //Controllerì˜ ìœ„ì¹˜ìƒíƒœë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		MyCtrl.Buttons = 0;
 		MyCtrl.Trigger = MyCtrl.AxisX = MyCtrl.AxisY = MyCtrl.Pitch = MyCtrl.Roll = MyCtrl.X = MyCtrl.Y = MyCtrl.Z = MyCtrl.Yaw = 0;
 		MyCtrl2.Buttons = 0;

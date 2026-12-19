@@ -1,4 +1,4 @@
-#if !defined(AFX_MSJEDECTRAY_H__DAD98716_AB5A_4673_BFAB_EE9E30E0D8FD__INCLUDED_)
+ï»¿#if !defined(AFX_MSJEDECTRAY_H__DAD98716_AB5A_4673_BFAB_EE9E30E0D8FD__INCLUDED_)
 #define AFX_MSJEDECTRAY_H__DAD98716_AB5A_4673_BFAB_EE9E30E0D8FD__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -20,14 +20,14 @@ public:
 
 // Attributes
 public:
-	int		m_optTrayCorner;//DeviceÀÇ ²ÀÁöÁ¡ R
-	double	m_optTrayUnitSpace;// Unit¿Í Unit°£ÀÌ ¿©À¯°ø°£
-	double	m_optTrayMargin;//Tray¿Í Unit°£ÀÇ ¿©¹é
-	int		m_optTrayOrietationSize;//CornerÀÇ OrientationÇ¥½ÃÀÇ Å©±â
+	int		m_optTrayCorner;//Deviceì˜ ê¼­ì§€ì  R
+	double	m_optTrayUnitSpace;// Unitì™€ Unitê°„ì´ ì—¬ìœ ê³µê°„
+	double	m_optTrayMargin;//Trayì™€ Unitê°„ì˜ ì—¬ë°±
+	int		m_optTrayOrietationSize;//Cornerì˜ Orientationí‘œì‹œì˜ í¬ê¸°
 
 	bool	m_bRedraw;
 
-	//2005/09/07 Ãß°¡
+	//2005/09/07 ì¶”ê°€
 	int		m_SelectUnitX;
 	int		m_SelectUnitY;
 

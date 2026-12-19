@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "SyncSimulator.h"
 
 
@@ -134,7 +134,7 @@ unsigned int CSyncSimulator::ThreadFunction()
 	int nStep = 0;
 	MSG Msg;
 	while (IsStopped() == FALSE) {
-		//socket message ó��
+		//socket message 처리
 		if (PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
 			TranslateMessage(&Msg);
 			DispatchMessage(&Msg);

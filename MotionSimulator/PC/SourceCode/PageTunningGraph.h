@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
-// CPageTunningGraph ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPageTunningGraph ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 #include "CbyThread.h"
 
 class CPageTunningGraph : public CMSTabPage , public CbyThread
@@ -27,7 +27,7 @@ public:
 		_GRAPH_LINE_COLOR_DOF7 = RGB(200, 50, 100)
 	};
 
-	CPageTunningGraph(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CPageTunningGraph(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CPageTunningGraph();
 
 	void UpdateGraphPropertys();
@@ -58,13 +58,13 @@ public:
 	long	m_TimeStampBase;
 	long	m_TimeStampOffset;
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PAGE_TUNNING_GRAPH };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+Ôªø#include "stdafx.h"
 #include "PluginDirt2.h"
 
 
@@ -16,7 +16,7 @@ CPluginDirt2::CPluginDirt2()
 	m_MotionFilter.m_CollisionLevel[_DOF_SWAY] = 70;
 	m_MotionFilter.m_CollisionLevel[_DOF_HEAVE] = 70;
 	//}
-	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//¿˙º” º≠Ω∫∆Êº« ¡∂¿˝ « ≈Õ
+	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//Ï†ÄÏÜç ÏÑúÏä§ÌéúÏÖò Ï°∞Ï†à ÌïÑÌÑ∞
 	//m_MotionFilter.m_JumpeffectSuspensionReference = -100;
 }
 
@@ -135,11 +135,11 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 				break;
 			case 2:
 				if (m_TelemetryData->Time != 0) {// Game start
-												 //¬˜√º¡ﬂΩ…¿ª ±‚¡ÿ¿∏∑Œ √≥∏Æ«œ∏È ªÁ∂˜¿Ã ¥¿≥¢¥¬ √º∞®∞˙ ¥Ÿ∏£∞‘ ¥¿≤∏¡¯¥Ÿ. ªÁøÎ«œ∏È æ»µ 
+												 //Ï∞®Ï≤¥Ï§ëÏã¨ÏùÑ Í∏∞Ï§ÄÏúºÎ°ú Ï≤òÎ¶¨ÌïòÎ©¥ ÏÇ¨ÎûåÏù¥ ÎäêÎÅºÎäî Ï≤¥Í∞êÍ≥º Îã§Î•¥Í≤å ÎäêÍª¥ÏßÑÎã§. ÏÇ¨Ïö©ÌïòÎ©¥ ÏïàÎê®
 												 /*
 												 m_Geometry.m_Yaw = m_TelemetryData->Yaw * 100.0 + 128;
-												 m_Geometry.m_Roll = (fabs(m_TelemetryData->Roll) * 180.0 / _PI - 90) / 16.46 * 128.0 + 128;//√÷¥Î∞¢ 16.46
-												 m_Geometry.m_Pitch = -(m_TelemetryData->Pitch * 180.0 / _PI) / 7.69 * 128.0 * 2 + 128;//√÷¥Î∞¢ 7.69
+												 m_Geometry.m_Roll = (fabs(m_TelemetryData->Roll) * 180.0 / _PI - 90) / 16.46 * 128.0 + 128;//ÏµúÎåÄÍ∞Å 16.46
+												 m_Geometry.m_Pitch = -(m_TelemetryData->Pitch * 180.0 / _PI) / 7.69 * 128.0 * 2 + 128;//ÏµúÎåÄÍ∞Å 7.69
 												 m_Geometry.m_Heave = cos(m_TelemetryData->Roll) * m_TelemetryData->Acceleration[1] * 100.0 + 128;
 												 */
 					
@@ -154,12 +154,12 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 
 					m_Geometry.m_SuspensionPitch = m_MotionFilter.Do_HighPassFilter(_DOF_SURGE, (((m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionFrontRight) / 2.0) -
 						((m_TelemetryData->PositionofSuspensionRearLeft + m_TelemetryData->PositionofSuspensionRearRight) / 2.0)) * 5.0);
-					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch *= (m_TelemetryData->Speed / 60);//¿˙º”¿œ ∂ß ≥ π´ ¥ﬁ∞°¥⁄ ∞≈∑¡ º”µµ∞° ¥¿∏±ºˆ∑œ º≠Ω∫∆Êº« ¿˚øÎæ»«‘
+					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch *= (m_TelemetryData->Speed / 60);//Ï†ÄÏÜçÏùº Îïå ÎÑàÎ¨¥ Îã¨Í∞ÄÎã• Í±∞Î†§ ÏÜçÎèÑÍ∞Ä ÎäêÎ¶¥ÏàòÎ°ù ÏÑúÏä§ÌéúÏÖò Ï†ÅÏö©ÏïàÌï®
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -20);
 					//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + m_TelemetryData->GForceLongitudinal * -40 + CollisionPitch;
 					m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -60) + CollisionPitch;
 
-					// ∞ÊªÁ ∂«¥¬ ∫Ò≈ª±Ê¿« ¥¿≥¶√≥∏Æ   - (m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH)
+					// Í≤ΩÏÇ¨ ÎòêÎäî ÎπÑÌÉàÍ∏∏Ïùò ÎäêÎÇåÏ≤òÎ¶¨   - (m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH)
 					m_Geometry.m_Roll = -(m_TelemetryData->RollVector[1] * _CONVERT_RAD_ROLL_HALF);
 					m_Geometry.m_Pitch = -(m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -185,9 +185,9 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 						}
 					}
 
-					// tacking loss √≥∏Æ
+					// tacking loss Ï≤òÎ¶¨
 					m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterSway(m_TelemetryData->GForceLateral, m_TelemetryData->GForceLongitudinal, m_TelemetryData->GForceLateral * 6);
-					// jumpΩ√ Heaveø° ¥Î«— ¬˜∑Æ ≥Ù¿Ã √≥∏Æ
+					// jumpÏãú HeaveÏóê ÎåÄÌïú Ï∞®Îüâ ÎÜíÏù¥ Ï≤òÎ¶¨
 					double jumpvector = m_MotionFilter.Do_JumpFilter(
 						(m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionRearLeft
 							+ m_TelemetryData->PositionofSuspensionFrontRight + m_TelemetryData->PositionofSuspensionRearRight) / 4, m_TelemetryData->Position[1], m_TelemetryData->RollVector[1], m_TelemetryData->PitchVector[1]);
@@ -195,13 +195,13 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 					if (m_MotionFilter.m_bJumpEffect == true) {
 						//TRACE(_T("\n %lu %f "), clock(), (m_TelemetryData->PitchVector[1] - m_MotionFilter.m_JumpCarPositionPitchReference) * 300);
 						m_Geometry.m_Roll += (m_MotionFilter.m_JumpCarPositionRollReference - m_TelemetryData->RollVector[1]) * _CONVERT_RAD_ROLL_HALF;
-						// ∞ÊªÁ ∂«¥¬ ∫Ò≈ª±Ê¿« ¥¿≥¶√≥∏Æ∏¶ ¿ÃπÃ «ﬂ¿∏π«∑Œ ªË¡¶
+						// Í≤ΩÏÇ¨ ÎòêÎäî ÎπÑÌÉàÍ∏∏Ïùò ÎäêÎÇåÏ≤òÎ¶¨Î•º Ïù¥ÎØ∏ ÌñàÏúºÎØÄÎ°ú ÏÇ≠Ï†ú
 						//m_Geometry.m_Pitch += (m_MotionFilter.m_JumpCarPositionPitchReference - m_TelemetryData->PitchVector[1]) * _CONVERT_RAD_PITCH;
-						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//¬¯¡ˆ ¡ﬂø° æ∆∑°±Ó¡ˆ øœ¿¸»˜ ≥ª∑¡∞° ¿÷¿∏∏È ∂•ø° ¥Í¿ª ∂ß¿« √Ê∞›«•«ˆ¿Ã æ»µ… ºˆ ¿÷æÓ ¡¶«—«ÿæﬂ«—¥Ÿ. 
+						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//Ï∞©ÏßÄ Ï§ëÏóê ÏïÑÎûòÍπåÏßÄ ÏôÑÏ†ÑÌûà ÎÇ¥Î†§Í∞Ä ÏûàÏúºÎ©¥ ÎïÖÏóê ÎãøÏùÑ ÎïåÏùò Ï∂©Í≤©ÌëúÌòÑÏù¥ ÏïàÎê† Ïàò ÏûàÏñ¥ Ï†úÌïúÌï¥ÏïºÌïúÎã§. 
 					}
 
-					// º”µµ∞° 60km¿ÃªÛ ¡÷«‡ ¡ﬂ¿œ ∂ß πÃºº«— ¡¯µø¿ª πﬂª˝Ω√ƒ— µµ∑Œø° µ˚∂Û ¿¸«Ù ¡¯µø¿Ã πﬂª˝µ«¡ˆ æ ¥¬ ±∏∞£¿ª √≥∏Æ«—¥Ÿ.
-					// ¡°«¡ ¡ﬂø°¥¬ ≥Î∏Èø° ¥Íæ∆ ¿÷¡ˆ æ ¿∏π«∑Œ ¡¯µø√≥∏Æ∏¶ «œ¡ˆ æ ¥¬¥Ÿ.
+					// ÏÜçÎèÑÍ∞Ä 60kmÏù¥ÏÉÅ Ï£ºÌñâ Ï§ëÏùº Îïå ÎØ∏ÏÑ∏Ìïú ÏßÑÎèôÏùÑ Î∞úÏÉùÏãúÏºú ÎèÑÎ°úÏóê Îî∞Îùº Ï†ÑÌòÄ ÏßÑÎèôÏù¥ Î∞úÏÉùÎêòÏßÄ ÏïäÎäî Íµ¨Í∞ÑÏùÑ Ï≤òÎ¶¨ÌïúÎã§.
+					// Ï†êÌîÑ Ï§ëÏóêÎäî ÎÖ∏Î©¥Ïóê ÎãøÏïÑ ÏûàÏßÄ ÏïäÏúºÎØÄÎ°ú ÏßÑÎèôÏ≤òÎ¶¨Î•º ÌïòÏßÄ ÏïäÎäîÎã§.
 					if (m_MotionFilter.m_bJumpEffect == false && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 						double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData->Speed);
 						if (speed > 60) {
@@ -233,8 +233,8 @@ extfunc:;
 
 
 /*
-// Simtools Dirt2 Pluginø°º≠ πﬂ√È
-// extdata='0' ¡∂∞«
+// Simtools Dirt2 PluginÏóêÏÑú Î∞úÏ∑å
+// extdata='0' Ï°∞Í±¥
 
 Private MyOutsim_Internal As New OutSim
 Private Structure OutSim

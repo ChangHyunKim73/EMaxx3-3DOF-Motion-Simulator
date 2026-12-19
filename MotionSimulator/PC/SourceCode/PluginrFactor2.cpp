@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginrFactor2.h"
 
 
@@ -28,7 +28,7 @@ bool CPluginrFactor2::ConnectToGame()
 	m_hMapFile = OpenFileMapping(PAGE_READONLY, FALSE, szName);
 	if (!m_hMapFile)
 	{
-		//°ÔÀÓ ½ÇÇà ÁßÀÌ ¾Æ´Ï¸é °è¼Ó ¿¡·¯¸Þ¼¼Áö°¡ ¶ß¹Ç·Î 
+		//ê²Œìž„ ì‹¤í–‰ ì¤‘ì´ ì•„ë‹ˆë©´ ê³„ì† ì—ëŸ¬ë©”ì„¸ì§€ê°€ ëœ¨ë¯€ë¡œ 
 		//MessageBoxA(GetActiveWindow(), "OpenFileMapping failed (Telemetry)", "rFactor2", MB_OK);
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
@@ -38,7 +38,7 @@ bool CPluginrFactor2::ConnectToGame()
 	if (!m_pBuffer)
 	{
 		CloseHandle(m_hMapFile);
-		//°ÔÀÓ ½ÇÇà ÁßÀÌ ¾Æ´Ï¸é °è¼Ó ¿¡·¯¸Þ¼¼Áö°¡ ¶ß¹Ç·Î 
+		//ê²Œìž„ ì‹¤í–‰ ì¤‘ì´ ì•„ë‹ˆë©´ ê³„ì† ì—ëŸ¬ë©”ì„¸ì§€ê°€ ëœ¨ë¯€ë¡œ 
 		//MessageBoxA(GetActiveWindow(), "MapViewOfFile failed (Telemetry)", "rFactor2", MB_OK);
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
@@ -101,12 +101,12 @@ unsigned int CPluginrFactor2::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2);
 
 						m_Geometry.m_Surge = CollisionPitch;
-						if (m_Geometry.m_Speed < 60) // °ÔÀÓÀÚÃ¼¿¡¼­ °ÅÀÇ ¸ØÃß´Â ½ÃÁ¡¿¡¼­ ³Ê¹« ´ú·¯°Å¸²ÀÌ ½ÉÇØÁö´Â ¹®Á¦¸¦ º¸¿Ï
+						if (m_Geometry.m_Speed < 60) // ê²Œìž„ìžì²´ì—ì„œ ê±°ì˜ ë©ˆì¶”ëŠ” ì‹œì ì—ì„œ ë„ˆë¬´ ëœëŸ¬ê±°ë¦¼ì´ ì‹¬í•´ì§€ëŠ” ë¬¸ì œë¥¼ ë³´ì™„
 							m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2.5) * (m_Geometry.m_Speed / 60.0);
 						else
 							m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2.5);
 
-						// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®   - (m_TelemetryData->pitch * 300)
+						// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬   - (m_TelemetryData->pitch * 300)
 
 						m_Geometry.m_Roll = -(roll * _CONVERT_RAD_ROLL_HALF);
 						m_Geometry.m_Pitch = -(pitch * _CONVERT_RAD_PITCH);
@@ -116,13 +116,13 @@ unsigned int CPluginrFactor2::ThreadFunction()
 						m_Geometry.m_Heave = ((m_TelemetryData->mWheels[0].mRideHeight + m_TelemetryData->mWheels[2].mRideHeight
 							+ m_TelemetryData->mWheels[1].mRideHeight + m_TelemetryData->mWheels[3].mRideHeight)) * -10.0 +
 							m_TelemetryData->mLocalAccel.y * 2.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->mLocalAccel.y * 1);
-						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//ºê·¹ÀÌÅ· ½Ã ¾Æ·¡·Î ´Ù¿îµÇ´Â ´À³¦À» ÁÖ±âÀ§ÇØ
+						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//ë¸Œë ˆì´í‚¹ ì‹œ ì•„ëž˜ë¡œ ë‹¤ìš´ë˜ëŠ” ëŠë‚Œì„ ì£¼ê¸°ìœ„í•´
 
-						// tacking loss Ã³¸®
+						// tacking loss ì²˜ë¦¬
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData->mWheels[0].mGripFract + m_TelemetryData->mWheels[1].mGripFract + m_TelemetryData->mWheels[2].mGripFract + m_TelemetryData->mWheels[3].mGripFract) / 4.0, (int)(m_TelemetryData->mLocalAccel.x * 8));
 
-						// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ý½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ýµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
+						// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = _CONVERT_SPEED_MILE_KM(sqrt((m_TelemetryData->mLocalVel.x * m_TelemetryData->mLocalVel.x)
 								+ (m_TelemetryData->mLocalVel.y * m_TelemetryData->mLocalVel.y)

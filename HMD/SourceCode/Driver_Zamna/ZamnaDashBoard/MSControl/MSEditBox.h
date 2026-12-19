@@ -1,4 +1,4 @@
-#if !defined(AFX_MSEDITBOX_H__9CECF3E6_5C4C_11D2_90CC_00104B2C8FCC__INCLUDED_)
+Ôªø#if !defined(AFX_MSEDITBOX_H__9CECF3E6_5C4C_11D2_90CC_00104B2C8FCC__INCLUDED_)
 #define AFX_MSEDITBOX_H__9CECF3E6_5C4C_11D2_90CC_00104B2C8FCC__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -55,12 +55,12 @@ public:
 	void	SetRange(double nMinValue,double nMaxValue);
 	bool	CheckRange();
 	bool	isChangeData();
-	void	OnEditor();		//2005/04/21 √ﬂ∞°
+	void	OnEditor();		//2005/04/21 Ï∂îÍ∞Ä
 // Attributes
 public:
 	enumEditBoxStyle m_Style;
-	bool	m_bOnEdit;//Edit¡ﬂ¿Œ∞°?
-	bool	m_bReadonly;	//2005/04/21 √ﬂ∞°
+	bool	m_bOnEdit;//EditÏ§ëÏù∏Í∞Ä?
+	bool	m_bReadonly;	//2005/04/21 Ï∂îÍ∞Ä
 
 // Operations
 public:

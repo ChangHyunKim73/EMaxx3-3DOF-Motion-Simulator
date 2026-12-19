@@ -1,4 +1,4 @@
-#if !defined(AFX_MSButton_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_)
+ï»¿#if !defined(AFX_MSButton_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_)
 #define AFX_MSButton_H__1143C55B_B3B3_4610_851C_2CAAA94E171D__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -34,7 +34,7 @@ public:
 	int m_nIconPosition;//0 : left , 1 : top , 2 : right , 3: down
 	CSize m_csIconSize;
 
-	//2005/04/22 Ãß»ç
+	//2005/04/22 ì¶”ì‚¬
 	bool		m_bVisibleLamp;
 	bool		m_bLampON;
 	CPoint		m_LampPosition;
@@ -79,7 +79,7 @@ public:
 	void SetButtonColor(COLORREF Color);
 	void SetTextColor(COLORREF Color);
 
-	//2005/04/22 Ãß°¡
+	//2005/04/22 ì¶”ê°€
 	void SetLampEnable(bool bVisible);
 	void SetLampDimension(CPoint Position = CPoint(5,5),CSize LampSize = CSize(5,5),COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));
 	void SetLampDimension(int X = 5,int Y = 5,int CX = 5,int CY = 5,COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));

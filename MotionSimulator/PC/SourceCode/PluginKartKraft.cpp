@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginKartKraft.h"
 
 
@@ -167,11 +167,11 @@ void CPluginKartKraft::OnReceive(int nErrorCode)
 					}
 				}
 
-				// tacking loss Ã³¸®
+				// tacking loss ì²˜ë¦¬
 				m_Geometry.m_TractionLoss = m_TelemetryData.TractionLoss * _CONVERT_RAD_ROLL;
 
-				// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ý½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ýµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
-				// Á¡ÇÁ Áß¿¡´Â ³ë¸é¿¡ ´ê¾Æ ÀÖÁö ¾ÊÀ¸¹Ç·Î Áøµ¿Ã³¸®¸¦ ÇÏÁö ¾Ê´Â´Ù.
+				// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
+				// ì í”„ ì¤‘ì—ëŠ” ë…¸ë©´ì— ë‹¿ì•„ ìžˆì§€ ì•Šìœ¼ë¯€ë¡œ ì§„ë™ì²˜ë¦¬ë¥¼ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 				if (m_MotionFilter.m_bJumpEffect == false && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 					double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.Speed);
 					//double speed = m_TelemetryData.Speed;

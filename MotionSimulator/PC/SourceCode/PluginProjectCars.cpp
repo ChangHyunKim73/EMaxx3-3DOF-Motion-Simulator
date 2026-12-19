@@ -1,9 +1,9 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginProjectCars.h"
 
 //
 // Patch
-// ProjectCars ½ÇÇà ÈÄ ¼³Á¤¿¡¼­ UDP¿É¼ÇÀ» '1'·Î ¼³Á¤
+// ProjectCars ì‹¤í–‰ í›„ ì„¤ì •ì—ì„œ UDPì˜µì…˜ì„ '1'ë¡œ ì„¤ì •
 //
 
 CPluginProjectCars::CPluginProjectCars()
@@ -165,7 +165,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 								double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.2);
 								m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.4);
 
-								// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®
+								// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬
 								m_Geometry.m_Roll = (m_TelemetryData->sOrientation[2] * _CONVERT_RAD_ROLL);
 								m_Geometry.m_Pitch = -(m_TelemetryData->sOrientation[0] * _CONVERT_RAD_PITCH);
 								m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -183,11 +183,11 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 
 
 
-								// tacking loss Ã³¸®
+								// tacking loss ì²˜ë¦¬
 								m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireGrip(
 									(double)(m_TelemetryData->sTyreGrip[0] + m_TelemetryData->sTyreGrip[1] + m_TelemetryData->sTyreGrip[2] + m_TelemetryData->sTyreGrip[3]) / 4.0, m_Geometry.m_Roll);
 
-								// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ý½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ýµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
+								// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 									double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData->sSpeed);
 									if (speed > 60) {
@@ -200,7 +200,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 
 								DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)m_TelemetryData, NULL);
 								//m_TelemetryData->sGameSessionState  >= 80 : Competition game
-								//m_TelemetryData->sGameSessionState  >= 90 : Time trial game, lap timeÀº Ç×»ó -1
+								//m_TelemetryData->sGameSessionState  >= 90 : Time trial game, lap timeì€ í•­ìƒ -1
 								if (m_TelemetryData->sGameSessionState < 90) {
 									if (m_CurrentTime > 0 && m_PreviousTime == m_CurrentTime) {
 										if (_GetTimer(m_Timer) > gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) {
@@ -222,7 +222,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 									else {
 										_TimerReset(m_Timer);
 										m_PreviousTime = m_CurrentTime;
-										if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Ãâ¹ßÀü Á¤Áö¼±¿¡¼­ ¾Ç¼¿¹ßÀ» ¶§ Â÷ÀÇ Áøµ¿À» Ç¥Çö
+										if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//ì¶œë°œì „ ì •ì§€ì„ ì—ì„œ ì•…ì…€ë°œì„ ë•Œ ì°¨ì˜ ì§„ë™ì„ í‘œí˜„
 											//m_Geometry.m_Roll = 128 + (m_TelemetryData->sRpm - 1000.0) / 2000.0;
 											if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 												if (m_TelemetryData->sRpm > 0)

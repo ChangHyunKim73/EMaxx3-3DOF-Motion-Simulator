@@ -1,4 +1,4 @@
-// DlgDebug.cpp : ���� �����Դϴ�.
+﻿// DlgDebug.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CDlgDebug ��ȭ �����Դϴ�.
+// CDlgDebug 대화 상자입니다.
 
 IMPLEMENT_DYNAMIC(CDlgDebug, CDialogEx)
 
@@ -41,14 +41,14 @@ BEGIN_MESSAGE_MAP(CDlgDebug, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CDlgDebug �޽��� ó�����Դϴ�.
+// CDlgDebug 메시지 처리기입니다.
 
 
 BOOL CDlgDebug::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// TODO:  ���⿡ �߰� �ʱ�ȭ �۾��� �߰��մϴ�.
+	// TODO:  여기에 추가 초기화 작업을 추가합니다.
 	//ShowWindow(SW_SHOW);
 	
 	//m_Serial.PortOpen(9, 250000);
@@ -56,13 +56,13 @@ BOOL CDlgDebug::OnInitDialog()
 	//SetTimer(0, 1, NULL);
 	//MessageBox(_T("Hi"), _T("VR"), MB_OK);
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ����: OCX �Ӽ� �������� FALSE�� ��ȯ�ؾ� �մϴ�.
+				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
 }
 
 
 void CDlgDebug::PostNcDestroy()
 {
-	// TODO: ���⿡ Ư��ȭ�� �ڵ带 �߰� ��/�Ǵ� �⺻ Ŭ������ ȣ���մϴ�.
+	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
 	delete this;
 	//m_Serial.PortClose();
 	CDialogEx::PostNcDestroy();
@@ -71,7 +71,7 @@ void CDlgDebug::PostNcDestroy()
 
 void CDlgDebug::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: ���⿡ �޽��� ó���� �ڵ带 �߰� ��/�Ǵ� �⺻���� ȣ���մϴ�.
+	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	KillTimer(0);
 	m_Serial.CommProcess();
 	if (m_Serial.isBufferEmpty() == false) {
@@ -112,53 +112,53 @@ void CDlgDebug::SendFrame(int Command)
 
 void CDlgDebug::OnBnClickedButton1()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x10);
 }
 
 void CDlgDebug::OnBnClickedButton2()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x11);
 }
 
 
 void CDlgDebug::OnBnClickedButton3()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x12);
 }
 
 
 void CDlgDebug::OnBnClickedButton4()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x13);
 }
 
 
 void CDlgDebug::OnBnClickedButton5()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x20);
 }
 
 
 void CDlgDebug::OnBnClickedButton6()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x21);
 }
 
 
 void CDlgDebug::OnBnClickedButton7()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x50);
 }
 
 void CDlgDebug::OnBnClickedButton8()
 {
-	// TODO: ���⿡ ��Ʈ�� �˸� ó���� �ڵ带 �߰��մϴ�.
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SendFrame(0x51);
 }

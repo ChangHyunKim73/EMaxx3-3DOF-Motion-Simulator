@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "SerialComm.h"
 #include "PluginGame.h"
 
@@ -61,14 +61,14 @@ public:
 	};
 
 	struct _MOTION_VALUE {
-		double Min;//UI»óÀÇ ¸ğ¼ÇÀ§Ä¡ ÃÖ¼Ò°ª
-		double Max;//UI»óÀÇ ¸ğ¼ÇÀ§Ä¡ ÃÖ´ë°ª
-		double ScaleMin;//ÇÏµå¿ş¾î»óÀÇ ¸ğ¼ÇÀ§Ä¡ ÃÖ¼Ò°ª
-		double ScaleMax;//ÇÏµå¿ş¾î»óÀÇ ¸ğ¼ÇÀ§Ä¡ ÃÖ´ë°ª
-		double InitialValue;//UI»óÀÇ ¸ğ¼Ç ÃÊ±âÀ§Ä¡
-		double CurrentValue;//UI»óÀÇ ¸ğ¼Ç ÇöÀçÀ§Ä¡
-		double ScaleValue;//ÇÏµå¿ş¾î»óÀÇ ¸ğ¼Ç ÇöÀçÀ§Ä¡
-		double PrevScaleValue;// ÇÏµå¿ş¾î»óÀÇ ¸ğ¼Ç ÀÌÀüÀ§Ä¡
+		double Min;//UIìƒì˜ ëª¨ì…˜ìœ„ì¹˜ ìµœì†Œê°’
+		double Max;//UIìƒì˜ ëª¨ì…˜ìœ„ì¹˜ ìµœëŒ€ê°’
+		double ScaleMin;//í•˜ë“œì›¨ì–´ìƒì˜ ëª¨ì…˜ìœ„ì¹˜ ìµœì†Œê°’
+		double ScaleMax;//í•˜ë“œì›¨ì–´ìƒì˜ ëª¨ì…˜ìœ„ì¹˜ ìµœëŒ€ê°’
+		double InitialValue;//UIìƒì˜ ëª¨ì…˜ ì´ˆê¸°ìœ„ì¹˜
+		double CurrentValue;//UIìƒì˜ ëª¨ì…˜ í˜„ì¬ìœ„ì¹˜
+		double ScaleValue;//í•˜ë“œì›¨ì–´ìƒì˜ ëª¨ì…˜ í˜„ì¬ìœ„ì¹˜
+		double PrevScaleValue;// í•˜ë“œì›¨ì–´ìƒì˜ ëª¨ì…˜ ì´ì „ìœ„ì¹˜
 		bool bEnable;
 	};
 

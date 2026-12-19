@@ -1,48 +1,48 @@
-// stdafx.h : ÀÚÁÖ »ç¿ëÇÏÁö¸¸ ÀÚÁÖ º¯°æµÇÁö´Â ¾Ê´Â
-// Ç¥ÁØ ½Ã½ºÅÛ Æ÷ÇÔ ÆÄÀÏ ¶Ç´Â ÇÁ·ÎÁ§Æ® °ü·Ã Æ÷ÇÔ ÆÄÀÏÀÌ
-// µé¾î ÀÖ´Â Æ÷ÇÔ ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// stdafx.h : ìì£¼ ì‚¬ìš©í•˜ì§€ë§Œ ìì£¼ ë³€ê²½ë˜ì§€ëŠ” ì•ŠëŠ”
+// í‘œì¤€ ì‹œìŠ¤í…œ í¬í•¨ íŒŒì¼ ë˜ëŠ” í”„ë¡œì íŠ¸ ê´€ë ¨ í¬í•¨ íŒŒì¼ì´
+// ë“¤ì–´ ìˆëŠ” í¬í•¨ íŒŒì¼ì…ë‹ˆë‹¤.
 
 #pragma once
 
 #ifndef VC_EXTRALEAN
-#define VC_EXTRALEAN            // °ÅÀÇ »ç¿ëµÇÁö ¾Ê´Â ³»¿ëÀº Windows Çì´õ¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù.
+#define VC_EXTRALEAN            // ê±°ì˜ ì‚¬ìš©ë˜ì§€ ì•ŠëŠ” ë‚´ìš©ì€ Windows í—¤ë”ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤.
 #endif
 
 #include "targetver.h"
 
-#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // ÀÏºÎ CString »ı¼ºÀÚ´Â ¸í½ÃÀûÀ¸·Î ¼±¾ğµË´Ï´Ù.
+#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // ì¼ë¶€ CString ìƒì„±ìëŠ” ëª…ì‹œì ìœ¼ë¡œ ì„ ì–¸ë©ë‹ˆë‹¤.
 
-#include <afxwin.h>         // MFC ÇÙ½É ¹× Ç¥ÁØ ±¸¼º ¿ä¼ÒÀÔ´Ï´Ù.
-#include <afxext.h>         // MFC È®ÀåÀÔ´Ï´Ù.
+#include <afxwin.h>         // MFC í•µì‹¬ ë° í‘œì¤€ êµ¬ì„± ìš”ì†Œì…ë‹ˆë‹¤.
+#include <afxext.h>         // MFC í™•ì¥ì…ë‹ˆë‹¤.
 
 #ifndef _AFX_NO_OLE_SUPPORT
-#include <afxole.h>         // MFC OLE Å¬·¡½ºÀÔ´Ï´Ù.
-#include <afxodlgs.h>       // MFC OLE ´ëÈ­ »óÀÚ Å¬·¡½ºÀÔ´Ï´Ù.
-#include <afxdisp.h>        // MFC ÀÚµ¿È­ Å¬·¡½ºÀÔ´Ï´Ù.
+#include <afxole.h>         // MFC OLE í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
+#include <afxodlgs.h>       // MFC OLE ëŒ€í™” ìƒì í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
+#include <afxdisp.h>        // MFC ìë™í™” í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
 #endif // _AFX_NO_OLE_SUPPORT
 
 #ifndef _AFX_NO_DB_SUPPORT
-#include <afxdb.h>                      // MFC ODBC µ¥ÀÌÅÍº£ÀÌ½º Å¬·¡½ºÀÔ´Ï´Ù.
+#include <afxdb.h>                      // MFC ODBC ë°ì´í„°ë² ì´ìŠ¤ í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
 #endif // _AFX_NO_DB_SUPPORT
 
 #ifndef _AFX_NO_DAO_SUPPORT
-#include <afxdao.h>                     // MFC DAO µ¥ÀÌÅÍº£ÀÌ½º Å¬·¡½ºÀÔ´Ï´Ù.
+#include <afxdao.h>                     // MFC DAO ë°ì´í„°ë² ì´ìŠ¤ í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
 #endif // _AFX_NO_DAO_SUPPORT
 
 #ifndef _AFX_NO_OLE_SUPPORT
-#include <afxdtctl.h>           // Internet Explorer 4 °ø¿ë ÄÁÆ®·Ñ¿¡ ´ëÇÑ MFC Áö¿øÀÔ´Ï´Ù.
+#include <afxdtctl.h>           // Internet Explorer 4 ê³µìš© ì»¨íŠ¸ë¡¤ì— ëŒ€í•œ MFC ì§€ì›ì…ë‹ˆë‹¤.
 #endif
 #ifndef _AFX_NO_AFXCMN_SUPPORT
-#include <afxcmn.h>                     // Windows °ø¿ë ÄÁÆ®·Ñ¿¡ ´ëÇÑ MFC Áö¿øÀÔ´Ï´Ù.
+#include <afxcmn.h>                     // Windows ê³µìš© ì»¨íŠ¸ë¡¤ì— ëŒ€í•œ MFC ì§€ì›ì…ë‹ˆë‹¤.
 #endif // _AFX_NO_AFXCMN_SUPPORT
 
-#include <afxsock.h>            // MFC ¼ÒÄÏ È®Àå
+#include <afxsock.h>            // MFC ì†Œì¼“ í™•ì¥
 #include <afxcontrolbars.h>
 
 #define _TimerReset(ReferenceTime)	ReferenceTime = GetTickCount()
 #define _GetTimer(ReferenceTime)	(unsigned long)(GetTickCount() - (unsigned long)ReferenceTime)
 /*
-// »ç¿ë¹æ¹ı
+// ì‚¬ìš©ë°©ë²•
 case 0:
 _TimerReset(ReferenceTime);
 break;

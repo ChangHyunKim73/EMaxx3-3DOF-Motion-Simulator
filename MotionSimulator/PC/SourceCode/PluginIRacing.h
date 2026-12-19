@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "PluginGame.h"
 
 //
@@ -215,8 +215,8 @@ public:
 	struct irsdk_header
 	{
 		int ver;				// api version 1 for now
-		int status;				// bitfield using irsdk_StatusField	, iRacingÀÇ ¿¬°á»óÅÂ µî
-		int tickRate;			// ticks per second (60 or 360 etc) ,ÃÊ´ç UpdateµÇ´Â È¸¼ö
+		int status;				// bitfield using irsdk_StatusField	, iRacingì˜ ì—°ê²°ìƒíƒœ ë“±
+		int tickRate;			// ticks per second (60 or 360 etc) ,ì´ˆë‹¹ Updateë˜ëŠ” íšŒìˆ˜
 
 								// session information, updated periodicaly
 		int sessionInfoUpdate;	// Incremented when session info changes
@@ -225,13 +225,13 @@ public:
 
 								// State data, output at tickRate
 
-		int numVars;			// length of arra pointed to by varHeaderOffset		// Telemetry DataÀÇ ÃÑ °³¼ö
-		int varHeaderOffset;	// offset to irsdk_varHeader[numVars] array, Describes the variables recieved in varBuf  , µ¥ÀÌÅÍ¿¡¼­ Offset¸¸Å­ ¶³¾îÁø °÷ÀÌ Telemetry Data°¡ ÀÖ´Â Ã¹¹øÂ° À§Ä¡´Ù.
+		int numVars;			// length of arra pointed to by varHeaderOffset		// Telemetry Dataì˜ ì´ ê°œìˆ˜
+		int varHeaderOffset;	// offset to irsdk_varHeader[numVars] array, Describes the variables recieved in varBuf  , ë°ì´í„°ì—ì„œ Offsetë§Œí¼ ë–¨ì–´ì§„ ê³³ì´ Telemetry Dataê°€ ìˆëŠ” ì²«ë²ˆì§¸ ìœ„ì¹˜ë‹¤.
 
-		int numBuf;				// <= IRSDK_MAX_BUFS (3 for now)  , varBufº¯¼ö¿¡ ÀúÀåµÇ´Â ¹è¿­À» ÃÑ ¼ö
+		int numBuf;				// <= IRSDK_MAX_BUFS (3 for now)  , varBufë³€ìˆ˜ì— ì €ì¥ë˜ëŠ” ë°°ì—´ì„ ì´ ìˆ˜
 		int bufLen;				// length in bytes for one line
 		int pad1[2];			// (16 byte align)
-		irsdk_varBuf varBuf[IRSDK_MAX_BUFS]; // buffers of data being written to	, iRacingÀº ½Ç½Ã°£ Telemetry Data¸¦ ¹è¿­ÇüÅÂÀÇ ¹è¿­¿¡ ´õºí¹öÆÛ Ã³·³ ÀúÀåÇÑ´Ù.
+		irsdk_varBuf varBuf[IRSDK_MAX_BUFS]; // buffers of data being written to	, iRacingì€ ì‹¤ì‹œê°„ Telemetry Dataë¥¼ ë°°ì—´í˜•íƒœì˜ ë°°ì—´ì— ë”ë¸”ë²„í¼ ì²˜ëŸ¼ ì €ì¥í•œë‹¤.
 	};
 
 	// sub header used when writing telemetry to disk
@@ -357,7 +357,7 @@ public:
 		bool OnPitRoad;
 	};
 
-	int m_TelemetryDataIndexInfo[110];//106°³
+	int m_TelemetryDataIndexInfo[110];//106ê°œ
 
 
 	CPluginIRacing();

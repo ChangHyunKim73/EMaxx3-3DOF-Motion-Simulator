@@ -1,4 +1,4 @@
-#if !defined(AFX_MSGROUPBOX_H__FB74ABE2_0338_4A53_B1EC_A93BCBD57582__INCLUDED_)
+ï»¿#if !defined(AFX_MSGROUPBOX_H__FB74ABE2_0338_4A53_B1EC_A93BCBD57582__INCLUDED_)
 #define AFX_MSGROUPBOX_H__FB74ABE2_0338_4A53_B1EC_A93BCBD57582__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -37,14 +37,14 @@ public:
 	bool GetVisibleGroupBox();
 	void SetMoveGroupBox(int x,int y);
 	void SetMoveGroupBox(CPoint point);
-	void SetStyle(enumGroupBoxStyle StyleNo); // 2005/05/03 Ãß°¡
+	void SetStyle(enumGroupBoxStyle StyleNo); // 2005/05/03 ì¶”ê°€
 	
 // Attributes
 public:
 	COLORREF	m_clrBackColor;
 	COLORREF	m_clrForeColor;
 	COLORREF	m_clrBorderColor;
-	COLORREF	m_clrTitleColor; // 2005/05/03 Ãß°¡
+	COLORREF	m_clrTitleColor; // 2005/05/03 ì¶”ê°€
 	int			m_nBackgroundMode;//OPAQUE , TRANSPARENT
 	enumGroupBoxStyle	m_GroupBoxStyle;
 	int			m_TitleHeight;

@@ -1,4 +1,4 @@
-// Script.cpp: implementation of the CCScript class.
+ï»¿// Script.cpp: implementation of the CCScript class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -134,21 +134,21 @@ unsigned CCScript::ThreadFunction(void)
 	//	Extension Device,
 
 	//  ** Sequence Control **
-	//  ÆÛÁö°¡ OFFµÈ ÈÄ ÆÛÁö³ëÁñ¿¡¿¡ ¹·Àº ¿ë¾×ÀÌ ÃæºÐÈ÷ ¶³¾îÁú ¼ö ÀÖµµ·Ï 10ÃÊÀÇ ½Ã°£À» ´õ ÁØ´Ù
-	//  º°µµ·Î Ãß°¡µÈ ÅÊÅ©¿¡¼­ ¹ëºê·Î ¿ë¾×ÀÌ °ø±ÞµÉ ¶§ I/O¸¦ Á¦¾îÇÑ´Ù.
+	//  í¼ì§€ê°€ OFFëœ í›„ í¼ì§€ë…¸ì¦ì—ì— ë­ì€ ìš©ì•¡ì´ ì¶©ë¶„ížˆ ë–¨ì–´ì§ˆ ìˆ˜ ìžˆë„ë¡ 10ì´ˆì˜ ì‹œê°„ì„ ë” ì¤€ë‹¤
+	//  ë³„ë„ë¡œ ì¶”ê°€ëœ íƒ±í¬ì—ì„œ ë°¸ë¸Œë¡œ ìš©ì•¡ì´ ê³µê¸‰ë  ë•Œ I/Oë¥¼ ì œì–´í•œë‹¤.
 	//
 	//  ** Situation Event **
-	//  ½ÃÀÛ ÈÄ Dispenser¿¡ ÀÛ¾÷À» ³Ñ±â±â Àü±îÁö Á¦Ç°À» ÇÚµé¸µÇÏ´Â ÀÌº¥Æ® (¿¹:  BeltConveyor, Shuttle Conveyor , Fliiper, Vacuum unit)
-	//  Á¦Ç°À» ¹Þ´Â Interface, µð½ºÆæ½Ì ÈÄ Á¦Ç°À» ³Ñ±â´Â Interface (SMEMA interface ,  »óÀ§Àåºñ¿Í interface)
+	//  ì‹œìž‘ í›„ Dispenserì— ìž‘ì—…ì„ ë„˜ê¸°ê¸° ì „ê¹Œì§€ ì œí’ˆì„ í•¸ë“¤ë§í•˜ëŠ” ì´ë²¤íŠ¸ (ì˜ˆ:  BeltConveyor, Shuttle Conveyor , Fliiper, Vacuum unit)
+	//  ì œí’ˆì„ ë°›ëŠ” Interface, ë””ìŠ¤íŽœì‹± í›„ ì œí’ˆì„ ë„˜ê¸°ëŠ” Interface (SMEMA interface ,  ìƒìœ„ìž¥ë¹„ì™€ interface)
 	//  if(isLoadScript()){
-	//		if(isAvailableFunc("EVENT_ReceiveDevice"){				// Script¿¡¼­ Á¦Ç°¹Þ´Â ÇÔ¼ö°¡ Á¤ÀÇ µÇÀÖ´Â°¡?
-	//			lua_call(L,"EVENT_ReceiveDevice");					// ScriptÀÇ ÇÔ¼ö¸¦ ½ÇÇàÇÑ´Ù.
-	//			bReceive = lua_tointeger(L,1) ? true : false;	// Á¦Ç°À» ¹Þ¾Ò´Ù.
-	//			nDeviceExistInfo = lua_tointeger(L,2);			// Á¦Ç° ¸î°³¸¦ ¹Þ¾Ò´Â°¡? ¹è¿­Á¤º¸
+	//		if(isAvailableFunc("EVENT_ReceiveDevice"){				// Scriptì—ì„œ ì œí’ˆë°›ëŠ” í•¨ìˆ˜ê°€ ì •ì˜ ë˜ìžˆëŠ”ê°€?
+	//			lua_call(L,"EVENT_ReceiveDevice");					// Scriptì˜ í•¨ìˆ˜ë¥¼ ì‹¤í–‰í•œë‹¤.
+	//			bReceive = lua_tointeger(L,1) ? true : false;	// ì œí’ˆì„ ë°›ì•˜ë‹¤.
+	//			nDeviceExistInfo = lua_tointeger(L,2);			// ì œí’ˆ ëª‡ê°œë¥¼ ë°›ì•˜ëŠ”ê°€? ë°°ì—´ì •ë³´
 	//			if(bReceive){
-	//				gProcDispenser.bRequestDevice = true;		// µð½ºÆæ½ÌÀ» ½ÃÀÛÇØ¶ó
-	//				while(gProcDispenser.bRequestDevice == true) Sleep(10);	// ÀÛ¾÷ÀÌ ¿Ï·áµÇ¾ú´Â°¡?
-	//				if(isAvailableFunc("EVENT_TransferDevice"){		// Script¿¡¼­ Á¦Ç°º¸³»´Â ÇÔ¼ö°¡ Á¤ÀÇ µÇÀÖ´Â°¡?
+	//				gProcDispenser.bRequestDevice = true;		// ë””ìŠ¤íŽœì‹±ì„ ì‹œìž‘í•´ë¼
+	//				while(gProcDispenser.bRequestDevice == true) Sleep(10);	// ìž‘ì—…ì´ ì™„ë£Œë˜ì—ˆëŠ”ê°€?
+	//				if(isAvailableFunc("EVENT_TransferDevice"){		// Scriptì—ì„œ ì œí’ˆë³´ë‚´ëŠ” í•¨ìˆ˜ê°€ ì •ì˜ ë˜ìžˆëŠ”ê°€?
 	//
 	//------------------------------------------------
 	//   SMEMA Interface in Lua
@@ -175,7 +175,7 @@ unsigned CCScript::ThreadFunction(void)
 	//		end
 	//		SMEMA_SetMachineReady(0)
 	//		if Proc_IsTimeOver(10) == 0 then
-	//			-- Á¦Ç°ÁøÀÔ¼º°ø
+	//			-- ì œí’ˆì§„ìž…ì„±ê³µ
 	//		end
 	//	until Proc_GetRunMode() == 1
 	//	
@@ -187,8 +187,8 @@ unsigned CCScript::ThreadFunction(void)
 	}
 	
 	if(m_strScriptFileName != ""){
-		// ¸Å¹ø ÆÄÀÏÀ» ÀÐ¾î Ã³¸®
-		// ¸Å¹ø ÆÄÀÏÀ» ÀÐ±âÀ§ÇØ »õ·Î Lua°¡ »ý¼ºµÇ¹Ç·Î Lua¿¡¼­ ¼±¾ðµÈ º¯¼ö´Â ÇÑ¹ø¸¸ »ç¿ëÇÒ ¼ö ÀÖÀ¸¹Ç·Î ½Ã³½ºÀÇ StepÀ¸·Î »ç¿ëÇÒ ¼ö ¾ø´Ù.
+		// ë§¤ë²ˆ íŒŒì¼ì„ ì½ì–´ ì²˜ë¦¬
+		// ë§¤ë²ˆ íŒŒì¼ì„ ì½ê¸°ìœ„í•´ ìƒˆë¡œ Luaê°€ ìƒì„±ë˜ë¯€ë¡œ Luaì—ì„œ ì„ ì–¸ëœ ë³€ìˆ˜ëŠ” í•œë²ˆë§Œ ì‚¬ìš©í•  ìˆ˜ ìžˆìœ¼ë¯€ë¡œ ì‹œí€œìŠ¤ì˜ Stepìœ¼ë¡œ ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤.
 		do{
 			m_L = luaL_newstate();
 			if (m_L) {
@@ -202,7 +202,7 @@ unsigned CCScript::ThreadFunction(void)
 					return FALSE;
 				}
 				/*
-				//Lua¿¡¼­ »ç¿ëÀÚ°¡ Á¤ÀÇÇÑ EVENT_ReceiveDevice ÇÔ¼ö°¡ ÀÖÀ¸¸é ½ÇÇà
+				//Luaì—ì„œ ì‚¬ìš©ìžê°€ ì •ì˜í•œ EVENT_ReceiveDevice í•¨ìˆ˜ê°€ ìžˆìœ¼ë©´ ì‹¤í–‰
 				lua_getglobal(m_L, "EVENT_ReceiveDevice");
 				if (!lua_isfunction(m_L, -1)) {
 					lua_close(m_L);
@@ -229,7 +229,7 @@ unsigned CCScript::ThreadFunction(void)
 		}while(IsStopped() == FALSE && m_bExitScript == false && m_RunIntervalTime > 0);
 		return TRUE;
 
-		// ÇÑ¹øÀÐ¾î °è¼ÓÃ³¸®ÇÔ. ³»ºÎ º¯¼ö¸¦ »ç¿ë°¡´É
+		// í•œë²ˆì½ì–´ ê³„ì†ì²˜ë¦¬í•¨. ë‚´ë¶€ ë³€ìˆ˜ë¥¼ ì‚¬ìš©ê°€ëŠ¥
 		/*
 		m_L = luaL_newstate();
 		if (m_L) {
@@ -305,12 +305,12 @@ int  CCScript::func_IsScriptEnd(lua_State *L)
 //			Input Status (integer) , 0: OFF, 1:ON
 int CCScript::func_IO_GetInputStatus(lua_State *L)
 {
-	// ¼ø°£ÀûÀÎ ³ëÀÌÁî¸¦ Á¦°ÅÇÏ±â À§ÇÑ ÇÊÅÍ¸¦ ÀÚÃ¼ÀûÀ¸·Î Á¦°øÇÑ´Ù.
+	// ìˆœê°„ì ì¸ ë…¸ì´ì¦ˆë¥¼ ì œê±°í•˜ê¸° ìœ„í•œ í•„í„°ë¥¼ ìžì²´ì ìœ¼ë¡œ ì œê³µí•œë‹¤.
 	if(lua_gettop(L) > 0){
 		int input_no = lua_tointeger(L, 1);
 		int OnCount = 0,OffCount = 0;
 		int count = 0;
-		while(count++ < 10){	//10msecµ¿¾È ¼¾¼­½ÅÈ£ »óÅÂ¸¦ ¸ð´ÏÅÍ¸µÇÑ´Ù.
+		while(count++ < 10){	//10msecë™ì•ˆ ì„¼ì„œì‹ í˜¸ ìƒíƒœë¥¼ ëª¨ë‹ˆí„°ë§í•œë‹¤.
 			Sleep(1);
 			//if(gIO.GetInputPort(input_no)) OnCount++;
 			//else OffCount++;

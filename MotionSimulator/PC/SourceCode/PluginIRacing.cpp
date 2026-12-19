@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginIRacing.h"
 
 
@@ -79,7 +79,7 @@ unsigned int CPluginIRacing::ThreadFunction()
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData.LongAccel * 5);
 					m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData.LongAccel * -10);
 
-					// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®   + (m_TelemetryData->Pitch * _CONVERT_RAD_PITCH)
+					// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬   + (m_TelemetryData->Pitch * _CONVERT_RAD_PITCH)
 					m_Geometry.m_Roll = (m_TelemetryData.Roll * _CONVERT_RAD_ROLL_HALF);
 					m_Geometry.m_Pitch =  (m_TelemetryData.Pitch * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Yaw = m_TelemetryData.Yaw * 10;
@@ -89,7 +89,7 @@ unsigned int CPluginIRacing::ThreadFunction()
 						+ m_TelemetryData.LRshockDefl + m_TelemetryData.RRshockDefl) / 4 - 0.00594) * 20000.0)) +
 						m_MotionFilter.Do_LowPassFilter(_DOF_HEAVE, m_TelemetryData.VertAccel * 2) + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData.VertAccel * 2);
 
-					// tacking loss Ã³¸®
+					// tacking loss ì²˜ë¦¬
 					m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterYaw(m_TelemetryData.YawRate);
 					DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);
 				}

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "PluginProjectCars2.h"
 
 //
 // Patch
-// ProjectCars2 ½ÇÇà ÈÄ ¼³Á¤¿¡¼­ UDP¿É¼ÇÀ» '1'·Î ¼³Á¤
+// ProjectCars2 ì‹¤í–‰ í›„ ì„¤ì •ì—ì„œ UDPì˜µì…˜ì„ '1'ë¡œ ì„¤ì •
 //
 
 CPluginProjectCars2::CPluginProjectCars2()
@@ -22,7 +22,7 @@ CPluginProjectCars2::CPluginProjectCars2()
 	//for (int Index = 0; Index < 6; Index++)
 	//	m_MotionFilter.m_HighPassFilterLimit[Index] = 15;
 
-	m_MotionFilter.m_LowPassFilterRatio[9] = 0.1;//°æ»ç ¹× ºñÅ»±æ °æ»ç¿ë ÇÊÅÍ
+	m_MotionFilter.m_LowPassFilterRatio[9] = 0.1;//ê²½ì‚¬ ë° ë¹„íƒˆê¸¸ ê²½ì‚¬ìš© í•„í„°
 
 	m_MotionFilter.m_TractionLossHomingSpeed = 0.8;
 
@@ -160,12 +160,12 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData.sLocalAcceleration[2] * 0.4);
 					m_Geometry.m_Pitch = sus_pitch + MainPitch + CollisionPitch + 128;
 					
-					// °æ»ç ¶Ç´Â ºñÅ»±æÀÇ ´À³¦Ã³¸®
+					// ê²½ì‚¬ ë˜ëŠ” ë¹„íƒˆê¸¸ì˜ ëŠë‚Œì²˜ë¦¬
 					//m_Geometry.m_Pitch -= m_MotionFilter.Do_LowPassFilter(9, double(m_TimingsData.sPartcipants[m_ParticipantIndex].sOrientation[1] - 127) / 256.0 * _PI * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Roll += (m_TelemetryData.sOrientation[2] * _CONVERT_RAD_ROLL);
 					m_Geometry.m_Pitch -= (m_TelemetryData.sOrientation[0] * _CONVERT_RAD_PITCH);
 
-					// Ãæµ¹»óÈ²ÀÌ ¾Æ´Ò ¶§ ±Şºê·¹ÀÌÅ©¸¦ ¹âÀ¸¸é ÃÖ´ëÀÇ ÇÇÄ¡·Î Ã³¸®µÇ¾î ÀÜÁøµ¿Ã³¸®°¡ ¹¯È÷´Â ¹®Á¦¸¦ º¸¿Ï
+					// ì¶©ëŒìƒí™©ì´ ì•„ë‹ ë•Œ ê¸‰ë¸Œë ˆì´í¬ë¥¼ ë°Ÿìœ¼ë©´ ìµœëŒ€ì˜ í”¼ì¹˜ë¡œ ì²˜ë¦¬ë˜ì–´ ì”ì§„ë™ì²˜ë¦¬ê°€ ë¬»íˆëŠ” ë¬¸ì œë¥¼ ë³´ì™„
 					if (fabs(CollisionPitch) < 64) {
 						if (m_Geometry.m_Pitch > 255) m_Geometry.m_Pitch = 255 - (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 						else if (m_Geometry.m_Pitch < 0) m_Geometry.m_Pitch = 0 + (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
@@ -177,11 +177,11 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 						m_MotionFilter.Do_HighPassFilter(2,(((m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 3.0) * 10000) * -1) +
 						m_TelemetryData.sLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.sLocalAcceleration[1] * 0.6) + 128;
 
-					// tacking loss Ã³¸®
+					// tacking loss ì²˜ë¦¬
 					//m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 //						(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 6.0, m_TelemetryData.mLocalAcceleration[0] * 0.15);
 
-					// ¼Óµµ°¡ 60kmÀÌ»ó ÁÖÇà ÁßÀÏ ¶§ ¹Ì¼¼ÇÑ Áøµ¿À» ¹ß»ı½ÃÄÑ µµ·Î¿¡ µû¶ó ÀüÇô Áøµ¿ÀÌ ¹ß»ıµÇÁö ¾Ê´Â ±¸°£À» Ã³¸®ÇÑ´Ù.
+					// ì†ë„ê°€ 60kmì´ìƒ ì£¼í–‰ ì¤‘ì¼ ë•Œ ë¯¸ì„¸í•œ ì§„ë™ì„ ë°œìƒì‹œì¼œ ë„ë¡œì— ë”°ë¼ ì „í˜€ ì§„ë™ì´ ë°œìƒë˜ì§€ ì•ŠëŠ” êµ¬ê°„ì„ ì²˜ë¦¬í•œë‹¤.
 					if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 						double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.sSpeed);
 						if (speed > 60) {
@@ -194,7 +194,7 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 
 					DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);
 					//m_GameStatus >= 80 : Competition game
-					//m_GameStatus >= 90 : Time trial game, lap timeÀº Ç×»ó -1
+					//m_GameStatus >= 90 : Time trial game, lap timeì€ í•­ìƒ -1
 					if (m_GameStatus < 90) {
 						if (m_CurrentTime > 0 && m_PreviousTime == m_CurrentTime) {
 							if (_GetTimer(m_Timer) > gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) {
@@ -216,7 +216,7 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 						else {
 							_TimerReset(m_Timer);
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Ãâ¹ßÀü Á¤Áö¼±¿¡¼­ ¾Ç¼¿¹ßÀ» ¶§ Â÷ÀÇ Áøµ¿À» Ç¥Çö
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//ì¶œë°œì „ ì •ì§€ì„ ì—ì„œ ì•…ì…€ë°œì„ ë•Œ ì°¨ì˜ ì§„ë™ì„ í‘œí˜„
 																												  //m_Geometry.m_Roll = 128 + (m_TelemetryData.sRpm - 1000.0) / 2000.0;
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.sRpm > 0)

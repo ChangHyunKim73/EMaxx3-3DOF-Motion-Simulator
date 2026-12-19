@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 class CMotionFilter
 {
 public:
@@ -50,18 +50,18 @@ public:
 	double	m_LowPassFilterRatio[_MAX_DOF];
 	double	m_LowPassFilterScale[_MAX_DOF];
 
-	bool m_bTractionLossEffect;				// Traction loss°¡ ¹ß»ıÇß³ª?
-	int m_TractionLossDirection;			// ¹ß»ı¹æÇâ 
-	double m_TractionLossPosition;			// Traction loss ¸ğÅÍÃà ÀÌµ¿À§Ä¡
-	double m_TractionLossHomingSpeed;		// Traction loss ÇØÁ¦·Î ÀÎÇØ ¿øÁ¡À¸·Î µ¹¾Æ°¥ ¶§ ¼Óµµ
+	bool m_bTractionLossEffect;				// Traction lossê°€ ë°œìƒí–ˆë‚˜?
+	int m_TractionLossDirection;			// ë°œìƒë°©í–¥ 
+	double m_TractionLossPosition;			// Traction loss ëª¨í„°ì¶• ì´ë™ìœ„ì¹˜
+	double m_TractionLossHomingSpeed;		// Traction loss í•´ì œë¡œ ì¸í•´ ì›ì ìœ¼ë¡œ ëŒì•„ê°ˆ ë•Œ ì†ë„
 
 	bool m_bJumpEffect;
-	double m_JumpPrevSuspensionPosition;	// 4°³ÀÇ ¼­½ºÆæ¼Ç Æò±ÕÀ§Ä¡ ÀÌÀü°ª
+	double m_JumpPrevSuspensionPosition;	// 4ê°œì˜ ì„œìŠ¤íœì…˜ í‰ê· ìœ„ì¹˜ ì´ì „ê°’
 	int	m_JumpCheckCount;
-	double m_JumpeffectSuspensionReference;	// Á¡ÇÁ ½Ã 4°³ÀÇ SuspensionÀÌ ÃÖ´ë·Î ±æ¾îÁø »óÅÂÀÇ Æò±Õ°ª	
-	double m_JumpCarPositionZReference;		// Á¡ÇÁ ½ÃÀÛ ½Ã Â÷ÀÇ ³ôÀÌ°ª
-	double m_JumpCarPositionRollReference;	// Á¡ÇÁ ½ÃÀÛ ½Ã ·Ñ°¢µµ
-	double m_JumpCarPositionPitchReference;	// Á¡ÇÁ ½ÃÀÛ ½Ã ÇÇÄ¡°¢µµ
+	double m_JumpeffectSuspensionReference;	// ì í”„ ì‹œ 4ê°œì˜ Suspensionì´ ìµœëŒ€ë¡œ ê¸¸ì–´ì§„ ìƒíƒœì˜ í‰ê· ê°’	
+	double m_JumpCarPositionZReference;		// ì í”„ ì‹œì‘ ì‹œ ì°¨ì˜ ë†’ì´ê°’
+	double m_JumpCarPositionRollReference;	// ì í”„ ì‹œì‘ ì‹œ ë¡¤ê°ë„
+	double m_JumpCarPositionPitchReference;	// ì í”„ ì‹œì‘ ì‹œ í”¼ì¹˜ê°ë„
 
 	//Washout filter
 	int m_WashoutStep[_MAX_DOF];

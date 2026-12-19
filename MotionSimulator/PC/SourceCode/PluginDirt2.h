@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "PluginGame.h"
 class CPluginDirt2 :
 	public CPluginGame , public CAsyncSocket
@@ -20,7 +20,7 @@ public:
 											//	A value of 1.5 would indicate you're halfway through your second lap.  1.995 would indicate you're almost finished your second lap.
 
 		f32	Position[3];					// The X,Y,Z position of the car in the world
-		f32	Speed;							// The car speed at this point in time.  To get km/hr, multiply this value by 3.6 (I¡¯m not sure why codemasters uses this scale).
+		f32	Speed;							// The car speed at this point in time.  To get km/hr, multiply this value by 3.6 (Iâ€™m not sure why codemasters uses this scale).
 		f32	Velocity[3];					// Velocity X,Y,Z in world space
 		f32	RollVector[3];					// X,Y,Z World space right direction
 		f32	PitchVector[3];					// X,Y,Z World space forward direction
@@ -33,7 +33,7 @@ public:
 		f32	VelocityofSuspensionFrontLeft;
 		f32	VelocityofSuspensionFrontRight;
 		f32	VelocityofWheelRearLeft;		// The speed the rear left wheel is travelling.  I assume this value with Speed subtracted gives wheelspin.  
-											// Although it¡¯s a good 6 km/hr faster than the front, if that¡¯s the case!
+											// Although itâ€™s a good 6 km/hr faster than the front, if thatâ€™s the case!
 		f32	VelocityofWheelRearRight;
 		f32	VelocityofWheelFrontLeft;
 		f32	VelocityofWheelFrontRight;

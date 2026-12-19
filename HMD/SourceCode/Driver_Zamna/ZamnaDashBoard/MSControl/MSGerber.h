@@ -1,4 +1,4 @@
-// MSGerber.h: interface for the CMSGerber class.
+ï»¿// MSGerber.h: interface for the CMSGerber class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -18,8 +18,8 @@ public:
 	struct _gerber_buffer{
 		BYTE	nType;	//0:line , 1:arc , 2:aperture
 		bool	bSwitch;
-		double	x,y;//ARCÀÏ ¶§ È£ÀÇ ¿øÁ¡À» °¡¸®Å²´Ù.
-		double	angle;// ARCÀÇ È¸Àü°¢À» ³ªÅ¸³½´Ù.
+		double	x,y;//ARCì¼ ë•Œ í˜¸ì˜ ì›ì ì„ ê°€ë¦¬í‚¨ë‹¤.
+		double	angle;// ARCì˜ íšŒì „ê°ì„ ë‚˜íƒ€ë‚¸ë‹¤.
 	};
 
 	struct _XY {

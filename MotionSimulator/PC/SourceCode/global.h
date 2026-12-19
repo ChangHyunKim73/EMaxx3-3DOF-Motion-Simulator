@@ -1,14 +1,14 @@
-#ifndef __GLOBAL_H
+ï»¿#ifndef __GLOBAL_H
 #define __GLOBAL_H
 
-//#define HARDWARE_NO_EXIST	//ÇÏµå¿ş¾î°¡ ¾øÀ¸¸é ÀÌºÎºĞÀ» À¯ÁöÇÑ´Ù.
+//#define HARDWARE_NO_EXIST	//í•˜ë“œì›¨ì–´ê°€ ì—†ìœ¼ë©´ ì´ë¶€ë¶„ì„ ìœ ì§€í•œë‹¤.
 
 #define BUILD_NUMBER_SUB	1040
 #define BUILD_NUMBER_COUNTER	14
 #define BUILD_NUMBER	(BUILD_NUMBER_SUB + BUILD_NUMBER_COUNTER)
 
-//#define _HARDWARE_3AXIS_FRONT2AXIS		//3Ãà ¾ÕÂÊ 2Ãà»ç¿ë½Ã¹Ä·¹ÀÌÅÍ
-#define _HARDWARE_3AXIS_REAR2AXIS			//3Ãà µÚÂÊ 2Ãà»ç¿ë½Ã¹Ä·¹ÀÌÅÍ
+//#define _HARDWARE_3AXIS_FRONT2AXIS		//3ì¶• ì•ìª½ 2ì¶•ì‚¬ìš©ì‹œë®¬ë ˆì´í„°
+#define _HARDWARE_3AXIS_REAR2AXIS			//3ì¶• ë’¤ìª½ 2ì¶•ì‚¬ìš©ì‹œë®¬ë ˆì´í„°
 
 #pragma comment( lib , "Script/Lua/lib/lua5.1.lib")
 #pragma comment( lib , "winmm.lib")
@@ -78,19 +78,19 @@ extern HWND							ghWnd_DoEvents;
 extern CWnd							*gpWndTelemetryLog;
 extern TCHAR						gWorkingDirectory[];
 
-// GetTickCountÀÇ ÇØ»óµµ´Â 10~16msec ÀÌ¹Ç·Î 1msec¸¦ »ç¿ëÇÒ ¶§ clock() À» »ç¿ëÇØ¾ßÇÑ´Ù.
-// ´Ü 49ÀÏ¹Û¿¡ »ç¿ëÇÒ ¼ö ¾ø´Ù.
+// GetTickCountì˜ í•´ìƒë„ëŠ” 10~16msec ì´ë¯€ë¡œ 1msecë¥¼ ì‚¬ìš©í•  ë•Œ clock() ì„ ì‚¬ìš©í•´ì•¼í•œë‹¤.
+// ë‹¨ 49ì¼ë°–ì— ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤.
 //#define _TimerReset(ReferenceTime)	ReferenceTime = GetTickCount()
 //#define _GetTimer(ReferenceTime)	(unsigned long)(GetTickCount() - (unsigned long)ReferenceTime)
 #define _TimerReset(ReferenceTime)	ReferenceTime = clock()
 #define _GetTimer(ReferenceTime)	(unsigned long)(clock() - (unsigned long)ReferenceTime)
 
-extern double _SIMULATOR_SPEC_ROLL;	//30.0	//30µµ
-extern double _SIMULATOR_SPEC_PITCH;//	18.0	//18µµ
+extern double _SIMULATOR_SPEC_ROLL;	//30.0	//30ë„
+extern double _SIMULATOR_SPEC_PITCH;//	18.0	//18ë„
 extern double _SIMULATOR_SPEC_HEAVE;//120mm
 
 /*
-// »ç¿ë¹æ¹ı
+// ì‚¬ìš©ë°©ë²•
 case 0:
 	_TimerReset(ReferenceTime);
 	break;
@@ -114,5 +114,5 @@ int DetectComPorts(int *Ports, int PortSize);
 
 // Update History
 // Data			Ver			Ver_sub
-// 2020/03/06	1040		14	; °ÔÀÓ½ÃÀÛ ¹× Á¾·á¿¡ ´ëÇÑ ÀÌº¥Æ®¸¦ ¹ß»ıÇÏ¿© °ÔÀÓÄ«¿îÆÃÀ» Ãß°¡
+// 2020/03/06	1040		14	; ê²Œì„ì‹œì‘ ë° ì¢…ë£Œì— ëŒ€í•œ ì´ë²¤íŠ¸ë¥¼ ë°œìƒí•˜ì—¬ ê²Œì„ì¹´ìš´íŒ…ì„ ì¶”ê°€
 //

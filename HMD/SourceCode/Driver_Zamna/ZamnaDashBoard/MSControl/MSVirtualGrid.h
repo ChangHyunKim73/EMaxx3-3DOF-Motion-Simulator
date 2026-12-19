@@ -1,4 +1,4 @@
-// MSVirtualGrid.h: interface for the MSVirtualGrid class.
+ï»¿// MSVirtualGrid.h: interface for the MSVirtualGrid class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -153,13 +153,13 @@ private:
 	vector<FixedCellInfo*>  m_FixedCellInfo;
 	vector<CellInfo*>		m_CellInfo;
 	bool m_bVirtualMode;
-	bool m_bRowAutoLabeling;//col Ã¹¹øÂ° ½ì¿¡ ÀÚµ¿À¸·Î ¼ıÀÚ¸¦ ¸Å±ä´Ù.
+	bool m_bRowAutoLabeling;//col ì²«ë²ˆì§¸ ìŒì— ìë™ìœ¼ë¡œ ìˆ«ìë¥¼ ë§¤ê¸´ë‹¤.
 	long m_Col,m_Row,m_ColSel,m_RowSel,m_Cols,m_Rows;
 	long m_prevCol,m_prevRow;
 	long m_LeftCol,m_TopRow;
 	long m_EndCol,m_EndRow;
-	int	m_GridVisibleRowCount;//È­¸é¿¡ º¸¿©Áö´Â Grid¿¡¼­ Row CellÀÌ ¸î °³°¡ ÀÖ´ÂÁö
-	int m_GridVisibleColCount;//È­¸é¿¡ º¸¿©Áö´Â Grid¿¡¼­ Col CellÀÌ ¸î °³°¡ ÀÖ´ÂÁö
+	int	m_GridVisibleRowCount;//í™”ë©´ì— ë³´ì—¬ì§€ëŠ” Gridì—ì„œ Row Cellì´ ëª‡ ê°œê°€ ìˆëŠ”ì§€
+	int m_GridVisibleColCount;//í™”ë©´ì— ë³´ì—¬ì§€ëŠ” Gridì—ì„œ Col Cellì´ ëª‡ ê°œê°€ ìˆëŠ”ì§€
 	bool m_bColSelectAll;
 	bool m_bRowSelectAll;
 

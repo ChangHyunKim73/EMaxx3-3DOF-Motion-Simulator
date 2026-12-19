@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "MotionBase.h"
 
 
@@ -43,7 +43,7 @@ CMotionBase::CMotionBase()
 		m_AxisPosition[Index].PrevScaleValue = -9999;
 	}
 
-	//ÃÊ±â¿¡´Â »ç¶÷ÀÌ Å» ¼ö ÀÖµµ·Ï ÃÖ´ëÇÑ ¾Æ·¡·Î ³»·Á°¡ ÀÖ¾î¾ß ÇÑ´Ù.
+	//ì´ˆê¸°ì—ëŠ” ì‚¬ëžŒì´ íƒˆ ìˆ˜ ìžˆë„ë¡ ìµœëŒ€í•œ ì•„ëž˜ë¡œ ë‚´ë ¤ê°€ ìžˆì–´ì•¼ í•œë‹¤.
 	m_MotionValue_Heave->CurrentValue = 0;
 	m_AxisPosition[_MOTIONTYPE_HEAVE].CurrentValue = 0;
 

@@ -1,4 +1,4 @@
-// PageTunningGraph.cpp : ±¸Çö ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// PageTunningGraph.cpp : êµ¬í˜„ íŒŒì¼ì…ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPageTunningGraph ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPageTunningGraph ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 IMPLEMENT_DYNAMIC(CPageTunningGraph, CMSTabPage)
 
@@ -112,14 +112,14 @@ BEGIN_MESSAGE_MAP(CPageTunningGraph, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTunningGraph ¸Ş½ÃÁö Ã³¸®±âÀÔ´Ï´Ù.
+// CPageTunningGraph ë©”ì‹œì§€ ì²˜ë¦¬ê¸°ì…ë‹ˆë‹¤.
 
 
 BOOL CPageTunningGraph::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
-	// TODO:  ¿©±â¿¡ Ãß°¡ ÃÊ±âÈ­ ÀÛ¾÷À» Ãß°¡ÇÕ´Ï´Ù.
+	// TODO:  ì—¬ê¸°ì— ì¶”ê°€ ì´ˆê¸°í™” ì‘ì—…ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
 	int Index;
 	CRect rect,rect2;
 
@@ -213,13 +213,13 @@ BOOL CPageTunningGraph::OnInitDialog()
 	m_Graph1.AddLine(_GRAPH_LINE_DOF6, _GRAPH_LINE_COLOR_DOF6);
 	m_Graph1.AddLine(_GRAPH_LINE_DOF7, _GRAPH_LINE_COLOR_DOF7); 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ¿¹¿Ü: OCX ¼Ó¼º ÆäÀÌÁö´Â FALSE¸¦ ¹İÈ¯ÇØ¾ß ÇÕ´Ï´Ù.
+				  // ì˜ˆì™¸: OCX ì†ì„± í˜ì´ì§€ëŠ” FALSEë¥¼ ë°˜í™˜í•´ì•¼ í•©ë‹ˆë‹¤.
 }
 
 
 void CPageTunningGraph::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: ¿©±â¿¡ ¸Ş½ÃÁö Ã³¸®±â ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº»°ªÀ» È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ë©”ì‹œì§€ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ê°’ì„ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	if (nIDEvent == 0) {
 		LPARAM lParam = (int)(sin((rand() % 360) * _PI / 180.0) * 100 + 128);
 		lParam |= ((int)(cos((rand() % 360) * _PI / 180.0) * 50 + 128)) << 8;
@@ -244,15 +244,15 @@ void CPageTunningGraph::OnTimer(UINT_PTR nIDEvent)
 				m_MotionStep++;
 				break;
 			case 1:
-				// Àı´ë½Ã°¢À¸·Î ½Ã°£À» Ã¼Å©ÇÏ¹Ç·Î ´©ÀûµÇ¾î ¸ğ¼Çµ¿±â°¡ °ÔÀÓ°ú ¸ÂÁö ¾ÊÀ» °¡´É¼ºÀÌ ¾ø´Ù.
-				// ´Ü, Àç»ı¹è¼ÓÀ» 1·Î ¹Û¿¡ ÇÒ ¼ö ¾ø´Ù.
+				// ì ˆëŒ€ì‹œê°ìœ¼ë¡œ ì‹œê°„ì„ ì²´í¬í•˜ë¯€ë¡œ ëˆ„ì ë˜ì–´ ëª¨ì…˜ë™ê¸°ê°€ ê²Œì„ê³¼ ë§ì§€ ì•Šì„ ê°€ëŠ¥ì„±ì´ ì—†ë‹¤.
+				// ë‹¨, ì¬ìƒë°°ì†ì„ 1ë¡œ ë°–ì— í•  ìˆ˜ ì—†ë‹¤.
 				if (m_PlaySpeed == 1.0) {
 					if (m_MotionDataIndex > 0) {
 						if (clock() < (m_TimeStamp[m_MotionDataIndex] + m_TimeStampOffset)) goto extTimer;
 					}
 				}
 				else {
-					// ¸Å »ùÇÃ¸µ½Ã°£À» ºñ±³ÇÏ¹Ç·Î Àç»ı¹è¼ÓºñÀ²¿¡ µû¶ó ´©Àû¿ÀÂ÷°¡ ¹ß»ıµÈ´Ù.
+					// ë§¤ ìƒ˜í”Œë§ì‹œê°„ì„ ë¹„êµí•˜ë¯€ë¡œ ì¬ìƒë°°ì†ë¹„ìœ¨ì— ë”°ë¼ ëˆ„ì ì˜¤ì°¨ê°€ ë°œìƒëœë‹¤.
 					if (m_MotionDataIndex > 0) {
 						if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) goto extTimer;
 					}
@@ -318,7 +318,7 @@ extTimer:;
 
 void CPageTunningGraph::OnBnClickedButtonStart()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bStartMonitor = !m_bStartMonitor;
 
 	if (m_bStartMonitor == true) {
@@ -391,55 +391,55 @@ LRESULT CPageTunningGraph::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 
 void CPageTunningGraph::OnBnClickedCheckLegend1()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[0] = m_chkLegend1.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend2()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[1] = m_chkLegend2.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend3()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[2] = m_chkLegend3.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend4()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[3] = m_chkLegend4.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend5()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[4] = m_chkLegend5.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend6()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[5] = m_chkLegend6.GetCheck();
 }
 
 
 void CPageTunningGraph::OnBnClickedCheckLegend7()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_bCheckLegends[6] = m_chkLegend7.GetCheck();
 }
 
 void CPageTunningGraph::OnBnClickedButtonZoomin()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	if (m_dGraphScale >= 1) {
 		if (m_dGraphScale < 1.999) m_dGraphScale += 0.2;
 	}
@@ -451,7 +451,7 @@ void CPageTunningGraph::OnBnClickedButtonZoomin()
 
 void CPageTunningGraph::OnBnClickedButtonZoomout()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	if (m_dGraphScale > 1)  m_dGraphScale -= 0.2;
 	else {
 		if (m_dGraphScale > 0.599) m_dGraphScale -= 0.1;
@@ -462,7 +462,7 @@ void CPageTunningGraph::OnBnClickedButtonZoomout()
 
 void CPageTunningGraph::OnBnClickedButtonZoomall()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_dGraphScale = 1.0;
 	UpdateGraphPropertys();
 }
@@ -492,13 +492,13 @@ void CPageTunningGraph::UpdateGraphPropertys()
 
 void CPageTunningGraph::OnBnClickedCheckLog()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_Graph1.SetDataLog(m_chkEnableMotionLog.GetCheck());
 }
 
 void CPageTunningGraph::OnBnClickedButtonLoadMotion()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	// load motion data
 	CFileDialog dlg(TRUE, _T("mld"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Motion Log Data (*.mld)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionLogData");
@@ -544,7 +544,7 @@ void CPageTunningGraph::OnBnClickedButtonLoadMotion()
 
 void CPageTunningGraph::OnBnClickedButtonClearMotion()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	// clear motion data
 	m_Graph1.DeleteGraphData(_GRAPH_LINE_DOF1);
 	m_Graph1.DeleteGraphData(_GRAPH_LINE_DOF2);
@@ -563,7 +563,7 @@ void CPageTunningGraph::OnBnClickedButtonClearMotion()
 
 void CPageTunningGraph::OnBnClickedButtonMotionPlay()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	// motion play
 	if (m_bMotionPlay == false) {
 		if (gGame->m_bGameStart == true) {
@@ -611,7 +611,7 @@ void CPageTunningGraph::OnBnClickedButtonMotionPlay()
 
 void CPageTunningGraph::OnBnClickedButtonSaveMotion()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	// save motion data
 	CFileDialog dlg(FALSE, _T("mld"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Motion Log Data (*.mld)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionLogData");
@@ -662,7 +662,7 @@ void CPageTunningGraph::OnBnClickedButtonSaveMotion()
 
 void CPageTunningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: ¿©±â¿¡ ¸Ş½ÃÁö Ã³¸®±â ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº»°ªÀ» È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ë©”ì‹œì§€ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ê°’ì„ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	if (pScrollBar->m_hWnd == m_Slider_PlaySpeed.m_hWnd) {
 		int nPos = m_Slider_PlaySpeed.GetPos() - 5;
 		m_PlaySpeed = (double)nPos * 0.2;
@@ -675,7 +675,7 @@ void CPageTunningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBa
 
 void CPageTunningGraph::OnBnClickedButtonMotionReset()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_MotionStep = 0;
 	m_MotionDataIndex = 0;
 	m_Graph1.SetScrollPos(1);
@@ -707,21 +707,21 @@ unsigned CPageTunningGraph::ThreadFunction()
 				m_MotionStep++;
 				break;
 			case 1:
-				// Àı´ë½Ã°¢À¸·Î ½Ã°£À» Ã¼Å©ÇÏ¹Ç·Î ´©ÀûµÇ¾î ¸ğ¼Çµ¿±â°¡ °ÔÀÓ°ú ¸ÂÁö ¾ÊÀ» °¡´É¼ºÀÌ ¾ø´Ù.
-				// ´Ü, Àç»ı¹è¼ÓÀ» 1·Î ¹Û¿¡ ÇÒ ¼ö ¾ø´Ù.
+				// ì ˆëŒ€ì‹œê°ìœ¼ë¡œ ì‹œê°„ì„ ì²´í¬í•˜ë¯€ë¡œ ëˆ„ì ë˜ì–´ ëª¨ì…˜ë™ê¸°ê°€ ê²Œì„ê³¼ ë§ì§€ ì•Šì„ ê°€ëŠ¥ì„±ì´ ì—†ë‹¤.
+				// ë‹¨, ì¬ìƒë°°ì†ì„ 1ë¡œ ë°–ì— í•  ìˆ˜ ì—†ë‹¤.
 				/*if (m_PlaySpeed == 1.0) {
 					if (m_MotionDataIndex > 0) {
 						if (clock() < (m_TimeStamp[m_MotionDataIndex] + m_TimeStampOffset)) continue;
 					}
 				}
 				else {
-					// ¸Å »ùÇÃ¸µ½Ã°£À» ºñ±³ÇÏ¹Ç·Î Àç»ı¹è¼ÓºñÀ²¿¡ µû¶ó ´©Àû¿ÀÂ÷°¡ ¹ß»ıµÈ´Ù.
+					// ë§¤ ìƒ˜í”Œë§ì‹œê°„ì„ ë¹„êµí•˜ë¯€ë¡œ ì¬ìƒë°°ì†ë¹„ìœ¨ì— ë”°ë¼ ëˆ„ì ì˜¤ì°¨ê°€ ë°œìƒëœë‹¤.
 					if (m_MotionDataIndex > 0) {
 						if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) continue;
 					}
 				}*/
 
-				// ¸Å »ùÇÃ¸µ½Ã°£À» ºñ±³ÇÏ¹Ç·Î Àç»ı¹è¼ÓºñÀ²¿¡ µû¶ó ´©Àû¿ÀÂ÷°¡ ¹ß»ıµÈ´Ù.
+				// ë§¤ ìƒ˜í”Œë§ì‹œê°„ì„ ë¹„êµí•˜ë¯€ë¡œ ì¬ìƒë°°ì†ë¹„ìœ¨ì— ë”°ë¼ ëˆ„ì ì˜¤ì°¨ê°€ ë°œìƒëœë‹¤.
 				if (m_MotionDataIndex > 0) {
 					if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) continue;
 				}

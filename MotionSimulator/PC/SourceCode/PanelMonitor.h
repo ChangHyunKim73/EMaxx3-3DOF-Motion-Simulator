@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "PluginProjectCars.h"
 #include "ArduinoMotionBase.h"
@@ -7,14 +7,14 @@
 #include "MSControl/MSButton8.h"
 
 
-// CPanelMonitor ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPanelMonitor ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 class CPanelMonitor : public CMSPanel
 {
 	DECLARE_DYNAMIC(CPanelMonitor)
 
 public:
-	CPanelMonitor(CWnd* pParent = NULL);   // Ç¥ÁØ »ı¼ºÀÚÀÔ´Ï´Ù.
+	CPanelMonitor(CWnd* pParent = NULL);   // í‘œì¤€ ìƒì„±ìì…ë‹ˆë‹¤.
 	virtual ~CPanelMonitor();
 
 	void ListupData(bool bOnlyMotorParameter = false);
@@ -25,13 +25,13 @@ public:
 
 	CWnd *m_pWndCurrentGame;
 
-// ´ëÈ­ »óÀÚ µ¥ÀÌÅÍÀÔ´Ï´Ù.
+// ëŒ€í™” ìƒì ë°ì´í„°ì…ë‹ˆë‹¤.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_PANEL_MONITOR };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Áö¿øÀÔ´Ï´Ù.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV ì§€ì›ì…ë‹ˆë‹¤.
 
 	DECLARE_MESSAGE_MAP()
 public:

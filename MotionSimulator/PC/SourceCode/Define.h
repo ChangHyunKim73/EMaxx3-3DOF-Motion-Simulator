@@ -1,4 +1,4 @@
-#ifndef _TWOWIGGLE_DEFINE
+О╩©#ifndef _TWOWIGGLE_DEFINE
 #define _TWOWIGGLE_DEFINE
 
 
@@ -68,12 +68,12 @@ struct _IXYZT{
 #define _PI	3.14159265358979
 #define DEC2RAD(A)	(A * _PI / 180.0)
 #define RAD2DEC(A)	(A * 180.0 / _PI)
-//#define _SIMULATOR_SPEC_ROLL	30.0	//30╣╣
-//#define _SIMULATOR_SPEC_PITCH	18.0	//18╣╣
+//#define _SIMULATOR_SPEC_ROLL	30.0	//30К▐└
+//#define _SIMULATOR_SPEC_PITCH	18.0	//18К▐└
 //#define _SIMULATOR_SPEC_HEAVE	120		//120mm
 #define _SIMULATOR_SPEC_DOF_RESOLUTION	128	// +/- 128STEP
 
-//╟╒╣╣(Radian)ю╩ ╫га╕ ╫╨е╘╥я╧ы(0~128)юг ют╥б©║ ╦б╣╣╥о ╨╞х╞
+//Й╟│К▐└(Radian)Л²└ Л▀╓Л═° Л┼╓М│╛К║╓К╟■(0~128)Л²≤ Л·┘К═╔Л≈░ К╖·К▐└К║² КЁ─М≥≤
 #define _CONVERT_RAD_ROLL (180 / _PI * _SIMULATOR_SPEC_DOF_RESOLUTION / _SIMULATOR_SPEC_ROLL)
 #define _CONVERT_RAD_PITCH (180 / _PI * _SIMULATOR_SPEC_DOF_RESOLUTION / _SIMULATOR_SPEC_PITCH)
 #define _CONVERT_SPEED_MILE_KM(MILE)	(MILE * 3.6)

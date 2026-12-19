@@ -1,4 +1,4 @@
-#pragma once
+Ôªø#pragma once
 
 /*------------------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ REVISION HISTORY
 2019-07-30  : Porting to C++ class by KIM CHANG HYUN
 ------------------------------------------------------------------------------*/
 
-// ¬¸∞ÌªÁ¿Ã∆Æ http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
+// Ï∞∏Í≥†ÏÇ¨Ïù¥Ìä∏ http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
 
 typedef unsigned char   UINT8;
 typedef unsigned short  UINT16;

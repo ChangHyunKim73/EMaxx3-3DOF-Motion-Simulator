@@ -1,4 +1,4 @@
-// SerialComm.cpp: implementation of the CSerialComm class.
+ï»¿// SerialComm.cpp: implementation of the CSerialComm class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -94,7 +94,7 @@ int CSerialComm::PortOpen(int port, int brate)
 		MessageBox(NULL,msgStr,_T("Error"),MB_OK); 
 		return 0;
 	} 
-	SetCommPort(brate,1);//time outÀ» ¹İµå½Ã 1ÀÌ»óÀ¸·Î ÇØ¾ßÇÔ.
+	SetCommPort(brate,1);//time outì„ ë°˜ë“œì‹œ 1ì´ìƒìœ¼ë¡œ í•´ì•¼í•¨.
 	//SetCommMask(m_hComm,EV_RXCHAR);
 	SetupComm(m_hComm,1024,1024);
 	PurgeComm(m_hComm,PURGE_TXABORT|PURGE_TXCLEAR|PURGE_RXABORT|PURGE_RXCLEAR);

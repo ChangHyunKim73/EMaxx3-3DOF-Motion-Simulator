@@ -1,4 +1,4 @@
-// PageTunningAxis.cpp : ±¸Çö ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// PageTunningAxis.cpp : êµ¬í˜„ íŒŒì¼ì…ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPageTunningAxis ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CPageTunningAxis ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 IMPLEMENT_DYNAMIC(CPageTunningAxis, CMSTabPage)
 
@@ -49,14 +49,14 @@ BEGIN_MESSAGE_MAP(CPageTunningAxis, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTunningAxis ¸Ş½ÃÁö Ã³¸®±âÀÔ´Ï´Ù.
+// CPageTunningAxis ë©”ì‹œì§€ ì²˜ë¦¬ê¸°ì…ë‹ˆë‹¤.
 
 
 BOOL CPageTunningAxis::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
-	// TODO:  ¿©±â¿¡ Ãß°¡ ÃÊ±âÈ­ ÀÛ¾÷À» Ãß°¡ÇÕ´Ï´Ù.
+	// TODO:  ì—¬ê¸°ì— ì¶”ê°€ ì´ˆê¸°í™” ì‘ì—…ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_edtPowerLimit.SetRange(1, 128);
 	m_edtGainP_Up.SetRange(0.0, 9.99);
 	m_edtGainP_Down.SetRange(0.0, 9.99);
@@ -67,7 +67,7 @@ BOOL CPageTunningAxis::OnInitDialog()
 
 	ListupParameter();
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ¿¹¿Ü: OCX ¼Ó¼º ÆäÀÌÁö´Â FALSE¸¦ ¹İÈ¯ÇØ¾ß ÇÕ´Ï´Ù.
+				  // ì˜ˆì™¸: OCX ì†ì„± í˜ì´ì§€ëŠ” FALSEë¥¼ ë°˜í™˜í•´ì•¼ í•©ë‹ˆë‹¤.
 }
 
 

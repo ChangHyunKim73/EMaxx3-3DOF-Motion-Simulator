@@ -1,4 +1,4 @@
-// DlgWeightConfig.cpp : ±¸Çö ÆÄÀÏÀÔ´Ï´Ù.
+ï»¿// DlgWeightConfig.cpp : êµ¬í˜„ íŒŒì¼ì…ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CDlgWeightConfig ´ëÈ­ »óÀÚÀÔ´Ï´Ù.
+// CDlgWeightConfig ëŒ€í™” ìƒìì…ë‹ˆë‹¤.
 
 IMPLEMENT_DYNAMIC(CDlgWeightConfig, CMSDialog)
 
@@ -45,7 +45,7 @@ BEGIN_MESSAGE_MAP(CDlgWeightConfig, CMSDialog)
 END_MESSAGE_MAP()
 
 
-// CDlgWeightConfig ¸Ş½ÃÁö Ã³¸®±âÀÔ´Ï´Ù.
+// CDlgWeightConfig ë©”ì‹œì§€ ì²˜ë¦¬ê¸°ì…ë‹ˆë‹¤.
 
 
 BOOL CDlgWeightConfig::OnInitDialog()
@@ -62,7 +62,7 @@ BOOL CDlgWeightConfig::OnInitDialog()
 
 	CMSDialog::OnInitDialog();
 
-	// TODO:  ¿©±â¿¡ Ãß°¡ ÃÊ±âÈ­ ÀÛ¾÷À» Ãß°¡ÇÕ´Ï´Ù.
+	// TODO:  ì—¬ê¸°ì— ì¶”ê°€ ì´ˆê¸°í™” ì‘ì—…ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_lblWeightMinusFactor.SetTextColor(RGB(0, 255, 0));
 	m_lblWeightPlusFactor.SetTextColor(RGB(0, 255, 0));
 
@@ -75,13 +75,13 @@ BOOL CDlgWeightConfig::OnInitDialog()
 	m_lblWeightPlusFactor.SetText(_T("%d"), m_Slider_WeightPlus.GetPos());
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // ¿¹¿Ü: OCX ¼Ó¼º ÆäÀÌÁö´Â FALSE¸¦ ¹İÈ¯ÇØ¾ß ÇÕ´Ï´Ù.
+				  // ì˜ˆì™¸: OCX ì†ì„± í˜ì´ì§€ëŠ” FALSEë¥¼ ë°˜í™˜í•´ì•¼ í•©ë‹ˆë‹¤.
 }
 
 
 void CDlgWeightConfig::OnBnClickedOk()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_WeightMinusFactor = (double)m_Slider_WeightMinus.GetPos() / 100.0;
 	m_WeightPlusFactor = (double)m_Slider_WeightPlus.GetPos() / 100.0;
 
@@ -91,7 +91,7 @@ void CDlgWeightConfig::OnBnClickedOk()
 
 void CDlgWeightConfig::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: ¿©±â¿¡ ¸Ş½ÃÁö Ã³¸®±â ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº»°ªÀ» È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ë©”ì‹œì§€ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ê°’ì„ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	if (m_Slider_WeightMinus.m_hWnd == pScrollBar->m_hWnd) {
 		m_lblWeightMinusFactor.SetText(_T("%d"), m_Slider_WeightMinus.GetPos());
 	}
@@ -104,7 +104,7 @@ void CDlgWeightConfig::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar
 
 void CDlgWeightConfig::OnBnClickedButtonReset()
 {
-	// TODO: ¿©±â¿¡ ÄÁÆ®·Ñ ¾Ë¸² Ã³¸®±â ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ì»¨íŠ¸ë¡¤ ì•Œë¦¼ ì²˜ë¦¬ê¸° ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
 	m_Slider_WeightMinus.SetPos(100);
 	m_lblWeightMinusFactor.SetText(_T("100"));
 	m_Slider_WeightPlus.SetPos(100);

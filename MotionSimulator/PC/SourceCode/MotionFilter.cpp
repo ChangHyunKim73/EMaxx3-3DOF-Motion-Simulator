@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "MotionFilter.h"
 
 #define _USE_MATH_DEFINES
@@ -45,12 +45,12 @@ void CMotionFilter::InitializeFilter()
 	m_bTractionLossEffect = false;
 	m_TractionLossDirection = _TRACTION_LOSS_DIR_CENTER;
 	m_TractionLossPosition = 0;
-	m_TractionLossHomingSpeed = 0.4;//3ÃÊ¾È¿¡ ¿øÁ¡ÀÌµ¿ 128(ÃÑ ÀÌµ¿°Å¸®) / (3000msec (ÀÌµ¿½Ã°£) / 10msec (sampling time))
+	m_TractionLossHomingSpeed = 0.4;//3ì´ˆì•ˆì— ì›ì ì´ë™ 128(ì´ ì´ë™ê±°ë¦¬) / (3000msec (ì´ë™ì‹œê°„) / 10msec (sampling time))
 
 	m_bJumpEffect = false;
 	m_JumpCheckCount = 0;
 	m_JumpPrevSuspensionPosition = -9999;
-	m_JumpeffectSuspensionReference = -80;// -140;// dirt rally ±âÁØ
+	m_JumpeffectSuspensionReference = -80;// -140;// dirt rally ê¸°ì¤€
 	m_JumpCarPositionZReference = 0;
 	m_JumpCarPositionRollReference = 0;
 	m_JumpCarPositionPitchReference = 0;
@@ -100,7 +100,7 @@ double CMotionFilter::Do_CollisionFilter(int DOF, double Value)
 
 	if (m_bCollisionEffect[DOF] == false) {
 		if (m_SumDelta_Collision[DOF] >= m_CollisionLevel[DOF] || m_SumDelta_Collision[DOF] <= -m_CollisionLevel[DOF]) {
-			// HeaveÀÇ °æ¿ì Á¡ÇÎ ÈÄ ÂøÁö½Ã¿¡¸¸ Ãæµ¹Ã³¸®ÇÔ
+			// Heaveì˜ ê²½ìš° ì í•‘ í›„ ì°©ì§€ì‹œì—ë§Œ ì¶©ëŒì²˜ë¦¬í•¨
 			if (DOF == _DOF_HEAVE && m_SumDelta_Collision[DOF] >= m_CollisionLevel[DOF]) {
 				m_SumDelta_Collision[DOF] = 0;
 				return 0;
@@ -135,7 +135,7 @@ double CMotionFilter::Do_TractionLossFilterSway(double GForceLateral, double GFo
 
 	//TRACE(_T("\n%3.3f , %d"), VectorAccel, Sway);
 
-	if (fabs(GForceLateral) > fabs(GForceLongitudinal / 1.5) && // Á÷¼±¹Ì²ô·³º¸´Ù È¸Àü¹Ì²ô·³ÀÌ Ä¿¾ß  traction loss ·Î º»´Ù
+	if (fabs(GForceLateral) > fabs(GForceLongitudinal / 1.5) && // ì§ì„ ë¯¸ë„ëŸ¼ë³´ë‹¤ íšŒì „ë¯¸ë„ëŸ¼ì´ ì»¤ì•¼  traction loss ë¡œ ë³¸ë‹¤
 		VectorAccel > 2.5 && VectorAccel < 6 && m_bCollisionEffect[0] == false && m_bCollisionEffect[1] == false && m_bCollisionEffect[2] == false && fabs(Sway) > 20) {
 		m_bTractionLossEffect = true;
 		m_TractionLossDirection = Sway > 0 ? _TRACTION_LOSS_DIR_RIGHT : _TRACTION_LOSS_DIR_LEFT;
@@ -176,8 +176,8 @@ double CMotionFilter::Do_TractionLossFilterYaw(double YawAcceleration)
 	return m_TractionLossPosition * (m_TractionLossDirection == _TRACTION_LOSS_DIR_LEFT ? -1 : 1);
 }
 
-// GripAverage 0 : ¿ÏÀü ¹Ì²ô·¯Áü
-// GripAverage 255 : ¿ÂÀüÈ÷ ¸¶ÂûµÊ
+// GripAverage 0 : ì™„ì „ ë¯¸ë„ëŸ¬ì§
+// GripAverage 255 : ì˜¨ì „íˆ ë§ˆì°°ë¨
 double CMotionFilter::Do_TractionLossFilterTireGrip(double GripAverage,double Sway)
 {
 	GripAverage = (255.0 - fabs(GripAverage)) / 255.0 * 100.0;

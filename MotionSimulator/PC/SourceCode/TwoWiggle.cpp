@@ -1,5 +1,5 @@
-
-// TwoWiggle.cpp : ÀÀ¿ë ÇÁ·Î±×·¥¿¡ ´ëÇÑ Å¬·¡½º µ¿ÀÛÀ» Á¤ÀÇÇÕ´Ï´Ù.
+ï»¿
+// TwoWiggle.cpp : ì‘ìš© í”„ë¡œê·¸ëž¨ì— ëŒ€í•œ í´ëž˜ìŠ¤ ë™ìž‘ì„ ì •ì˜í•©ë‹ˆë‹¤.
 //
 
 #include "stdafx.h"
@@ -20,15 +20,15 @@ BEGIN_MESSAGE_MAP(CTwoWiggleApp, CWinApp)
 END_MESSAGE_MAP()
 
 
-// CTwoWiggleApp »ý¼º
+// CTwoWiggleApp ìƒì„±
 
 CTwoWiggleApp::CTwoWiggleApp()
 {
-	// ´Ù½Ã ½ÃÀÛ °ü¸®ÀÚ Áö¿ø
+	// ë‹¤ì‹œ ì‹œìž‘ ê´€ë¦¬ìž ì§€ì›
 	m_dwRestartManagerSupportFlags = AFX_RESTART_MANAGER_SUPPORT_RESTART;
 
-	// TODO: ¿©±â¿¡ »ý¼º ÄÚµå¸¦ Ãß°¡ÇÕ´Ï´Ù.
-	// InitInstance¿¡ ¸ðµç Áß¿äÇÑ ÃÊ±âÈ­ ÀÛ¾÷À» ¹èÄ¡ÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— ìƒì„± ì½”ë“œë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
+	// InitInstanceì— ëª¨ë“  ì¤‘ìš”í•œ ì´ˆê¸°í™” ìž‘ì—…ì„ ë°°ì¹˜í•©ë‹ˆë‹¤.
 	gGame = NULL;
 	gMotion = NULL;
 
@@ -36,22 +36,22 @@ CTwoWiggleApp::CTwoWiggleApp()
 }
 
 
-// À¯ÀÏÇÑ CTwoWiggleApp °³Ã¼ÀÔ´Ï´Ù.
+// ìœ ì¼í•œ CTwoWiggleApp ê°œì²´ìž…ë‹ˆë‹¤.
 
 CTwoWiggleApp theApp;
 
 bool gGameStartFlag;
-// CTwoWiggleApp ÃÊ±âÈ­
+// CTwoWiggleApp ì´ˆê¸°í™”
 
 BOOL CTwoWiggleApp::InitInstance()
 {
-	// ÀÀ¿ë ÇÁ·Î±×·¥ ¸Å´ÏÆä½ºÆ®°¡ ComCtl32.dll ¹öÀü 6 ÀÌ»óÀ» »ç¿ëÇÏ¿© ºñÁÖ¾ó ½ºÅ¸ÀÏÀ»
-	// »ç¿ëÇÏµµ·Ï ÁöÁ¤ÇÏ´Â °æ¿ì, Windows XP »ó¿¡¼­ ¹Ýµå½Ã InitCommonControlsEx()°¡ ÇÊ¿äÇÕ´Ï´Ù.
-	// InitCommonControlsEx()¸¦ »ç¿ëÇÏÁö ¾ÊÀ¸¸é Ã¢À» ¸¸µé ¼ö ¾ø½À´Ï´Ù.
+	// ì‘ìš© í”„ë¡œê·¸ëž¨ ë§¤ë‹ˆíŽ˜ìŠ¤íŠ¸ê°€ ComCtl32.dll ë²„ì „ 6 ì´ìƒì„ ì‚¬ìš©í•˜ì—¬ ë¹„ì£¼ì–¼ ìŠ¤íƒ€ì¼ì„
+	// ì‚¬ìš©í•˜ë„ë¡ ì§€ì •í•˜ëŠ” ê²½ìš°, Windows XP ìƒì—ì„œ ë°˜ë“œì‹œ InitCommonControlsEx()ê°€ í•„ìš”í•©ë‹ˆë‹¤.
+	// InitCommonControlsEx()ë¥¼ ì‚¬ìš©í•˜ì§€ ì•Šìœ¼ë©´ ì°½ì„ ë§Œë“¤ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.
 	INITCOMMONCONTROLSEX InitCtrls;
 	InitCtrls.dwSize = sizeof(InitCtrls);
-	// ÀÀ¿ë ÇÁ·Î±×·¥¿¡¼­ »ç¿ëÇÒ ¸ðµç °ø¿ë ÄÁÆ®·Ñ Å¬·¡½º¸¦ Æ÷ÇÔÇÏµµ·Ï
-	// ÀÌ Ç×¸ñÀ» ¼³Á¤ÇÏ½Ê½Ã¿À.
+	// ì‘ìš© í”„ë¡œê·¸ëž¨ì—ì„œ ì‚¬ìš©í•  ëª¨ë“  ê³µìš© ì»¨íŠ¸ë¡¤ í´ëž˜ìŠ¤ë¥¼ í¬í•¨í•˜ë„ë¡
+	// ì´ í•­ëª©ì„ ì„¤ì •í•˜ì‹­ì‹œì˜¤.
 	InitCtrls.dwICC = ICC_WIN95_CLASSES;
 	InitCommonControlsEx(&InitCtrls);
 
@@ -65,21 +65,21 @@ BOOL CTwoWiggleApp::InitInstance()
 
 	AfxEnableControlContainer();
 
-	// ´ëÈ­ »óÀÚ¿¡ ¼Ð Æ®¸® ºä ¶Ç´Â
-	// ¼Ð ¸ñ·Ï ºä ÄÁÆ®·ÑÀÌ Æ÷ÇÔµÇ¾î ÀÖ´Â °æ¿ì ¼Ð °ü¸®ÀÚ¸¦ ¸¸µì´Ï´Ù.
+	// ëŒ€í™” ìƒìžì— ì…¸ íŠ¸ë¦¬ ë·° ë˜ëŠ”
+	// ì…¸ ëª©ë¡ ë·° ì»¨íŠ¸ë¡¤ì´ í¬í•¨ë˜ì–´ ìžˆëŠ” ê²½ìš° ì…¸ ê´€ë¦¬ìžë¥¼ ë§Œë“­ë‹ˆë‹¤.
 	CShellManager *pShellManager = new CShellManager;
 
-	// MFC ÄÁÆ®·ÑÀÇ Å×¸¶¸¦ »ç¿ëÇÏ±â À§ÇØ "Windows ¿øÇü" ºñÁÖ¾ó °ü¸®ÀÚ È°¼ºÈ­
+	// MFC ì»¨íŠ¸ë¡¤ì˜ í…Œë§ˆë¥¼ ì‚¬ìš©í•˜ê¸° ìœ„í•´ "Windows ì›í˜•" ë¹„ì£¼ì–¼ ê´€ë¦¬ìž í™œì„±í™”
 	CMFCVisualManager::SetDefaultManager(RUNTIME_CLASS(CMFCVisualManagerWindows));
 
-	// Ç¥ÁØ ÃÊ±âÈ­
-	// ÀÌµé ±â´ÉÀ» »ç¿ëÇÏÁö ¾Ê°í ÃÖÁ¾ ½ÇÇà ÆÄÀÏÀÇ Å©±â¸¦ ÁÙÀÌ·Á¸é
-	// ¾Æ·¡¿¡¼­ ÇÊ¿ä ¾ø´Â Æ¯Á¤ ÃÊ±âÈ­
-	// ·çÆ¾À» Á¦°ÅÇØ¾ß ÇÕ´Ï´Ù.
-	// ÇØ´ç ¼³Á¤ÀÌ ÀúÀåµÈ ·¹Áö½ºÆ®¸® Å°¸¦ º¯°æÇÏ½Ê½Ã¿À.
-	// TODO: ÀÌ ¹®ÀÚ¿­À» È¸»ç ¶Ç´Â Á¶Á÷ÀÇ ÀÌ¸§°ú °°Àº
-	// ÀûÀýÇÑ ³»¿ëÀ¸·Î ¼öÁ¤ÇØ¾ß ÇÕ´Ï´Ù.
-	//SetRegistryKey(_T("·ÎÄÃ ÀÀ¿ë ÇÁ·Î±×·¥ ¸¶¹ý»ç¿¡¼­ »ý¼ºµÈ ÀÀ¿ë ÇÁ·Î±×·¥"));
+	// í‘œì¤€ ì´ˆê¸°í™”
+	// ì´ë“¤ ê¸°ëŠ¥ì„ ì‚¬ìš©í•˜ì§€ ì•Šê³  ìµœì¢… ì‹¤í–‰ íŒŒì¼ì˜ í¬ê¸°ë¥¼ ì¤„ì´ë ¤ë©´
+	// ì•„ëž˜ì—ì„œ í•„ìš” ì—†ëŠ” íŠ¹ì • ì´ˆê¸°í™”
+	// ë£¨í‹´ì„ ì œê±°í•´ì•¼ í•©ë‹ˆë‹¤.
+	// í•´ë‹¹ ì„¤ì •ì´ ì €ìž¥ëœ ë ˆì§€ìŠ¤íŠ¸ë¦¬ í‚¤ë¥¼ ë³€ê²½í•˜ì‹­ì‹œì˜¤.
+	// TODO: ì´ ë¬¸ìžì—´ì„ íšŒì‚¬ ë˜ëŠ” ì¡°ì§ì˜ ì´ë¦„ê³¼ ê°™ì€
+	// ì ì ˆí•œ ë‚´ìš©ìœ¼ë¡œ ìˆ˜ì •í•´ì•¼ í•©ë‹ˆë‹¤.
+	//SetRegistryKey(_T("ë¡œì»¬ ì‘ìš© í”„ë¡œê·¸ëž¨ ë§ˆë²•ì‚¬ì—ì„œ ìƒì„±ëœ ì‘ìš© í”„ë¡œê·¸ëž¨"));
 
 	m_hMutexOneInstance = ::CreateMutex(NULL, TRUE, _T("TwoWigglePlayer"));
 	
@@ -88,7 +88,7 @@ BOOL CTwoWiggleApp::InitInstance()
 	if (::GetLastError() == ERROR_ALREADY_EXISTS)
 	{
 		HWND hWnd = FindWindow(NULL, _T("TwoWigglePlayer"));
-		AfxMessageBox(_T("ÇÁ·Î±×·¥ÀÌ ÀÌ¹Ì ½ÇÇà ÁßÀÔ´Ï´Ù.\nÈ­¸é¿¡ ³ªÅ¸³ªÁö ¾Ê¾Ò´Ù¸é ÀÛ¾÷°ü¸®ÀÚ¿¡¼­ Á÷Á¢ Á¦°ÅÇÑ ÈÄ ´Ù½Ã ½ÇÇàÇÏ¼¼¿ä."));
+		AfxMessageBox(_T("í”„ë¡œê·¸ëž¨ì´ ì´ë¯¸ ì‹¤í–‰ ì¤‘ìž…ë‹ˆë‹¤.\ní™”ë©´ì— ë‚˜íƒ€ë‚˜ì§€ ì•Šì•˜ë‹¤ë©´ ìž‘ì—…ê´€ë¦¬ìžì—ì„œ ì§ì ‘ ì œê±°í•œ í›„ ë‹¤ì‹œ ì‹¤í–‰í•˜ì„¸ìš”."));
 		if (hWnd != 0) SetForegroundWindow(hWnd);
 		return FALSE;
 	}
@@ -130,21 +130,21 @@ BOOL CTwoWiggleApp::InitInstance()
 
 	if (nResponse == IDOK)
 	{
-		// TODO: ¿©±â¿¡ [È®ÀÎ]À» Å¬¸¯ÇÏ¿© ´ëÈ­ »óÀÚ°¡ ¾ø¾îÁú ¶§ Ã³¸®ÇÒ
-		//  ÄÚµå¸¦ ¹èÄ¡ÇÕ´Ï´Ù.
+		// TODO: ì—¬ê¸°ì— [í™•ì¸]ì„ í´ë¦­í•˜ì—¬ ëŒ€í™” ìƒìžê°€ ì—†ì–´ì§ˆ ë•Œ ì²˜ë¦¬í• 
+		//  ì½”ë“œë¥¼ ë°°ì¹˜í•©ë‹ˆë‹¤.
 	}
 	else if (nResponse == IDCANCEL)
 	{
-		// TODO: ¿©±â¿¡ [Ãë¼Ò]¸¦ Å¬¸¯ÇÏ¿© ´ëÈ­ »óÀÚ°¡ ¾ø¾îÁú ¶§ Ã³¸®ÇÒ
-		//  ÄÚµå¸¦ ¹èÄ¡ÇÕ´Ï´Ù.
+		// TODO: ì—¬ê¸°ì— [ì·¨ì†Œ]ë¥¼ í´ë¦­í•˜ì—¬ ëŒ€í™” ìƒìžê°€ ì—†ì–´ì§ˆ ë•Œ ì²˜ë¦¬í• 
+		//  ì½”ë“œë¥¼ ë°°ì¹˜í•©ë‹ˆë‹¤.
 	}
 	else if (nResponse == -1)
 	{
-		TRACE(traceAppMsg, 0, "°æ°í: ´ëÈ­ »óÀÚ¸¦ ¸¸µéÁö ¸øÇßÀ¸¹Ç·Î ÀÀ¿ë ÇÁ·Î±×·¥ÀÌ ¿¹±âÄ¡ ¾Ê°Ô Á¾·áµË´Ï´Ù.\n");
-		TRACE(traceAppMsg, 0, "°æ°í: ´ëÈ­ »óÀÚ¿¡¼­ MFC ÄÁÆ®·ÑÀ» »ç¿ëÇÏ´Â °æ¿ì #define _AFX_NO_MFC_CONTROLS_IN_DIALOGS¸¦ ¼öÇàÇÒ ¼ö ¾ø½À´Ï´Ù.\n");
+		TRACE(traceAppMsg, 0, "ê²½ê³ : ëŒ€í™” ìƒìžë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìœ¼ë¯€ë¡œ ì‘ìš© í”„ë¡œê·¸ëž¨ì´ ì˜ˆê¸°ì¹˜ ì•Šê²Œ ì¢…ë£Œë©ë‹ˆë‹¤.\n");
+		TRACE(traceAppMsg, 0, "ê²½ê³ : ëŒ€í™” ìƒìžì—ì„œ MFC ì»¨íŠ¸ë¡¤ì„ ì‚¬ìš©í•˜ëŠ” ê²½ìš° #define _AFX_NO_MFC_CONTROLS_IN_DIALOGSë¥¼ ìˆ˜í–‰í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.\n");
 	}
 
-	// À§¿¡¼­ ¸¸µç ¼Ð °ü¸®ÀÚ¸¦ »èÁ¦ÇÕ´Ï´Ù.
+	// ìœ„ì—ì„œ ë§Œë“  ì…¸ ê´€ë¦¬ìžë¥¼ ì‚­ì œí•©ë‹ˆë‹¤.
 	if (pShellManager != NULL)
 	{
 		delete pShellManager;
@@ -154,8 +154,8 @@ BOOL CTwoWiggleApp::InitInstance()
 	ControlBarCleanUp();
 #endif
 
-	// ´ëÈ­ »óÀÚ°¡ ´ÝÇûÀ¸¹Ç·Î ÀÀ¿ë ÇÁ·Î±×·¥ÀÇ ¸Þ½ÃÁö ÆßÇÁ¸¦ ½ÃÀÛÇÏÁö ¾Ê°í  ÀÀ¿ë ÇÁ·Î±×·¥À» ³¡³¾ ¼ö ÀÖµµ·Ï FALSE¸¦
-	// ¹ÝÈ¯ÇÕ´Ï´Ù.
+	// ëŒ€í™” ìƒìžê°€ ë‹«í˜”ìœ¼ë¯€ë¡œ ì‘ìš© í”„ë¡œê·¸ëž¨ì˜ ë©”ì‹œì§€ íŽŒí”„ë¥¼ ì‹œìž‘í•˜ì§€ ì•Šê³   ì‘ìš© í”„ë¡œê·¸ëž¨ì„ ëë‚¼ ìˆ˜ ìžˆë„ë¡ FALSEë¥¼
+	// ë°˜í™˜í•©ë‹ˆë‹¤.
 	::CloseHandle(m_hMutexOneInstance);
 	return FALSE;
 }
@@ -164,7 +164,7 @@ BOOL CTwoWiggleApp::InitInstance()
 
 int CTwoWiggleApp::ExitInstance()
 {
-	// TODO: ¿©±â¿¡ Æ¯¼öÈ­µÈ ÄÚµå¸¦ Ãß°¡ ¹×/¶Ç´Â ±âº» Å¬·¡½º¸¦ È£ÃâÇÕ´Ï´Ù.
+	// TODO: ì—¬ê¸°ì— íŠ¹ìˆ˜í™”ëœ ì½”ë“œë¥¼ ì¶”ê°€ ë°/ë˜ëŠ” ê¸°ë³¸ í´ëž˜ìŠ¤ë¥¼ í˜¸ì¶œí•©ë‹ˆë‹¤.
 	if (m_hMutexOneInstance)
 		::ReleaseMutex(m_hMutexOneInstance);
 	timeEndPeriod(0);
@@ -220,16 +220,16 @@ int PluginEventHandler(CPluginGame *pGame, CPluginGame::_PLUG_MSG Message, LPARA
 							case CPluginGame::_GAMENAME_KARTKRAFT:
 							case CPluginGame::_GAMENAME_SIMTOOLS:
 							*/
-								// Ãæµ¹»óÈ²ÀÌ ¾Æ´Ò ¶§ ±Þºê·¹ÀÌÅ©¸¦ ¹âÀ¸¸é ÃÖ´ëÀÇ ÇÇÄ¡·Î Ã³¸®µÇ¾î ÀÜÁøµ¿Ã³¸®°¡ ¹¯È÷´Â ¹®Á¦¸¦ º¸¿Ï
+								// ì¶©ëŒìƒí™©ì´ ì•„ë‹ ë•Œ ê¸‰ë¸Œë ˆì´í¬ë¥¼ ë°Ÿìœ¼ë©´ ìµœëŒ€ì˜ í”¼ì¹˜ë¡œ ì²˜ë¦¬ë˜ì–´ ìž”ì§„ë™ì²˜ë¦¬ê°€ ë¬»ížˆëŠ” ë¬¸ì œë¥¼ ë³´ì™„
 								if (pGame->m_MotionFilter.m_bCollisionEffect[_DOF_SURGE] == false) {
 									if (cPitch > 255) cPitch = 255 - (pGame->m_MotionFilter.GetHighPassFilterActualLimit(_DOF_SURGE) * 2) + pGame->m_Geometry.m_SuspensionPitch;
 									else if (cPitch < 0) cPitch = 0 + (pGame->m_MotionFilter.GetHighPassFilterActualLimit(_DOF_SURGE) * 2) + pGame->m_Geometry.m_SuspensionPitch;
 								}
-								else {//Ãæµ¿ÀÏ ¶§ Scale Àû¿ëÀ» ÇÏÁö ¾Ê°í ¿ø·¡ÀÇ µ¥ÀÌÅÍ¸¦ »ç¿ëÇÑ´Ù. ScaleÀ» »ç¿ëÇÒ °æ¿ì Ãæ°ÝÀÇ ´À³¦ÀÌ ÀÛ¾ÆÁú ¼ö ÀÖ´Ù.
+								else {//ì¶©ë™ì¼ ë•Œ Scale ì ìš©ì„ í•˜ì§€ ì•Šê³  ì›ëž˜ì˜ ë°ì´í„°ë¥¼ ì‚¬ìš©í•œë‹¤. Scaleì„ ì‚¬ìš©í•  ê²½ìš° ì¶©ê²©ì˜ ëŠë‚Œì´ ìž‘ì•„ì§ˆ ìˆ˜ ìžˆë‹¤.
 									cPitch = cFilter[1] + pGame->m_Geometry.m_Surge + 128;
 								}
 
-								//Ãæµ¿ÀÏ ¶§ Scale Àû¿ëÀ» ÇÏÁö ¾Ê°í ¿ø·¡ÀÇ µ¥ÀÌÅÍ¸¦ »ç¿ëÇÑ´Ù. ScaleÀ» »ç¿ëÇÒ °æ¿ì Ãæ°ÝÀÇ ´À³¦ÀÌ ÀÛ¾ÆÁú ¼ö ÀÖ´Ù.
+								//ì¶©ë™ì¼ ë•Œ Scale ì ìš©ì„ í•˜ì§€ ì•Šê³  ì›ëž˜ì˜ ë°ì´í„°ë¥¼ ì‚¬ìš©í•œë‹¤. Scaleì„ ì‚¬ìš©í•  ê²½ìš° ì¶©ê²©ì˜ ëŠë‚Œì´ ìž‘ì•„ì§ˆ ìˆ˜ ìžˆë‹¤.
 								if (pGame->m_MotionFilter.m_bCollisionEffect[_DOF_SWAY] == true) {
 									cRoll = cFilter[0] + pGame->m_Geometry.m_Sway + 128;
 								}
