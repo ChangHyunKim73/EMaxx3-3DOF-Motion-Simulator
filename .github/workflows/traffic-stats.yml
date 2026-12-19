@@ -1,0 +1,59 @@
+# Saves GitHub traffic statistics (views, clones, referrers, popular content, stars, forks) once a day.
+# GitHub keeps traffic data for 14 days only; this keeps the full history on the traffic-stats branch.
+#
+# Setup: create a fine-grained personal access token with access to this repository only and
+# the repository permission "Administration: Read-only", then add it as the repository secret
+# TRAFFIC_TOKEN (Settings > Secrets and variables > Actions).
+
+name: Traffic stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC (12:17 KST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-stats
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      # Only the script is needed; skip the drawings and binaries.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          filter: blob:none
+
+      - name: Check out the traffic-stats branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" traffic-stats > /dev/null; then
+            git clone -q --depth 1 --branch traffic-stats --single-branch "$url" stats
+          else
+            git init -q -b traffic-stats stats
+            git -C stats remote add origin "$url"
+          fi
+          git -C stats config user.name "github-actions[bot]"
+          git -C stats config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Collect traffic
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: python3 .github/scripts/collect_traffic.py stats
+
+      - name: Save
+        working-directory: stats
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -q -m "Traffic stats $(date -u +%F)"
+          git push -q origin HEAD:refs/heads/traffic-stats
