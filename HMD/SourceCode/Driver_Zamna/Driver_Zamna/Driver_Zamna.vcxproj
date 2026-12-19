@@ -182,9 +182,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <ClCompile Include="CbyThread.cpp" />
     <ClCompile Include="DebugThread.cpp" />
     <ClCompile Include="DlgDebug.cpp" />

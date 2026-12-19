@@ -64,8 +64,8 @@ public:
 	CMSButton8 m_TabSetup;
 	afx_msg void OnBnClickedTabMain();
 	afx_msg void OnBnClickedTabSetup();
-	CMSButton8 m_TabTunning;
-	afx_msg void OnBnClickedTabTunning();
+	CMSButton8 m_TabTuning;
+	afx_msg void OnBnClickedTabTuning();
 	CMSButton8 m_TabLOG;
 	afx_msg void OnBnClickedTabLog();
 	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);

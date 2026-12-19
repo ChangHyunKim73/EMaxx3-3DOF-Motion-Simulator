@@ -1,10 +1,10 @@
 ﻿#include "stdafx.h"
-#include "PluginAssetoCorsa.h"
+#include "PluginAssettoCorsa.h"
 
 
-CPluginAssetoCorsa::CPluginAssetoCorsa()
+CPluginAssettoCorsa::CPluginAssettoCorsa()
 {
-	m_GameName = _GAMENAME_ASSETOCORSA;
+	m_GameName = _GAMENAME_ASSETTOCORSA;
 	m_bBeginSharedMemory = false;
 	m_bConnectGameServer = false;
 
@@ -15,7 +15,7 @@ CPluginAssetoCorsa::CPluginAssetoCorsa()
 }
 
 
-CPluginAssetoCorsa::~CPluginAssetoCorsa()
+CPluginAssettoCorsa::~CPluginAssettoCorsa()
 {
 	while (m_bBeginSharedMemory == true) Sleep(100);
 	if(m_physics.mapFileBuffer) UnmapViewOfFile(m_physics.mapFileBuffer);
@@ -25,7 +25,7 @@ CPluginAssetoCorsa::~CPluginAssetoCorsa()
 	if (m_static.hMapFile) CloseHandle(m_static.hMapFile);
 }
 
-bool CPluginAssetoCorsa::ConnectToGame()
+bool CPluginAssettoCorsa::ConnectToGame()
 {
 	/*if(!m_physics.hMapFile)
 		m_physics.hMapFile = OpenFileMapping(FILE_MAP_READ, FALSE, _T("Local\\acpmf_physics"));
@@ -125,7 +125,7 @@ bool CPluginAssetoCorsa::ConnectToGame()
 	return true;
 }
 
-unsigned int CPluginAssetoCorsa::ThreadFunction()
+unsigned int CPluginAssettoCorsa::ThreadFunction()
 {
 	int nStep = 0;
 	int WatchdogValue = 0;
@@ -264,7 +264,7 @@ unsigned int CPluginAssetoCorsa::ThreadFunction()
 }
 
 /*
-double CPluginAssetoCorsa::Do_HighPassFilter(int DOF, double Value)
+double CPluginAssettoCorsa::Do_HighPassFilter(int DOF, double Value)
 {
 #define _FILTER_LIMIT 10
 	static double prevValue[3] = { 0,0,0 }, sumDelta[3] = { 0,0,0 };
@@ -283,7 +283,7 @@ double CPluginAssetoCorsa::Do_HighPassFilter(int DOF, double Value)
 }
 
 
-double CPluginAssetoCorsa::Do_LowPassFilter(int DOF, double Value)
+double CPluginAssettoCorsa::Do_LowPassFilter(int DOF, double Value)
 {
 	static double prevValue[3] = { 0,0,0 };
 
@@ -296,7 +296,7 @@ double CPluginAssetoCorsa::Do_LowPassFilter(int DOF, double Value)
 }
 
 
-double CPluginAssetoCorsa::Do_CollisionFilter(int DOF, double Value)
+double CPluginAssettoCorsa::Do_CollisionFilter(int DOF, double Value)
 {
 	static double prevValue[3] = { 0,0,0 }, sumDelta[3] = { 0,0,0 };
 	static bool bCollision[3] = { false,false,false };

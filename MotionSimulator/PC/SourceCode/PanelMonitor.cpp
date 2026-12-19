@@ -383,7 +383,7 @@ BOOL CPanelMonitor::OnInitDialog()
 
 	m_cboGameName.AddString(_T("ProjectCars"));
 	m_cboGameName.AddString(_T("Dirt Rally"));
-	m_cboGameName.AddString(_T("Asseto Corsa"));
+	m_cboGameName.AddString(_T("Assetto Corsa"));
 	m_cboGameName.AddString(_T("No Limits2"));
 	m_cboGameName.AddString(_T("Grid AutoSport"));
 	m_cboGameName.AddString(_T("IRacing"));
@@ -489,9 +489,9 @@ LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 
 		}
 		break;
-		case CPluginGame::_GAMENAME_ASSETOCORSA:
+		case CPluginGame::_GAMENAME_ASSETTOCORSA:
 		{
-			CPluginAssetoCorsa::sTelemetryData *pTelemetryData = (CPluginAssetoCorsa::sTelemetryData *)lParam;
+			CPluginAssettoCorsa::sTelemetryData *pTelemetryData = (CPluginAssettoCorsa::sTelemetryData *)lParam;
 			int curGear = pTelemetryData->gear & 0xf;
 
 			m_lblSpeed.SetText(_T(": %0.0f km/h"), pTelemetryData->speedKmh);
@@ -880,8 +880,8 @@ void CPanelMonitor::OnCbnSelchangeComboGamename()
 		case CPluginGame::_GAMENAME_DIRTRALLY:
 			gGame = &gGame_DirtRally;
 			break;
-		case CPluginGame::_GAMENAME_ASSETOCORSA:
-			gGame = &gGame_AssetoCorsa;
+		case CPluginGame::_GAMENAME_ASSETTOCORSA:
+			gGame = &gGame_AssettoCorsa;
 			break;
 		case CPluginGame::_GAMENAME_NOLIMITS2:
 			gGame = &gGame_NoLimits2;
@@ -1036,7 +1036,7 @@ bool CPanelMonitor::FindCurrentGame(int nGameIndex)
 		m_pWndCurrentGame = NULL;
 		gMsgBox.MsgBox(_T("Error"), _T("Game is not running...!!!"));
 		switch (gGame->m_GameName) {
-		case CPluginGame::_GAMENAME_ASSETOCORSA:
+		case CPluginGame::_GAMENAME_ASSETTOCORSA:
 			ShellExecute(NULL, _T("open"), _T("steam://rungameid/244210"), NULL, NULL, SW_SHOW); 
 			break;
 		case CPluginGame::_GAMENAME_DIRTRALLY:
@@ -1300,7 +1300,7 @@ void CPanelMonitor::OnBnClickedButtonPatch()
 	CString GameName;
 	switch (m_cboGameName.GetCurSel() + CPluginGame::_GAMENAME_BEGIN)
 	{
-	case CPluginGame::_GAMENAME_ASSETOCORSA:
+	case CPluginGame::_GAMENAME_ASSETTOCORSA:
 	case CPluginGame::_GAMENAME_IRACING:
 	case CPluginGame::_GAMENAME_FSX:
 		gMsgBox.MsgBox(_T("Patch"), _T("Game Patched!!"));

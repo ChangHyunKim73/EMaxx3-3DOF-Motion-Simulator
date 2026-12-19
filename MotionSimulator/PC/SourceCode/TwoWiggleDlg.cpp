@@ -7,7 +7,7 @@
 #include "TwoWiggleDlg.h"
 #include "afxdialogex.h"
 #include "PanelLOG.h"
-#include "PanelTunning.h"
+#include "PanelTuning.h"
 #include "PanelSetup.h"
 
 #ifdef _DEBUG
@@ -80,7 +80,7 @@ void CTwoWiggleDlg::DoDataExchange(CDataExchange* pDX)
 	//  DDX_Control(pDX, IDC_LABEL_GEAR, m_lblGear);
 	DDX_Control(pDX, IDC_TAB_MAIN, m_TabMain);
 	DDX_Control(pDX, IDC_TAB_SETUP, m_TabSetup);
-	DDX_Control(pDX, IDC_TAB_TUNNING, m_TabTunning);
+	DDX_Control(pDX, IDC_TAB_TUNING, m_TabTuning);
 	DDX_Control(pDX, IDC_TAB_LOG, m_TabLOG);
 }
 
@@ -94,7 +94,7 @@ BEGIN_MESSAGE_MAP(CTwoWiggleDlg, CMSDialog)
 	ON_WM_NCHITTEST()
 	ON_BN_CLICKED(IDC_TAB_MAIN, &CTwoWiggleDlg::OnBnClickedTabMain)
 	ON_BN_CLICKED(IDC_TAB_SETUP, &CTwoWiggleDlg::OnBnClickedTabSetup)
-	ON_BN_CLICKED(IDC_TAB_TUNNING, &CTwoWiggleDlg::OnBnClickedTabTunning)
+	ON_BN_CLICKED(IDC_TAB_TUNING, &CTwoWiggleDlg::OnBnClickedTabTuning)
 	ON_BN_CLICKED(IDC_TAB_LOG, &CTwoWiggleDlg::OnBnClickedTabLog)
 	ON_WM_LBUTTONUP()
 END_MESSAGE_MAP()
@@ -114,13 +114,13 @@ bool CTwoWiggleDlg::SelectTabPage(int PageNo)
 			//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Setup Mode"));
 			}
 			break;
-		case 2://tunning
+		case 2://tuning
 			//if(gProcess.m_bRunMode == true) return false;
 			//gProcess.m_bRunEnable = false;
 			{
-				CPanelTunning *pdlg = new CPanelTunning;
-				SetPushPanel(pdlg, IDC_PANEL_TUNNING, _T("Tunning"));
-				//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Tunning Mode"));
+				CPanelTuning *pdlg = new CPanelTuning;
+				SetPushPanel(pdlg, IDC_PANEL_TUNING, _T("Tuning"));
+				//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Tuning Mode"));
 			}
 			break;
 		case 3://setup
@@ -211,15 +211,15 @@ void CTwoWiggleDlg::UpdateUserLevel(int nLevel)
 	switch (nLevel) {
 	case 0:
 		m_TabSetup.EnableWindow(FALSE);
-		m_TabTunning.EnableWindow(FALSE);
+		m_TabTuning.EnableWindow(FALSE);
 		break;
 	case 1:case 2:
 		m_TabSetup.EnableWindow(FALSE);
-		m_TabTunning.EnableWindow(TRUE);
+		m_TabTuning.EnableWindow(TRUE);
 		break;
 	case 3:
 		m_TabSetup.EnableWindow(TRUE);
-		m_TabTunning.EnableWindow(TRUE);
+		m_TabTuning.EnableWindow(TRUE);
 		break;
 	}
 
@@ -307,7 +307,7 @@ BOOL CTwoWiggleDlg::OnInitDialog()
 	int Index, width, height;
 	m_pTabButtons[0] = &m_TabMain;
 	m_pTabButtons[1] = &m_TabLOG;
-	m_pTabButtons[2] = &m_TabTunning;
+	m_pTabButtons[2] = &m_TabTuning;
 	m_pTabButtons[3] = &m_TabSetup;
 
 	m_FrameTop.GetWindowRect(rect);
@@ -342,9 +342,9 @@ BOOL CTwoWiggleDlg::OnInitDialog()
 	m_TabLOG.SetTextColor(RGB(108, 108, 108));
 	m_TabLOG.SetIcon(IDI_ICON_TAB_LOG);
 
-	m_TabTunning.SetButtonColor(RGB(20, 21, 24));
-	m_TabTunning.SetTextColor(RGB(108, 108, 108));
-	m_TabTunning.SetIcon(IDI_ICON_TAB_TUNNING);
+	m_TabTuning.SetButtonColor(RGB(20, 21, 24));
+	m_TabTuning.SetTextColor(RGB(108, 108, 108));
+	m_TabTuning.SetIcon(IDI_ICON_TAB_TUNING);
 
 	m_TabSetup.SetButtonColor(RGB(20, 21, 24));
 	m_TabSetup.SetTextColor(RGB(108, 108, 108));
@@ -508,7 +508,7 @@ void CTwoWiggleDlg::OnBnClickedTabSetup()
 }
 
 
-void CTwoWiggleDlg::OnBnClickedTabTunning()
+void CTwoWiggleDlg::OnBnClickedTabTuning()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	SelectTabPage(2);

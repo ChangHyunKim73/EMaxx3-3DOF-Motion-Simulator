@@ -207,7 +207,7 @@ int PluginEventHandler(CPluginGame *pGame, CPluginGame::_PLUG_MSG Message, LPARA
 								break;
 							default:
 							/*
-							case CPluginGame::_GAMENAME_ASSETOCORSA:
+							case CPluginGame::_GAMENAME_ASSETTOCORSA:
 							case CPluginGame::_GAMENAME_DIRT2:
 							case CPluginGame::_GAMENAME_DIRTRALLY:
 							case CPluginGame::_GAMENAME_DIRTRALLY2:

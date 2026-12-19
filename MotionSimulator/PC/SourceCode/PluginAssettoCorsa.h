@@ -26,7 +26,7 @@ typedef int AC_SESSION_TYPE;
 // Patch
 //
 
-class CPluginAssetoCorsa :
+class CPluginAssettoCorsa :
 	public CPluginGame
 {
 public:
@@ -212,11 +212,11 @@ public:
 	};
 
 
-	CPluginAssetoCorsa();
-	~CPluginAssetoCorsa();
+	CPluginAssettoCorsa();
+	~CPluginAssettoCorsa();
 
 
-	//{{AFX_VIRTUAL(CPluginAssetoCorsa)
+	//{{AFX_VIRTUAL(CPluginAssettoCorsa)
 	virtual bool ConnectToGame();
 	//}}AFX_VIRTUAL
 

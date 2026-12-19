@@ -1,28 +1,28 @@
-﻿// PageTunningMotion.cpp : 구현 파일입니다.
+﻿// PageTuningMotion.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
 #include "TwoWiggle.h"
-#include "PageTunningMotion.h"
+#include "PageTuningMotion.h"
 #include "afxdialogex.h"
 #include "DlgWeightConfig.h"
 
-// CPageTunningMotion 대화 상자입니다.
+// CPageTuningMotion 대화 상자입니다.
 
-IMPLEMENT_DYNAMIC(CPageTunningMotion, CMSTabPage)
+IMPLEMENT_DYNAMIC(CPageTuningMotion, CMSTabPage)
 
-CPageTunningMotion::CPageTunningMotion(CWnd* pParent /*=NULL*/)
-	: CMSTabPage(IDC_PAGE_TUNNING_MOTION, pParent)
+CPageTuningMotion::CPageTuningMotion(CWnd* pParent /*=NULL*/)
+	: CMSTabPage(IDC_PAGE_TUNING_MOTION, pParent)
 {
 	m_nCurrentUserMode = 1;//standard
 	m_bModify = false;
 }
 
-CPageTunningMotion::~CPageTunningMotion()
+CPageTuningMotion::~CPageTuningMotion()
 {
 }
 
-void CPageTunningMotion::DoDataExchange(CDataExchange* pDX)
+void CPageTuningMotion::DoDataExchange(CDataExchange* pDX)
 {
 	CMSTabPage::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_GROUPBOX2, m_GroupBox2);
@@ -96,24 +96,24 @@ void CPageTunningMotion::DoDataExchange(CDataExchange* pDX)
 }
 
 
-BEGIN_MESSAGE_MAP(CPageTunningMotion, CMSTabPage)
+BEGIN_MESSAGE_MAP(CPageTuningMotion, CMSTabPage)
 	ON_WM_HSCROLL()
-	ON_BN_CLICKED(IDC_BUTTON_RESET, &CPageTunningMotion::OnBnClickedButtonReset)
-	ON_BN_CLICKED(IDC_BUTTON_RESET2, &CPageTunningMotion::OnBnClickedButtonReset2)
-	ON_BN_CLICKED(IDC_BUTTON_RESET3, &CPageTunningMotion::OnBnClickedButtonReset3)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT1, &CPageTunningMotion::OnBnClickedBtnWeight)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT2, &CPageTunningMotion::OnBnClickedBtnWeight)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT3, &CPageTunningMotion::OnBnClickedBtnWeight)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT4, &CPageTunningMotion::OnBnClickedBtnWeight)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT5, &CPageTunningMotion::OnBnClickedBtnWeight)
-	ON_BN_CLICKED(IDC_BTN_WEIGHT6, &CPageTunningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BUTTON_RESET, &CPageTuningMotion::OnBnClickedButtonReset)
+	ON_BN_CLICKED(IDC_BUTTON_RESET2, &CPageTuningMotion::OnBnClickedButtonReset2)
+	ON_BN_CLICKED(IDC_BUTTON_RESET3, &CPageTuningMotion::OnBnClickedButtonReset3)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT1, &CPageTuningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT2, &CPageTuningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT3, &CPageTuningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT4, &CPageTuningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT5, &CPageTuningMotion::OnBnClickedBtnWeight)
+	ON_BN_CLICKED(IDC_BTN_WEIGHT6, &CPageTuningMotion::OnBnClickedBtnWeight)
 END_MESSAGE_MAP()
 
 
-// CPageTunningMotion 메시지 처리기입니다.
+// CPageTuningMotion 메시지 처리기입니다.
 
 
-BOOL CPageTunningMotion::OnInitDialog()
+BOOL CPageTuningMotion::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
@@ -203,7 +203,7 @@ BOOL CPageTunningMotion::OnInitDialog()
 }
 
 
-void CPageTunningMotion::ListupParameter()
+void CPageTuningMotion::ListupParameter()
 {
 	m_Slider_Scale_Roll.SetPos(int(gINI.m_GameData[m_nCurrentUserMode].DOF[0].Scale));
 	m_Slider_Scale_Pitch.SetPos(int(gINI.m_GameData[m_nCurrentUserMode].DOF[1].Scale));
@@ -254,7 +254,7 @@ void CPageTunningMotion::ListupParameter()
 	m_lblWindSpeedMinPower.SetText(_T("%d"), (int)gINI.m_GameData[m_nCurrentUserMode].WindEffect.SpeedForMinimumPower);
 }
 
-void CPageTunningMotion::UpdateParameter()
+void CPageTuningMotion::UpdateParameter()
 {
 	gINI.m_GameData[m_nCurrentUserMode].DOF[0].Scale = m_Slider_Scale_Roll.GetPos();
 	gINI.m_GameData[m_nCurrentUserMode].DOF[1].Scale = m_Slider_Scale_Pitch.GetPos();
@@ -285,7 +285,7 @@ void CPageTunningMotion::UpdateParameter()
 
 
 
-void CPageTunningMotion::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+void CPageTuningMotion::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	for (int Index = 0; Index < 6; Index++) {
@@ -312,7 +312,7 @@ void CPageTunningMotion::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollB
 }
 
 
-void CPageTunningMotion::OnBnClickedButtonReset()
+void CPageTuningMotion::OnBnClickedButtonReset()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
@@ -327,7 +327,7 @@ void CPageTunningMotion::OnBnClickedButtonReset()
 }
 
 
-void CPageTunningMotion::OnBnClickedButtonReset2()
+void CPageTuningMotion::OnBnClickedButtonReset2()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
@@ -339,7 +339,7 @@ void CPageTunningMotion::OnBnClickedButtonReset2()
 }
 
 
-void CPageTunningMotion::OnBnClickedButtonReset3()
+void CPageTuningMotion::OnBnClickedButtonReset3()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
@@ -356,7 +356,7 @@ void CPageTunningMotion::OnBnClickedButtonReset3()
 }
 
 
-void CPageTunningMotion::OnBnClickedBtnWeight()
+void CPageTuningMotion::OnBnClickedBtnWeight()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	CWnd *pWnd = GetFocus();

@@ -1,18 +1,18 @@
-﻿// PageTunningGraph.cpp : 구현 파일입니다.
+﻿// PageTuningGraph.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
 #include "TwoWiggle.h"
-#include "PageTunningGraph.h"
+#include "PageTuningGraph.h"
 #include "afxdialogex.h"
 
 
-// CPageTunningGraph 대화 상자입니다.
+// CPageTuningGraph 대화 상자입니다.
 
-IMPLEMENT_DYNAMIC(CPageTunningGraph, CMSTabPage)
+IMPLEMENT_DYNAMIC(CPageTuningGraph, CMSTabPage)
 
-CPageTunningGraph::CPageTunningGraph(CWnd* pParent /*=NULL*/)
-	: CMSTabPage(IDC_PAGE_TUNNING_GRAPH, pParent)
+CPageTuningGraph::CPageTuningGraph(CWnd* pParent /*=NULL*/)
+	: CMSTabPage(IDC_PAGE_TUNING_GRAPH, pParent)
 {
 	m_bStartMonitor = false;
 	m_bMotionPlay = false;
@@ -24,12 +24,12 @@ CPageTunningGraph::CPageTunningGraph(CWnd* pParent /*=NULL*/)
 	m_SamplingIndex = 0;
 }
 
-CPageTunningGraph::~CPageTunningGraph()
+CPageTuningGraph::~CPageTuningGraph()
 {
 	gpWndTelemetryLog = NULL;
 }
 
-void CPageTunningGraph::DoDataExchange(CDataExchange* pDX)
+void CPageTuningGraph::DoDataExchange(CDataExchange* pDX)
 {
 	CMSTabPage::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_GROUPBOX1, m_GroupBox1);
@@ -88,34 +88,34 @@ void CPageTunningGraph::DoDataExchange(CDataExchange* pDX)
 }
 
 
-BEGIN_MESSAGE_MAP(CPageTunningGraph, CMSTabPage)
+BEGIN_MESSAGE_MAP(CPageTuningGraph, CMSTabPage)
 	ON_WM_TIMER()
-	ON_BN_CLICKED(IDC_BUTTON_START, &CPageTunningGraph::OnBnClickedButtonStart)
+	ON_BN_CLICKED(IDC_BUTTON_START, &CPageTuningGraph::OnBnClickedButtonStart)
 	ON_MESSAGE(WM_TELEMETRYDATA, OnTelemetryData)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND1, &CPageTunningGraph::OnBnClickedCheckLegend1)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND2, &CPageTunningGraph::OnBnClickedCheckLegend2)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND3, &CPageTunningGraph::OnBnClickedCheckLegend3)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND4, &CPageTunningGraph::OnBnClickedCheckLegend4)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND5, &CPageTunningGraph::OnBnClickedCheckLegend5)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND6, &CPageTunningGraph::OnBnClickedCheckLegend6)
-	ON_BN_CLICKED(IDC_BUTTON_ZOOMIN, &CPageTunningGraph::OnBnClickedButtonZoomin)
-	ON_BN_CLICKED(IDC_BUTTON_ZOOMOUT, &CPageTunningGraph::OnBnClickedButtonZoomout)
-	ON_BN_CLICKED(IDC_BUTTON_ZOOMALL, &CPageTunningGraph::OnBnClickedButtonZoomall)
-	ON_BN_CLICKED(IDC_CHECK_LOG, &CPageTunningGraph::OnBnClickedCheckLog)
-	ON_BN_CLICKED(IDC_BUTTON_LOAD_MOTION, &CPageTunningGraph::OnBnClickedButtonLoadMotion)
-	ON_BN_CLICKED(IDC_BUTTON_CLEAR_MOTION, &CPageTunningGraph::OnBnClickedButtonClearMotion)
-	ON_BN_CLICKED(IDC_BUTTON_MOTION_PLAY, &CPageTunningGraph::OnBnClickedButtonMotionPlay)
-	ON_BN_CLICKED(IDC_BUTTON_SAVE_MOTION, &CPageTunningGraph::OnBnClickedButtonSaveMotion)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND1, &CPageTuningGraph::OnBnClickedCheckLegend1)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND2, &CPageTuningGraph::OnBnClickedCheckLegend2)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND3, &CPageTuningGraph::OnBnClickedCheckLegend3)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND4, &CPageTuningGraph::OnBnClickedCheckLegend4)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND5, &CPageTuningGraph::OnBnClickedCheckLegend5)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND6, &CPageTuningGraph::OnBnClickedCheckLegend6)
+	ON_BN_CLICKED(IDC_BUTTON_ZOOMIN, &CPageTuningGraph::OnBnClickedButtonZoomin)
+	ON_BN_CLICKED(IDC_BUTTON_ZOOMOUT, &CPageTuningGraph::OnBnClickedButtonZoomout)
+	ON_BN_CLICKED(IDC_BUTTON_ZOOMALL, &CPageTuningGraph::OnBnClickedButtonZoomall)
+	ON_BN_CLICKED(IDC_CHECK_LOG, &CPageTuningGraph::OnBnClickedCheckLog)
+	ON_BN_CLICKED(IDC_BUTTON_LOAD_MOTION, &CPageTuningGraph::OnBnClickedButtonLoadMotion)
+	ON_BN_CLICKED(IDC_BUTTON_CLEAR_MOTION, &CPageTuningGraph::OnBnClickedButtonClearMotion)
+	ON_BN_CLICKED(IDC_BUTTON_MOTION_PLAY, &CPageTuningGraph::OnBnClickedButtonMotionPlay)
+	ON_BN_CLICKED(IDC_BUTTON_SAVE_MOTION, &CPageTuningGraph::OnBnClickedButtonSaveMotion)
 	ON_WM_HSCROLL()
-	ON_BN_CLICKED(IDC_BUTTON_MOTION_RESET, &CPageTunningGraph::OnBnClickedButtonMotionReset)
-	ON_BN_CLICKED(IDC_CHECK_LEGEND7, &CPageTunningGraph::OnBnClickedCheckLegend7)
+	ON_BN_CLICKED(IDC_BUTTON_MOTION_RESET, &CPageTuningGraph::OnBnClickedButtonMotionReset)
+	ON_BN_CLICKED(IDC_CHECK_LEGEND7, &CPageTuningGraph::OnBnClickedCheckLegend7)
 END_MESSAGE_MAP()
 
 
-// CPageTunningGraph 메시지 처리기입니다.
+// CPageTuningGraph 메시지 처리기입니다.
 
 
-BOOL CPageTunningGraph::OnInitDialog()
+BOOL CPageTuningGraph::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
@@ -217,7 +217,7 @@ BOOL CPageTunningGraph::OnInitDialog()
 }
 
 
-void CPageTunningGraph::OnTimer(UINT_PTR nIDEvent)
+void CPageTuningGraph::OnTimer(UINT_PTR nIDEvent)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	if (nIDEvent == 0) {
@@ -316,7 +316,7 @@ extTimer:;
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonStart()
+void CPageTuningGraph::OnBnClickedButtonStart()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bStartMonitor = !m_bStartMonitor;
@@ -351,7 +351,7 @@ void CPageTunningGraph::OnBnClickedButtonStart()
 	}
 }
 
-LRESULT CPageTunningGraph::OnTelemetryData(WPARAM wParam, LPARAM lParam)
+LRESULT CPageTuningGraph::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 {
 	int Index;
 	m_TimeStamp.Add((m_SamplingTime[m_SamplingIndex++] = _GetTimer(m_TimeStampBase)));	// (clock() - m_TimeStampBase)));
@@ -389,55 +389,55 @@ LRESULT CPageTunningGraph::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 	return NULL;
 }
 
-void CPageTunningGraph::OnBnClickedCheckLegend1()
+void CPageTuningGraph::OnBnClickedCheckLegend1()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[0] = m_chkLegend1.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend2()
+void CPageTuningGraph::OnBnClickedCheckLegend2()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[1] = m_chkLegend2.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend3()
+void CPageTuningGraph::OnBnClickedCheckLegend3()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[2] = m_chkLegend3.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend4()
+void CPageTuningGraph::OnBnClickedCheckLegend4()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[3] = m_chkLegend4.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend5()
+void CPageTuningGraph::OnBnClickedCheckLegend5()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[4] = m_chkLegend5.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend6()
+void CPageTuningGraph::OnBnClickedCheckLegend6()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[5] = m_chkLegend6.GetCheck();
 }
 
 
-void CPageTunningGraph::OnBnClickedCheckLegend7()
+void CPageTuningGraph::OnBnClickedCheckLegend7()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_bCheckLegends[6] = m_chkLegend7.GetCheck();
 }
 
-void CPageTunningGraph::OnBnClickedButtonZoomin()
+void CPageTuningGraph::OnBnClickedButtonZoomin()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	if (m_dGraphScale >= 1) {
@@ -449,7 +449,7 @@ void CPageTunningGraph::OnBnClickedButtonZoomin()
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonZoomout()
+void CPageTuningGraph::OnBnClickedButtonZoomout()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	if (m_dGraphScale > 1)  m_dGraphScale -= 0.2;
@@ -460,14 +460,14 @@ void CPageTunningGraph::OnBnClickedButtonZoomout()
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonZoomall()
+void CPageTuningGraph::OnBnClickedButtonZoomall()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_dGraphScale = 1.0;
 	UpdateGraphPropertys();
 }
 
-void CPageTunningGraph::UpdateGraphPropertys()
+void CPageTuningGraph::UpdateGraphPropertys()
 {
 	double Max, Min, Scale;
 	CString tmpstr;
@@ -490,13 +490,13 @@ void CPageTunningGraph::UpdateGraphPropertys()
 	m_Graph1.Update();
 }
 
-void CPageTunningGraph::OnBnClickedCheckLog()
+void CPageTuningGraph::OnBnClickedCheckLog()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_Graph1.SetDataLog(m_chkEnableMotionLog.GetCheck());
 }
 
-void CPageTunningGraph::OnBnClickedButtonLoadMotion()
+void CPageTuningGraph::OnBnClickedButtonLoadMotion()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	// load motion data
@@ -542,7 +542,7 @@ void CPageTunningGraph::OnBnClickedButtonLoadMotion()
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonClearMotion()
+void CPageTuningGraph::OnBnClickedButtonClearMotion()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	// clear motion data
@@ -561,7 +561,7 @@ void CPageTunningGraph::OnBnClickedButtonClearMotion()
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonMotionPlay()
+void CPageTuningGraph::OnBnClickedButtonMotionPlay()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	// motion play
@@ -609,7 +609,7 @@ void CPageTunningGraph::OnBnClickedButtonMotionPlay()
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonSaveMotion()
+void CPageTuningGraph::OnBnClickedButtonSaveMotion()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	// save motion data
@@ -660,7 +660,7 @@ void CPageTunningGraph::OnBnClickedButtonSaveMotion()
 }
 
 
-void CPageTunningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+void CPageTuningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	if (pScrollBar->m_hWnd == m_Slider_PlaySpeed.m_hWnd) {
@@ -673,7 +673,7 @@ void CPageTunningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBa
 }
 
 
-void CPageTunningGraph::OnBnClickedButtonMotionReset()
+void CPageTuningGraph::OnBnClickedButtonMotionReset()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	m_MotionStep = 0;
@@ -685,7 +685,7 @@ void CPageTunningGraph::OnBnClickedButtonMotionReset()
 	gMotion->WaitResponse();
 }
 
-unsigned CPageTunningGraph::ThreadFunction()
+unsigned CPageTuningGraph::ThreadFunction()
 {
 	m_bMotionRunning = true;
 	while (!IsStopped()) {

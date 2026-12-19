@@ -1,28 +1,28 @@
-﻿// PageTunningAxis.cpp : 구현 파일입니다.
+﻿// PageTuningAxis.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
 #include "TwoWiggle.h"
-#include "PageTunningAxis.h"
+#include "PageTuningAxis.h"
 #include "afxdialogex.h"
 
 
-// CPageTunningAxis 대화 상자입니다.
+// CPageTuningAxis 대화 상자입니다.
 
-IMPLEMENT_DYNAMIC(CPageTunningAxis, CMSTabPage)
+IMPLEMENT_DYNAMIC(CPageTuningAxis, CMSTabPage)
 
-CPageTunningAxis::CPageTunningAxis(CWnd* pParent /*=NULL*/)
-	: CMSTabPage(IDC_PAGE_TUNNING_AXIS, pParent)
+CPageTuningAxis::CPageTuningAxis(CWnd* pParent /*=NULL*/)
+	: CMSTabPage(IDC_PAGE_TUNING_AXIS, pParent)
 {
 	m_nCurrentUserMode = 1;//standard
 	m_bModify = false;
 }
 
-CPageTunningAxis::~CPageTunningAxis()
+CPageTuningAxis::~CPageTuningAxis()
 {
 }
 
-void CPageTunningAxis::DoDataExchange(CDataExchange* pDX)
+void CPageTuningAxis::DoDataExchange(CDataExchange* pDX)
 {
 	CMSTabPage::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_GROUPBOX1, m_GroupBox1);
@@ -45,14 +45,14 @@ void CPageTunningAxis::DoDataExchange(CDataExchange* pDX)
 }
 
 
-BEGIN_MESSAGE_MAP(CPageTunningAxis, CMSTabPage)
+BEGIN_MESSAGE_MAP(CPageTuningAxis, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTunningAxis 메시지 처리기입니다.
+// CPageTuningAxis 메시지 처리기입니다.
 
 
-BOOL CPageTunningAxis::OnInitDialog()
+BOOL CPageTuningAxis::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
@@ -71,7 +71,7 @@ BOOL CPageTunningAxis::OnInitDialog()
 }
 
 
-void CPageTunningAxis::ListupParameter()
+void CPageTuningAxis::ListupParameter()
 {
 	int Index, Col;
 
@@ -132,7 +132,7 @@ void CPageTunningAxis::ListupParameter()
 	m_bModify = false;
 }
 
-void CPageTunningAxis::UpdateParameter()
+void CPageTuningAxis::UpdateParameter()
 {
 	int Index, Col, Mode;
 
@@ -177,21 +177,21 @@ void CPageTunningAxis::UpdateParameter()
 }
 
 
-void CPageTunningAxis::SetGridCellData(long Col, long Row, long Data)
+void CPageTuningAxis::SetGridCellData(long Col, long Row, long Data)
 {
 	CString tbuff;
 	tbuff.Format(_T("%lu"), Data);
 	m_Grid.SetTextMatrix(Col, Row, tbuff);
 }
 
-void CPageTunningAxis::SetGridCellData(long Col, long Row, double Data)
+void CPageTuningAxis::SetGridCellData(long Col, long Row, double Data)
 {
 	CString tbuff;
 	tbuff.Format(_T("%0.3f"), Data);
 	m_Grid.SetTextMatrix(Col, Row, tbuff);
 }
 
-void CPageTunningAxis::SetGridCellData(long Col, long Row, int Data)
+void CPageTuningAxis::SetGridCellData(long Col, long Row, int Data)
 {
 	CString tbuff;
 	tbuff.Format(_T("%d"), Data);
@@ -199,7 +199,7 @@ void CPageTunningAxis::SetGridCellData(long Col, long Row, int Data)
 }
 
 
-void CPageTunningAxis::OnMouseUpGrid()
+void CPageTuningAxis::OnMouseUpGrid()
 {
 	// TODO: Add your control notification handler code here
 	long Col, Col2, Row, Row2, swap;
@@ -311,7 +311,7 @@ void CPageTunningAxis::OnMouseUpGrid()
 	}
 }
 
-void CPageTunningAxis::OnDblClickGrid()
+void CPageTuningAxis::OnDblClickGrid()
 {
 	// TODO: Add your control notification handler code here
 	long Col, Col2, Row, Row2;
@@ -392,9 +392,9 @@ void CPageTunningAxis::OnDblClickGrid()
 }
 
 
-int CPageTunningAxis::GridHookFunction(CMSVirtualGrid *pControl, CMSVirtualGrid::_GRID_MSG Message, int x, int y, LPARAM Para1, LPARAM Para2)
+int CPageTuningAxis::GridHookFunction(CMSVirtualGrid *pControl, CMSVirtualGrid::_GRID_MSG Message, int x, int y, LPARAM Para1, LPARAM Para2)
 {
-	CPageTunningAxis *pParent = (CPageTunningAxis *)pControl->GetParent();
+	CPageTuningAxis *pParent = (CPageTuningAxis *)pControl->GetParent();
 	ASSERT(pParent);
 	switch (Message) {
 		case CMSVirtualGrid::GM_ENTERCELL:

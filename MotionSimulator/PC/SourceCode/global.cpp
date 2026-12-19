@@ -13,7 +13,7 @@ CPluginGame					*gGame;
 CPluginProjectCars			gGame_ProjectCars;
 //CPluginProjectCars_SharedMemory			gGame_ProjectCars;
 CPluginDirtRally			gGame_DirtRally;
-CPluginAssetoCorsa			gGame_AssetoCorsa;
+CPluginAssettoCorsa			gGame_AssettoCorsa;
 CPluginNoLimits2			gGame_NoLimits2;
 CPluginGridAutoSport		gGame_GridAutoSport;
 CPluginIRacing				gGame_IRacing;

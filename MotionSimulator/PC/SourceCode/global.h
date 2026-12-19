@@ -19,7 +19,7 @@
 #include "PluginProjectCars.h"
 //#include "PluginProjectCars_SharedMemory.h"
 #include "PluginDirtRally.h"
-#include "PluginAssetoCorsa.h"
+#include "PluginAssettoCorsa.h"
 #include "PluginNoLimits2.h"
 #include "PluginGridAutoSport.h"
 #include "PluginIRacing.h"
@@ -56,7 +56,7 @@ extern CPluginGame					*gGame;
 extern CPluginProjectCars			gGame_ProjectCars;
 //extern CPluginProjectCars_SharedMemory			gGame_ProjectCars;
 extern CPluginDirtRally				gGame_DirtRally;
-extern CPluginAssetoCorsa			gGame_AssetoCorsa;
+extern CPluginAssettoCorsa			gGame_AssettoCorsa;
 extern CPluginNoLimits2				gGame_NoLimits2;
 extern CPluginGridAutoSport			gGame_GridAutoSport;
 extern CPluginIRacing				gGame_IRacing;

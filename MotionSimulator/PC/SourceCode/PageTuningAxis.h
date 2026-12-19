@@ -1,14 +1,14 @@
 ﻿#pragma once
 
-// CPageTunningAxis 대화 상자입니다.
+// CPageTuningAxis 대화 상자입니다.
 
-class CPageTunningAxis : public CMSTabPage
+class CPageTuningAxis : public CMSTabPage
 {
-	DECLARE_DYNAMIC(CPageTunningAxis)
+	DECLARE_DYNAMIC(CPageTuningAxis)
 
 public:
-	CPageTunningAxis(CWnd* pParent = NULL);   // 표준 생성자입니다.
-	virtual ~CPageTunningAxis();
+	CPageTuningAxis(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	virtual ~CPageTuningAxis();
 
 	void OnMouseUpGrid();
 	void OnDblClickGrid();
@@ -26,7 +26,7 @@ public:
 
 // 대화 상자 데이터입니다.
 #ifdef AFX_DESIGN_TIME
-	enum { IDD = IDC_PAGE_TUNNING_AXIS };
+	enum { IDD = IDC_PAGE_TUNING_AXIS };
 #endif
 
 protected:

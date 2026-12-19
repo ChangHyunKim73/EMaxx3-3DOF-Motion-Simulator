@@ -1,27 +1,27 @@
-﻿// PanelTunning.cpp : 구현 파일입니다.
+﻿// PanelTuning.cpp : 구현 파일입니다.
 //
 
 #include "stdafx.h"
 #include "TwoWiggle.h"
-#include "PanelTunning.h"
+#include "PanelTuning.h"
 #include "afxdialogex.h"
 
 
-// CPanelTunning 대화 상자입니다.
+// CPanelTuning 대화 상자입니다.
 
-IMPLEMENT_DYNAMIC(CPanelTunning, CMSPanel)
+IMPLEMENT_DYNAMIC(CPanelTuning, CMSPanel)
 
-CPanelTunning::CPanelTunning(CWnd* pParent /*=NULL*/)
-	: CMSPanel(IDC_PANEL_TUNNING, pParent)
+CPanelTuning::CPanelTuning(CWnd* pParent /*=NULL*/)
+	: CMSPanel(IDC_PANEL_TUNING, pParent)
 {
 
 }
 
-CPanelTunning::~CPanelTunning()
+CPanelTuning::~CPanelTuning()
 {
 }
 
-void CPanelTunning::DoDataExchange(CDataExchange* pDX)
+void CPanelTuning::DoDataExchange(CDataExchange* pDX)
 {
 	CMSPanel::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_TABLIST, m_TabList);
@@ -41,20 +41,20 @@ void CPanelTunning::DoDataExchange(CDataExchange* pDX)
 }
 
 
-BEGIN_MESSAGE_MAP(CPanelTunning, CMSPanel)
+BEGIN_MESSAGE_MAP(CPanelTuning, CMSPanel)
 
-	ON_BN_CLICKED(IDC_BUTTON_UPDATE, &CPanelTunning::OnBnClickedButtonUpdate)
-	ON_BN_CLICKED(IDC_OPT_LEVEL1, &CPanelTunning::OnBnClickedOptLevel1)
-	ON_BN_CLICKED(IDC_OPT_LEVEL2, &CPanelTunning::OnBnClickedOptLevel2)
-	ON_BN_CLICKED(IDC_OPT_LEVEL3, &CPanelTunning::OnBnClickedOptLevel3)
+	ON_BN_CLICKED(IDC_BUTTON_UPDATE, &CPanelTuning::OnBnClickedButtonUpdate)
+	ON_BN_CLICKED(IDC_OPT_LEVEL1, &CPanelTuning::OnBnClickedOptLevel1)
+	ON_BN_CLICKED(IDC_OPT_LEVEL2, &CPanelTuning::OnBnClickedOptLevel2)
+	ON_BN_CLICKED(IDC_OPT_LEVEL3, &CPanelTuning::OnBnClickedOptLevel3)
 	ON_WM_HSCROLL()
 END_MESSAGE_MAP()
 
 
-// CPanelTunning 메시지 처리기입니다.
+// CPanelTuning 메시지 처리기입니다.
 
 
-BOOL CPanelTunning::OnInitDialog()
+BOOL CPanelTuning::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
@@ -65,12 +65,12 @@ BOOL CPanelTunning::OnInitDialog()
 	m_TabList.m_clrBorder = RGB(81, 83, 87);
 
 	m_TabList.RemoveAllTabPage();
-	m_PageTunningAxis.Create(IDC_PAGE_TUNNING_AXIS, this);
-	m_TabList.AddTabPage(_T("Axis"), &m_PageTunningAxis);
-	m_PageTunningMotion.Create(IDC_PAGE_TUNNING_MOTION, this);
-	m_TabList.AddTabPage(_T("Motion"), &m_PageTunningMotion);
-	m_PageTunningGraph.Create(IDC_PAGE_TUNNING_GRAPH, this);
-	m_TabList.AddTabPage(_T("Graph"), &m_PageTunningGraph);
+	m_PageTuningAxis.Create(IDC_PAGE_TUNING_AXIS, this);
+	m_TabList.AddTabPage(_T("Axis"), &m_PageTuningAxis);
+	m_PageTuningMotion.Create(IDC_PAGE_TUNING_MOTION, this);
+	m_TabList.AddTabPage(_T("Motion"), &m_PageTuningMotion);
+	m_PageTuningGraph.Create(IDC_PAGE_TUNING_GRAPH, this);
+	m_TabList.AddTabPage(_T("Graph"), &m_PageTuningGraph);
 
 	m_edtVibrationIdle.SetRange(-10, 10);
 	m_edtVibrationRacing.SetRange(-10, 10);
@@ -88,8 +88,8 @@ BOOL CPanelTunning::OnInitDialog()
 	else if (gINI.m_PlayMode == 1) m_optUserMode2.SetCheck(1);
 	else m_optUserMode3.SetCheck(1);
 
-	m_PageTunningAxis.m_nCurrentUserMode = gINI.m_PlayMode;
-	m_PageTunningMotion.m_nCurrentUserMode = gINI.m_PlayMode;
+	m_PageTuningAxis.m_nCurrentUserMode = gINI.m_PlayMode;
+	m_PageTuningMotion.m_nCurrentUserMode = gINI.m_PlayMode;
 	ListupParameter();
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
@@ -97,7 +97,7 @@ BOOL CPanelTunning::OnInitDialog()
 }
 
 
-void CPanelTunning::PostNcDestroy()
+void CPanelTuning::PostNcDestroy()
 {
 	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
 	delete this;
@@ -105,7 +105,7 @@ void CPanelTunning::PostNcDestroy()
 }
 
 
-void CPanelTunning::OnBnClickedButtonUpdate()
+void CPanelTuning::OnBnClickedButtonUpdate()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	CWaitCursor cur;
@@ -115,62 +115,62 @@ void CPanelTunning::OnBnClickedButtonUpdate()
 	gINI.SendParameters();
 }
 
-void CPanelTunning::OnBnClickedOptLevel1()
+void CPanelTuning::OnBnClickedOptLevel1()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	UpdateParameter();
-	m_PageTunningAxis.m_nCurrentUserMode = 0;
-	m_PageTunningMotion.m_nCurrentUserMode = 0;
+	m_PageTuningAxis.m_nCurrentUserMode = 0;
+	m_PageTuningMotion.m_nCurrentUserMode = 0;
 	ListupParameter();
 }
 
 
-void CPanelTunning::OnBnClickedOptLevel2()
+void CPanelTuning::OnBnClickedOptLevel2()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	UpdateParameter();
-	m_PageTunningAxis.m_nCurrentUserMode = 1;
-	m_PageTunningMotion.m_nCurrentUserMode = 1;
+	m_PageTuningAxis.m_nCurrentUserMode = 1;
+	m_PageTuningMotion.m_nCurrentUserMode = 1;
 	ListupParameter();
 }
 
 
-void CPanelTunning::OnBnClickedOptLevel3()
+void CPanelTuning::OnBnClickedOptLevel3()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	UpdateParameter();
-	m_PageTunningAxis.m_nCurrentUserMode = 2;
-	m_PageTunningMotion.m_nCurrentUserMode = 2;
+	m_PageTuningAxis.m_nCurrentUserMode = 2;
+	m_PageTuningMotion.m_nCurrentUserMode = 2;
 	ListupParameter();
 }
 
-void CPanelTunning::ListupParameter()
+void CPanelTuning::ListupParameter()
 {
-	m_edtVibrationIdle.SetData((int)gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInIdle);
-	m_edtVibrationRacing.SetData((int)gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInRacing);
-	m_edtDetectStandbyTime.SetData((long)gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].DetectStanbyTime);
+	m_edtVibrationIdle.SetData((int)gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInIdle);
+	m_edtVibrationRacing.SetData((int)gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInRacing);
+	m_edtDetectStandbyTime.SetData((long)gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].DetectStanbyTime);
 
-	m_Slider_VibrationIdle.SetPos((int)gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInIdle + 10);
-	m_Slider_VibrationRacing.SetPos((int)gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInRacing + 10);
+	m_Slider_VibrationIdle.SetPos((int)gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInIdle + 10);
+	m_Slider_VibrationRacing.SetPos((int)gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInRacing + 10);
 
-	m_PageTunningAxis.ListupParameter();
-	m_PageTunningMotion.ListupParameter();
+	m_PageTuningAxis.ListupParameter();
+	m_PageTuningMotion.ListupParameter();
 }
 
-void CPanelTunning::UpdateParameter()
+void CPanelTuning::UpdateParameter()
 {
 	long iTime;
-	m_edtVibrationIdle.GetData(gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInIdle);
-	m_edtVibrationRacing.GetData(gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].VibrationRateInRacing);
+	m_edtVibrationIdle.GetData(gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInIdle);
+	m_edtVibrationRacing.GetData(gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].VibrationRateInRacing);
 	m_edtDetectStandbyTime.GetData(iTime);
-	gINI.m_GameData[m_PageTunningAxis.m_nCurrentUserMode].DetectStanbyTime = iTime;
+	gINI.m_GameData[m_PageTuningAxis.m_nCurrentUserMode].DetectStanbyTime = iTime;
 
-	m_PageTunningAxis.UpdateParameter();
-	m_PageTunningMotion.UpdateParameter();
+	m_PageTuningAxis.UpdateParameter();
+	m_PageTuningMotion.UpdateParameter();
 }
 
 
-void CPanelTunning::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+void CPanelTuning::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	/*
@@ -218,9 +218,9 @@ void CPanelTunning::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 	CMSPanel::OnHScroll(nSBCode, nPos, pScrollBar);
 }
 
-bool CPanelTunning::ClosePanel()
+bool CPanelTuning::ClosePanel()
 {
-	if (m_PageTunningGraph.m_bMotionRunning == true) {
+	if (m_PageTuningGraph.m_bMotionRunning == true) {
 		gMsgBox.MsgBox(_T("Error"), _T("Please stop before close panel"));
 		return false;
 	}

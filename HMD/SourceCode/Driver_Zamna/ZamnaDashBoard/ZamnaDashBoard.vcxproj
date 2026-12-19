@@ -190,9 +190,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="Define.h" />
     <ClInclude Include="DlgDebugMonitor.h" />
     <ClInclude Include="Driver_Zamna.h" />

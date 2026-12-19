@@ -9,7 +9,7 @@ public:
 	CPluginProjectCars_SharedMemory();
 	~CPluginProjectCars_SharedMemory();
 
-	//{{AFX_VIRTUAL(CPluginAssetoCorsa)
+	//{{AFX_VIRTUAL(CPluginAssettoCorsa)
 	virtual bool ConnectToGame();
 	//}}AFX_VIRTUAL
 

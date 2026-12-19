@@ -1,11 +1,11 @@
 ﻿#pragma once
 
-// CPageTunningGraph 대화 상자입니다.
+// CPageTuningGraph 대화 상자입니다.
 #include "CbyThread.h"
 
-class CPageTunningGraph : public CMSTabPage , public CbyThread
+class CPageTuningGraph : public CMSTabPage , public CbyThread
 {
-	DECLARE_DYNAMIC(CPageTunningGraph)
+	DECLARE_DYNAMIC(CPageTuningGraph)
 
 public:
 	enum _GRAPH_LINE_DOF_NO {
@@ -27,8 +27,8 @@ public:
 		_GRAPH_LINE_COLOR_DOF7 = RGB(200, 50, 100)
 	};
 
-	CPageTunningGraph(CWnd* pParent = NULL);   // 표준 생성자입니다.
-	virtual ~CPageTunningGraph();
+	CPageTuningGraph(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	virtual ~CPageTuningGraph();
 
 	void UpdateGraphPropertys();
 
@@ -60,7 +60,7 @@ public:
 
 // 대화 상자 데이터입니다.
 #ifdef AFX_DESIGN_TIME
-	enum { IDD = IDC_PAGE_TUNNING_GRAPH };
+	enum { IDD = IDC_PAGE_TUNING_GRAPH };
 #endif
 
 protected:

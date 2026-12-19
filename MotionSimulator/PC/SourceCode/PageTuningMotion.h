@@ -1,15 +1,15 @@
 ﻿#pragma once
 #include "MSControl/MSButton8.h"
 
-// CPageTunningMotion 대화 상자입니다.
+// CPageTuningMotion 대화 상자입니다.
 
-class CPageTunningMotion : public CMSTabPage
+class CPageTuningMotion : public CMSTabPage
 {
-	DECLARE_DYNAMIC(CPageTunningMotion)
+	DECLARE_DYNAMIC(CPageTuningMotion)
 
 public:
-	CPageTunningMotion(CWnd* pParent = NULL);   // 표준 생성자입니다.
-	virtual ~CPageTunningMotion();
+	CPageTuningMotion(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	virtual ~CPageTuningMotion();
 
 	void ListupParameter();
 	void UpdateParameter();
@@ -28,7 +28,7 @@ public:
 
 // 대화 상자 데이터입니다.
 #ifdef AFX_DESIGN_TIME
-	enum { IDD = IDC_PAGE_TUNNING_MOTION };
+	enum { IDD = IDC_PAGE_TUNING_MOTION };
 #endif
 
 protected:

@@ -191,9 +191,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="ArduinoMotionBase.h" />
     <ClInclude Include="CbyThread.h" />
     <ClInclude Include="Define.h" />
@@ -238,14 +235,14 @@
     <ClInclude Include="MSControl\MSTabPage.h" />
     <ClInclude Include="MSControl\mstenkey.h" />
     <ClInclude Include="MSControl\MSVirtualGrid.h" />
-    <ClInclude Include="PageTunningAxis.h" />
-    <ClInclude Include="PageTunningGraph.h" />
-    <ClInclude Include="PageTunningMotion.h" />
+    <ClInclude Include="PageTuningAxis.h" />
+    <ClInclude Include="PageTuningGraph.h" />
+    <ClInclude Include="PageTuningMotion.h" />
     <ClInclude Include="PanelLOG.h" />
     <ClInclude Include="PanelMonitor.h" />
     <ClInclude Include="PanelSetup.h" />
-    <ClInclude Include="PanelTunning.h" />
-    <ClInclude Include="PluginAssetoCorsa.h" />
+    <ClInclude Include="PanelTuning.h" />
+    <ClInclude Include="PluginAssettoCorsa.h" />
     <ClInclude Include="PluginDirt2.h" />
     <ClInclude Include="PluginDirtRally.h" />
     <ClInclude Include="PluginDirtRally2.h" />
@@ -284,14 +281,14 @@
     <ClCompile Include="MotionBase.cpp" />
     <ClCompile Include="MotionFilter.cpp" />
     <ClCompile Include="MSControl\2DPushGraph.cpp" />
-    <ClCompile Include="PageTunningAxis.cpp" />
-    <ClCompile Include="PageTunningGraph.cpp" />
-    <ClCompile Include="PageTunningMotion.cpp" />
+    <ClCompile Include="PageTuningAxis.cpp" />
+    <ClCompile Include="PageTuningGraph.cpp" />
+    <ClCompile Include="PageTuningMotion.cpp" />
     <ClCompile Include="PanelLOG.cpp" />
     <ClCompile Include="PanelMonitor.cpp" />
     <ClCompile Include="PanelSetup.cpp" />
-    <ClCompile Include="PanelTunning.cpp" />
-    <ClCompile Include="PluginAssetoCorsa.cpp" />
+    <ClCompile Include="PanelTuning.cpp" />
+    <ClCompile Include="PluginAssettoCorsa.cpp" />
     <ClCompile Include="PluginDirt2.cpp" />
     <ClCompile Include="PluginDirtRally.cpp" />
     <ClCompile Include="PluginDirtRally2.cpp" />

@@ -992,8 +992,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_12E3D4F82E754DA2BF251DFBE64D8242"
             {
-            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssetoCorsa_VR.mot"
-            "TargetName" = "8:AssetoCorsa_VR.mot"
+            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssettoCorsa_VR.mot"
+            "TargetName" = "8:AssettoCorsa_VR.mot"
             "Tag" = "8:"
             "Folder" = "8:_5C7B6FD09DA549BBB002CFF8EB340A12"
             "Condition" = "8:"
@@ -1272,8 +1272,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_34EF64D1EAAC451095B5F1D04293BC70"
             {
-            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssetoCorsa_VR_Power90.mot"
-            "TargetName" = "8:AssetoCorsa_VR_Power90.mot"
+            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssettoCorsa_VR_Power90.mot"
+            "TargetName" = "8:AssettoCorsa_VR_Power90.mot"
             "Tag" = "8:"
             "Folder" = "8:_5C7B6FD09DA549BBB002CFF8EB340A12"
             "Condition" = "8:"
@@ -1672,8 +1672,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_66539B461ABB4EE28D932184B3003DE3"
             {
-            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssetoCorsa.mot"
-            "TargetName" = "8:AssetoCorsa.mot"
+            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssettoCorsa.mot"
+            "TargetName" = "8:AssettoCorsa.mot"
             "Tag" = "8:"
             "Folder" = "8:_5C7B6FD09DA549BBB002CFF8EB340A12"
             "Condition" = "8:"
@@ -1732,8 +1732,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_75F775CC430443C2A4BD9D39A1690781"
             {
-            "SourcePath" = "8:..\\..\\Bin\\Firmware\\Control.ino.hex"
-            "TargetName" = "8:Control.ino.hex"
+            "SourcePath" = "8:..\\..\\Bin\\Firmware\\EMaxx3_20200306.hex"
+            "TargetName" = "8:EMaxx3_20200306.hex"
             "Tag" = "8:"
             "Folder" = "8:_38033AA20EEE443788F1D5423826D03B"
             "Condition" = "8:"
@@ -2092,8 +2092,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A12BFCF4AA8A403F92C4C9424846496E"
             {
-            "SourcePath" = "8:..\\..\\Bin\\Firmware\\Control.ino_prototype.hex"
-            "TargetName" = "8:Control.ino_prototype.hex"
+            "SourcePath" = "8:..\\..\\Bin\\Firmware\\Prototype.hex"
+            "TargetName" = "8:Prototype.hex"
             "Tag" = "8:"
             "Folder" = "8:_38033AA20EEE443788F1D5423826D03B"
             "Condition" = "8:"
@@ -2912,8 +2912,8 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FF901E73439D4785ACEB1BBCDE9BBD3A"
             {
-            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssetoCorsa_Compe_VR.mot"
-            "TargetName" = "8:AssetoCorsa_Compe_VR.mot"
+            "SourcePath" = "8:..\\..\\Bin\\MotionProfile\\AssettoCorsa_Compe_VR.mot"
+            "TargetName" = "8:AssettoCorsa_Compe_VR.mot"
             "Tag" = "8:"
             "Folder" = "8:_5C7B6FD09DA549BBB002CFF8EB340A12"
             "Condition" = "8:"

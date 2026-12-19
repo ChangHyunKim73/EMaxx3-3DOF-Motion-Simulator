@@ -1,31 +1,31 @@
 ﻿#pragma once
-#include "PageTunningAxis.h"
-#include "PageTunningMotion.h"
-#include "PageTunningGraph.h"
+#include "PageTuningAxis.h"
+#include "PageTuningMotion.h"
+#include "PageTuningGraph.h"
 
 
-// CPanelTunning 대화 상자입니다.
+// CPanelTuning 대화 상자입니다.
 
-class CPanelTunning : public CMSPanel
+class CPanelTuning : public CMSPanel
 {
-	DECLARE_DYNAMIC(CPanelTunning)
+	DECLARE_DYNAMIC(CPanelTuning)
 
 public:
-	CPanelTunning(CWnd* pParent = NULL);   // 표준 생성자입니다.
-	virtual ~CPanelTunning();
+	CPanelTuning(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	virtual ~CPanelTuning();
 
 	void ListupParameter();
 	void UpdateParameter();
 
 	bool ClosePanel();
 
-	CPageTunningAxis	m_PageTunningAxis;
-	CPageTunningMotion	m_PageTunningMotion;
-	CPageTunningGraph	m_PageTunningGraph;
+	CPageTuningAxis	m_PageTuningAxis;
+	CPageTuningMotion	m_PageTuningMotion;
+	CPageTuningGraph	m_PageTuningGraph;
 
 // 대화 상자 데이터입니다.
 #ifdef AFX_DESIGN_TIME
-	enum { IDD = IDC_PANEL_TUNNING };
+	enum { IDD = IDC_PANEL_TUNING };
 #endif
 
 protected:

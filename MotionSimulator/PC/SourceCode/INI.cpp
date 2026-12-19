@@ -79,7 +79,7 @@ CINI::CINI()
 	m_GameProfile[CPluginGame::_GAMENAME_NONE].MotionProfileName = _T("none.mot");
 	m_GameProfile[CPluginGame::_GAMENAME_PROJECTCARS].MotionProfileName = _T("ProjectCars.mot");
 	m_GameProfile[CPluginGame::_GAMENAME_DIRTRALLY].MotionProfileName = _T("DirtRally.mot");
-	m_GameProfile[CPluginGame::_GAMENAME_ASSETOCORSA].MotionProfileName = _T("AssetoCorsa.mot");
+	m_GameProfile[CPluginGame::_GAMENAME_ASSETTOCORSA].MotionProfileName = _T("AssettoCorsa.mot");
 	m_GameProfile[CPluginGame::_GAMENAME_NOLIMITS2].MotionProfileName = _T("NoLimits2.mot");
 	m_GameProfile[CPluginGame::_GAMENAME_GRIDAUTOSPORT].MotionProfileName = _T("GridAutoSport.mot");
 	m_GameProfile[CPluginGame::_GAMENAME_IRACING].MotionProfileName = _T("IRacing.mot");
@@ -125,8 +125,8 @@ bool CINI::Load(bool bLoadProfile)
 				m_GameProfile[CPluginGame::_GAMENAME_PROJECTCARS].MotionProfileName = GetData_String();
 				m_GameProfile[CPluginGame::_GAMENAME_DIRTRALLY].GameType = CPluginGame::_GAMENAME_DIRTRALLY;
 				m_GameProfile[CPluginGame::_GAMENAME_DIRTRALLY].MotionProfileName = GetData_String();
-				m_GameProfile[CPluginGame::_GAMENAME_ASSETOCORSA].GameType = CPluginGame::_GAMENAME_ASSETOCORSA;
-				m_GameProfile[CPluginGame::_GAMENAME_ASSETOCORSA].MotionProfileName = GetData_String();
+				m_GameProfile[CPluginGame::_GAMENAME_ASSETTOCORSA].GameType = CPluginGame::_GAMENAME_ASSETTOCORSA;
+				m_GameProfile[CPluginGame::_GAMENAME_ASSETTOCORSA].MotionProfileName = GetData_String();
 				m_GameProfile[CPluginGame::_GAMENAME_NOLIMITS2].GameType = CPluginGame::_GAMENAME_NOLIMITS2;
 				m_GameProfile[CPluginGame::_GAMENAME_NOLIMITS2].MotionProfileName = GetData_String();
 				m_GameProfile[CPluginGame::_GAMENAME_GRIDAUTOSPORT].GameType = CPluginGame::_GAMENAME_GRIDAUTOSPORT;
@@ -165,8 +165,8 @@ bool CINI::Load(bool bLoadProfile)
 				case CPluginGame::_GAMENAME_DIRTRALLY:
 					gGame = &gGame_DirtRally;
 					break;
-				case CPluginGame::_GAMENAME_ASSETOCORSA:
-					gGame = &gGame_AssetoCorsa;
+				case CPluginGame::_GAMENAME_ASSETTOCORSA:
+					gGame = &gGame_AssettoCorsa;
 					break;
 				case CPluginGame::_GAMENAME_NOLIMITS2:
 					gGame = &gGame_NoLimits2;

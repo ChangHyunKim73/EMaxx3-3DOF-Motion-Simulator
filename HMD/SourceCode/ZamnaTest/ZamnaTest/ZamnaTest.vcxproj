@@ -183,9 +183,6 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="CbyThread.h" />
     <ClInclude Include="HMDInterface.h" />
     <ClInclude Include="IMU.h" />
