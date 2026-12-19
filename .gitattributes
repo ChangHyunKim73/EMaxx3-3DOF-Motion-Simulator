@@ -1,4 +1,4 @@
-# Keep every file byte-for-byte as it is (CRLF line endings, CP949/UTF-16 sources).
+# Keep every file byte-for-byte as it is (CRLF line endings, UTF-8 with BOM / UTF-16 resource files).
 * -text
 
 # CAD and document files are binary
