@@ -1,0 +1,49 @@
+# ---- Visual Studio / Visual C++ build output ----
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ipch/
+obj/
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.lastbuildstate
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.ncb
+*.suo
+*.user
+*.aps
+
+# ---- Arduino / Visual Micro ----
+__vm/
+*.elf
+*.o
+*.d
+
+# ---- Autodesk Inventor ----
+OldVersions/
+*.lck
+
+# ---- KiCad ----
+*.sch-bak
+*-bak
+fp-info-cache
+*.kicad_pcb-bak
+_autosave-*
+
+# ---- Logs, temp, OS files ----
+*.log
+*.tmp
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

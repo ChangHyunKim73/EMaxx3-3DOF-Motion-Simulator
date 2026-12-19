@@ -1,0 +1,19 @@
+# Keep every file byte-for-byte as it is (CRLF line endings, CP949/UTF-16 sources).
+* -text
+
+# CAD and document files are binary
+*.ipt binary
+*.iam binary
+*.idw binary
+*.ipj binary
+*.dwg binary
+*.pdf binary
+*.xlsx binary
+*.psd binary
+*.hdr binary
+
+# Exclude bundled third-party code and vendor pages from GitHub language statistics
+HMD/SourceCode/Driver_Zamna/Driver_Zamna/openvr/** linguist-vendored
+MotionSimulator/PC/SourceCode/Plugin/** linguist-vendored
+MotionSimulator/PC/SourceCode/Script/Lua/** linguist-vendored
+MotionSimulator/Drawing/**/*.htm linguist-vendored

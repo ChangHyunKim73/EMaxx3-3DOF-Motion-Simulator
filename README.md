@@ -1,0 +1,141 @@
+# EMaxx3 3DOF Motion Simulator
+
+레이싱·비행 게임용 **3자유도(3DOF) 모션 시뮬레이터**의 모든 자료입니다.
+기구 도면, 전장 회로도, 모션 컨트롤러 펌웨어(Arduino), PC 제어 프로그램, SteamVR용 HMD 드라이버까지
+직접 만들고 고쳐 쓸 수 있도록 공개합니다.
+
+- 개발: MAEUL SOFT Inc. / 개발자 김창현 (ChangHyun Kim)
+- 라이선스: 소스코드 [MIT](LICENSE), 도면·회로도 [CC BY 4.0](LICENSE-DRAWINGS.md) (외부 부품 모델 등 예외는 아래 [라이선스](#라이선스) 참고)
+
+> English summary is at the [bottom of this page](#english-summary).
+
+---
+
+## 폴더 구성
+
+```
+MotionSimulator_3DOF/
+├─ MotionSimulator/
+│  ├─ Arduino/Control/   모션 컨트롤러 펌웨어 (Arduino 스케치)
+│  ├─ PC/
+│  │  ├─ SourceCode/     PC 제어 프로그램 TwoWiggle (Visual C++ / MFC)
+│  │  ├─ Bin/            빌드된 실행파일, 펌웨어(.hex), 게임별 모션 프로파일(.mot)
+│  │  └─ Install/        설치 프로그램 프로젝트 (Visual Studio Installer, .vdproj)
+│  ├─ Drawing/EMaxx3/    기구 도면 (Autodesk Inventor, AutoCAD, STEP)
+│  └─ Schematic/         전장 회로도 (KiCad, PDF)
+└─ HMD/
+   ├─ SourceCode/        SteamVR용 HMD 드라이버(Zamna)·대시보드·테스트 프로그램 소스
+   └─ Drivers/           SteamVR 드라이버 폴더 구성 (리소스, 32비트 DLL)
+```
+
+## 시스템 구성
+
+```
+게임 ──(UDP / 공유메모리 / SDK 텔레메트리)──▶ PC 프로그램 TwoWiggle ──(USB 시리얼)──▶ Arduino 컨트롤러 ──▶ Sabertooth 모터드라이버 ──▶ 모터 3축(+팬)
+```
+
+- **PC 프로그램 (TwoWiggle)**: 게임에서 차량·기체의 자세와 가속도 데이터를 받아 필터링하고, 각 축의 목표 위치로 바꿔 컨트롤러에 보냅니다. 게임별 튜닝값은 모션 프로파일(`.mot`)로 저장합니다. Lua 스크립트, SimTools 연동, 모션 로그 기록·재생(`.mld`), 펌웨어 업데이트 기능이 있습니다.
+- **Arduino 펌웨어**: PC의 목표 위치를 받아 각 축을 위치 제어합니다. 기종·CPU·모터드라이버는 `global.h`에서 고릅니다.
+  - 기종: `_EMAXX3`(기본, 팬 포함 4축) / `_VMAXX3`(3축)
+  - CPU: `_CPU_SAMD`(기본) / `_CPU_SAM`
+  - 모터드라이버: 기본 Sabertooth 2x25 패킷 시리얼, `_SABERTOOTH_2_32` 정의 시 Sabertooth 2x32
+- **HMD 드라이버 (Zamna)**: 시리얼로 연결한 IMU 기반 HMD를 SteamVR에서 쓰기 위한 OpenVR 드라이버입니다.
+
+### 지원 게임
+
+PC 프로그램에 다음 게임용 플러그인이 들어 있습니다 (`MotionSimulator/PC/SourceCode/Plugin*.cpp`).
+
+Assetto Corsa, DiRT 2, DiRT Rally, DiRT Rally 2.0, F1 2015, Microsoft Flight Simulator X (SimConnect),
+Forza Horizon 4, GTA V, GRID Autosport, iRacing, KartKraft, NoLimits 2, Project CARS, Project CARS 2, rFactor 2, SimTools 연동
+
+게임별 텔레메트리 설정 방법은 각 플러그인 헤더 파일(예: `PluginDirtRally.h`) 주석에 적혀 있습니다.
+
+## 바로 실행하기
+
+1. `MotionSimulator/PC/Bin/` 폴더를 통째로 복사합니다.
+2. 컨트롤러에 펌웨어를 올립니다. 빌드된 펌웨어는 `PC/Bin/Firmware/*.hex`에 있고, PC 프로그램의 설정 화면에서 avrdude로 업로드할 수 있습니다.
+3. `TwoWiggle.exe`를 실행하고 시리얼 포트와 게임을 고릅니다. 기본 설정은 `default.ini`에 있습니다.
+
+> 실행에는 Visual C++ 2015 MFC 런타임이 필요합니다.
+
+## 빌드하기
+
+### PC 프로그램
+
+- Visual Studio 2015 (플랫폼 도구 집합 v140), MFC(공유 DLL), 유니코드, Windows SDK 8.1
+- `MotionSimulator/PC/SourceCode/TwoWiggle.sln`을 열어 빌드합니다. 새 Visual Studio에서는 도구 집합을 다시 지정하면 됩니다.
+- UI는 `MSControl` 라이브러리(`MSControl/MSControls.lib`, `MSControls.dll`)를 씁니다. 이 라이브러리는 헤더와 빌드된 DLL만 들어 있습니다.
+- 빌드 결과(`TwoWiggle.exe`)는 `PC/Bin/`에 복사해서 실행합니다.
+
+### Arduino 펌웨어
+
+- `MotionSimulator/Arduino/Control/Control.ino`를 Arduino IDE로 엽니다.
+- Dimension Engineering의 Sabertooth Arduino 라이브러리(`Sabertooth.h`, 2x32 사용 시 `USBSabertooth.h`)를 설치해야 합니다.
+- `global.h`에서 기종·CPU·모터드라이버를 고른 뒤 업로드합니다.
+- `Arduino/Control/Library/`에는 Arduino SAMD 코어의 `Uart`, `wiring_analog`를 고친 파일이 있습니다.
+- `Arduino/Control/Test/Test.ino`는 모터드라이버 단독 시험용 스케치입니다.
+
+### HMD 드라이버
+
+- Visual Studio 2015 (v140), `HMD/SourceCode/Driver_Zamna/Driver_Zamna.sln`
+- 빌드한 `driver_zamna.dll`을 `HMD/Drivers/bin/win32` 또는 `win64`에 넣고, `HMD/Drivers` 폴더를 SteamVR의 `drivers/zamna`로 복사합니다.
+- 저장소에는 32비트 DLL만 들어 있습니다. 64비트 SteamVR에서는 x64로 빌드해서 쓰세요.
+
+## 도면과 회로도
+
+- **기구 도면** `MotionSimulator/Drawing/EMaxx3/`
+  - Autodesk Inventor(`.ipt` 부품, `.iam` 조립품, `.idw` 도면), AutoCAD(`.dwg`), STEP(`.stp`/`.step`) 파일입니다.
+  - 전체 조립품은 `Rev6/WA*.iam`, 프로젝트 파일은 `Rev6/20WA.ipj`, 제품 카탈로그는 `Rev6/Catalog_VMaxx3.pdf`입니다.
+  - `Controller/`는 제어함 도면입니다.
+- **전장 회로도** `MotionSimulator/Schematic/`
+  - KiCad(구버전 `.sch` 형식) 프로젝트: MCU 제어보드, 모터드라이버, 확장보드(Rev2.0), 키패드
+  - PDF: 전장 회로도, 확장보드 회로도와 거버 미리보기
+
+## 기본 비밀번호
+
+PC 프로그램과 HMD 대시보드에는 사용자 등급별 기본 비밀번호가 있습니다.
+
+| 등급 | 기본값 | 바꾸는 방법 |
+|---|---|---|
+| Hardware Manager | `SUPER1234` | 소스에 고정 (`INI.cpp`의 `m_strHardwareManagerPassword`) |
+| Master | `MASTER` | ini 파일 `PASSWORD:` 항목 |
+| Engineer | `ENG` | ini 파일 `PASSWORD:` 항목 |
+
+실제 장비에 쓸 때는 비밀번호를 바꾸세요.
+
+## 안전 주의
+
+이 장치는 사람이 타는 구동 장치입니다. 모터 출력, 비상 정지, 끼임·전도 방지를 직접 확인하고 쓰세요.
+이 자료는 "있는 그대로" 제공되며, 사용 중 생긴 사고나 손해에 대해 개발자는 책임지지 않습니다.
+
+## 참고: 파일 인코딩
+
+C++ 소스의 한글 주석은 대부분 CP949(EUC-KR)로 저장되어 있습니다. Visual Studio에서는 정상으로 보이지만,
+GitHub 웹 화면에서는 한글이 깨져 보일 수 있습니다.
+
+## 라이선스
+
+| 대상 | 라이선스 |
+|---|---|
+| 소스코드, 펌웨어, `MSControl` 라이브러리 | [MIT](LICENSE) |
+| 직접 그린 기구 도면, 전장 회로도 | [CC BY 4.0](LICENSE-DRAWINGS.md) |
+| 외부 라이브러리·SDK·플러그인 | 각 원 라이선스 ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) |
+| 구매 부품의 3D 모델 (도면 폴더의 `가져온 구성요소`, `ITEM`, `구매품` 등) | 각 제조사·원작자 소유, CC BY 4.0 대상 아님 |
+
+**rFactor 2 지원 관련**: PC 프로그램은 rFactor 2 공유메모리 구조체 정의 `Plugin/rfactor2/rF2State.h`(GPL-3.0)를 include합니다.
+rFactor 2 지원을 포함해 빌드한 실행파일을 배포할 때는 GPL-3.0 조건을 따라야 합니다.
+
+---
+
+## English summary
+
+All materials for a **3-DOF motion simulator** for racing and flight games, released so anyone can build and modify it:
+mechanical drawings (Autodesk Inventor / AutoCAD / STEP), electrical schematics (KiCad / PDF), Arduino motion-controller firmware,
+the Windows control software **TwoWiggle** (Visual C++ 2015 / MFC) with telemetry plugins for 15 games plus SimTools, and an OpenVR (SteamVR) driver for an IMU-based HMD.
+
+- Developed by MAEUL SOFT Inc. — developer ChangHyun Kim
+- Source code: MIT. Original drawings and schematics: CC BY 4.0. Third-party components keep their own licenses (see `THIRD_PARTY_NOTICES.md`).
+- The PC software includes `rF2State.h` (GPL-3.0); binaries built with rFactor 2 support must be distributed under GPL-3.0 terms.
+- Default UI passwords: Hardware Manager `SUPER1234`, Master `MASTER`, Engineer `ENG`. Change them for real deployments.
+- Most C++ comments are Korean in CP949 encoding and may look garbled on the GitHub web view.
+- This is a ride-on motion platform. Use it at your own risk.

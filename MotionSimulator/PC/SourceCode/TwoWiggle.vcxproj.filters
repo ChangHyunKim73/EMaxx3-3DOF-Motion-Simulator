@@ -1,0 +1,446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="소스 파일">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="헤더 파일">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="리소스 파일">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="MSControls">
+      <UniqueIdentifier>{2a811d88-96f7-48ce-90c7-9931a158e058}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="TwoWiggle.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="TwoWiggleDlg.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\Script.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="CbyThread.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\ado2.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\INIManager.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\Message.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSButton.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSButton8.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\mschart.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSCheckBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSComboBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\mscontrols.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSDialog.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSDxf.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSEditBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSFile.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSFtpConnection.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSGerber.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSGroupBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSHistory.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSImage.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSJEDECTray.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\mskeyboard.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSLabel.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSListBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSMsgBoxDialog.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSPanel.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSPictureBox.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSPlot.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSProgressCtrl.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSRadioButton.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSSliderCtrl.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSSSegment.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSTabCtrl.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSTabPage.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\mstenkey.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\MSVirtualGrid.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="global.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Define.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginGame.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginProjectCars.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelMonitor.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Geometry.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="SerialComm.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionBase.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="ArduinoMotionBase.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginDirtRally.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="INI.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginAssetoCorsa.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="UDPSendSocket.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="UDPReceiveSocket.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginNoLimits2.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelTunning.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PageTunningAxis.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PageTunningMotion.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginGridAutoSport.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionFilter.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="MSControl\2DPushGraph.h">
+      <Filter>MSControls</Filter>
+    </ClInclude>
+    <ClInclude Include="PageTunningGraph.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginIRacing.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginFSX.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginDirt2.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginProjectCars2.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginrFactor2.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelSetup.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="SyncSimulator.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelLOG.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginProjectCars2_SharedMemory.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginGTA5.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginF12015.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginDirtRally2.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginForzaHorizon4.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgWeightConfig.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginKartKraft.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginSimTools.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="TwoWiggle.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="TwoWiggleDlg.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\Script.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="CbyThread.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="global.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginGame.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginProjectCars.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Geometry.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="SerialComm.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="MotionBase.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="ArduinoMotionBase.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginDirtRally.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="INI.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginAssetoCorsa.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="UDPSendSocket.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="UDPReceiveSocket.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginNoLimits2.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelTunning.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PageTunningAxis.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PageTunningMotion.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginGridAutoSport.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="MotionFilter.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="MSControl\2DPushGraph.cpp">
+      <Filter>MSControls</Filter>
+    </ClCompile>
+    <ClCompile Include="PageTunningGraph.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginIRacing.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginFSX.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginDirt2.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginProjectCars2.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginrFactor2.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelSetup.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="SyncSimulator.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelLOG.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginProjectCars2_SharedMemory.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginGTA5.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginF12015.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginDirtRally2.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginForzaHorizon4.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgWeightConfig.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginKartKraft.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginSimTools.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TwoWiggle.rc">
+      <Filter>리소스 파일</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\TwoWiggle.rc2">
+      <Filter>리소스 파일</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\TwoWiggle.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\frame_left.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\frame_logo.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\bitmap1.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\frame_top.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\frame_bottom.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\tab_Play.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\tab_Setup.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\tab_teaching.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\zoom_in.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\zoom_out.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\zoom_all.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\tab_DataLog.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="MSControl\MSControls.lib">
+      <Filter>MSControls</Filter>
+    </Library>
+  </ItemGroup>
+</Project>

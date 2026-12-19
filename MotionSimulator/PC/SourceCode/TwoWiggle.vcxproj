@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{BF313362-65F5-4838-98C3-BE1D70691EBF}</ProjectGuid>
+    <RootNamespace>TwoWiggle</RootNamespace>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+    <Keyword>MFCProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>C:\Program Files %28x86%29\Common Files\System\ado;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>$(TargetDir)..\..\bin\$(TargetName)$(TargetExt)</OutputFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ArduinoMotionBase.h" />
+    <ClInclude Include="CbyThread.h" />
+    <ClInclude Include="Define.h" />
+    <ClInclude Include="DlgWeightConfig.h" />
+    <ClInclude Include="Geometry.h" />
+    <ClInclude Include="global.h" />
+    <ClInclude Include="INI.h" />
+    <ClInclude Include="MotionBase.h" />
+    <ClInclude Include="MotionFilter.h" />
+    <ClInclude Include="MSControl\2DPushGraph.h" />
+    <ClInclude Include="MSControl\ado2.h" />
+    <ClInclude Include="MSControl\INIManager.h" />
+    <ClInclude Include="MSControl\Message.h" />
+    <ClInclude Include="MSControl\MSButton.h" />
+    <ClInclude Include="MSControl\MSButton8.h" />
+    <ClInclude Include="MSControl\mschart.h" />
+    <ClInclude Include="MSControl\MSCheckBox.h" />
+    <ClInclude Include="MSControl\MSComboBox.h" />
+    <ClInclude Include="MSControl\mscontrols.h" />
+    <ClInclude Include="MSControl\MSDialog.h" />
+    <ClInclude Include="MSControl\MSDxf.h" />
+    <ClInclude Include="MSControl\MSEditBox.h" />
+    <ClInclude Include="MSControl\MSFile.h" />
+    <ClInclude Include="MSControl\MSFtpConnection.h" />
+    <ClInclude Include="MSControl\MSGerber.h" />
+    <ClInclude Include="MSControl\MSGroupBox.h" />
+    <ClInclude Include="MSControl\MSHistory.h" />
+    <ClInclude Include="MSControl\MSImage.h" />
+    <ClInclude Include="MSControl\MSJEDECTray.h" />
+    <ClInclude Include="MSControl\mskeyboard.h" />
+    <ClInclude Include="MSControl\MSLabel.h" />
+    <ClInclude Include="MSControl\MSListBox.h" />
+    <ClInclude Include="MSControl\MSMsgBoxDialog.h" />
+    <ClInclude Include="MSControl\MSPanel.h" />
+    <ClInclude Include="MSControl\MSPictureBox.h" />
+    <ClInclude Include="MSControl\MSPlot.h" />
+    <ClInclude Include="MSControl\MSProgressCtrl.h" />
+    <ClInclude Include="MSControl\MSRadioButton.h" />
+    <ClInclude Include="MSControl\MSSliderCtrl.h" />
+    <ClInclude Include="MSControl\MSSSegment.h" />
+    <ClInclude Include="MSControl\MSTabCtrl.h" />
+    <ClInclude Include="MSControl\MSTabPage.h" />
+    <ClInclude Include="MSControl\mstenkey.h" />
+    <ClInclude Include="MSControl\MSVirtualGrid.h" />
+    <ClInclude Include="PageTunningAxis.h" />
+    <ClInclude Include="PageTunningGraph.h" />
+    <ClInclude Include="PageTunningMotion.h" />
+    <ClInclude Include="PanelLOG.h" />
+    <ClInclude Include="PanelMonitor.h" />
+    <ClInclude Include="PanelSetup.h" />
+    <ClInclude Include="PanelTunning.h" />
+    <ClInclude Include="PluginAssetoCorsa.h" />
+    <ClInclude Include="PluginDirt2.h" />
+    <ClInclude Include="PluginDirtRally.h" />
+    <ClInclude Include="PluginDirtRally2.h" />
+    <ClInclude Include="PluginF12015.h" />
+    <ClInclude Include="PluginForzaHorizon4.h" />
+    <ClInclude Include="PluginFSX.h" />
+    <ClInclude Include="PluginGame.h" />
+    <ClInclude Include="PluginGridAutoSport.h" />
+    <ClInclude Include="PluginGTA5.h" />
+    <ClInclude Include="PluginIRacing.h" />
+    <ClInclude Include="PluginKartKraft.h" />
+    <ClInclude Include="PluginNoLimits2.h" />
+    <ClInclude Include="PluginProjectCars.h" />
+    <ClInclude Include="PluginProjectCars2.h" />
+    <ClInclude Include="PluginProjectCars2_SharedMemory.h" />
+    <ClInclude Include="PluginrFactor2.h" />
+    <ClInclude Include="PluginSimTools.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="Script\Script.h" />
+    <ClInclude Include="SerialComm.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="SyncSimulator.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="TwoWiggle.h" />
+    <ClInclude Include="TwoWiggleDlg.h" />
+    <ClInclude Include="UDPReceiveSocket.h" />
+    <ClInclude Include="UDPSendSocket.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ArduinoMotionBase.cpp" />
+    <ClCompile Include="CbyThread.cpp" />
+    <ClCompile Include="DlgWeightConfig.cpp" />
+    <ClCompile Include="Geometry.cpp" />
+    <ClCompile Include="global.cpp" />
+    <ClCompile Include="INI.cpp" />
+    <ClCompile Include="MotionBase.cpp" />
+    <ClCompile Include="MotionFilter.cpp" />
+    <ClCompile Include="MSControl\2DPushGraph.cpp" />
+    <ClCompile Include="PageTunningAxis.cpp" />
+    <ClCompile Include="PageTunningGraph.cpp" />
+    <ClCompile Include="PageTunningMotion.cpp" />
+    <ClCompile Include="PanelLOG.cpp" />
+    <ClCompile Include="PanelMonitor.cpp" />
+    <ClCompile Include="PanelSetup.cpp" />
+    <ClCompile Include="PanelTunning.cpp" />
+    <ClCompile Include="PluginAssetoCorsa.cpp" />
+    <ClCompile Include="PluginDirt2.cpp" />
+    <ClCompile Include="PluginDirtRally.cpp" />
+    <ClCompile Include="PluginDirtRally2.cpp" />
+    <ClCompile Include="PluginF12015.cpp" />
+    <ClCompile Include="PluginForzaHorizon4.cpp" />
+    <ClCompile Include="PluginFSX.cpp" />
+    <ClCompile Include="PluginGame.cpp" />
+    <ClCompile Include="PluginGridAutoSport.cpp" />
+    <ClCompile Include="PluginGTA5.cpp" />
+    <ClCompile Include="PluginIRacing.cpp" />
+    <ClCompile Include="PluginKartKraft.cpp" />
+    <ClCompile Include="PluginNoLimits2.cpp" />
+    <ClCompile Include="PluginProjectCars.cpp" />
+    <ClCompile Include="PluginProjectCars2.cpp" />
+    <ClCompile Include="PluginProjectCars2_SharedMemory.cpp" />
+    <ClCompile Include="PluginrFactor2.cpp" />
+    <ClCompile Include="PluginSimTools.cpp" />
+    <ClCompile Include="Script\Script.cpp" />
+    <ClCompile Include="SerialComm.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SyncSimulator.cpp" />
+    <ClCompile Include="TwoWiggle.cpp" />
+    <ClCompile Include="TwoWiggleDlg.cpp" />
+    <ClCompile Include="UDPReceiveSocket.cpp" />
+    <ClCompile Include="UDPSendSocket.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TwoWiggle.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\TwoWiggle.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\bitmap1.bmp" />
+    <Image Include="res\frame_bottom.bmp" />
+    <Image Include="res\frame_left.bmp" />
+    <Image Include="res\frame_logo.bmp" />
+    <Image Include="res\frame_top.bmp" />
+    <Image Include="res\tab_DataLog.ico" />
+    <Image Include="res\tab_Play.ico" />
+    <Image Include="res\tab_Setup.ico" />
+    <Image Include="res\tab_teaching.ico" />
+    <Image Include="res\TwoWiggle.ico" />
+    <Image Include="res\zoom_all.ico" />
+    <Image Include="res\zoom_in.ico" />
+    <Image Include="res\zoom_out.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="MSControl\MSControls.lib" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="TwoWiggle.rc" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

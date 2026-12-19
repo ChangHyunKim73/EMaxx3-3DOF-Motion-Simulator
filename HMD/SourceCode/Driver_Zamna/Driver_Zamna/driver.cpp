@@ -1,0 +1,1243 @@
+// 디버깅->명령 : $(TargetPath)
+// 디버깅->작업디렉토리 : $(ProjectDir)
+// 링커->출력파일 : $(OutDir)$(TargetName)$(TargetExt)
+#include "stdafx.h"
+#include "openvr/openvr_driver.h"
+#include "driverlog.h"
+
+#include <vector>
+#include <thread>
+#include <chrono>
+
+#include <windows.h>
+#include <atlbase.h>
+#include <stdio.h>
+
+#include <mmsystem.h>
+
+#include "HMDInterface.h"
+
+using namespace vr;
+
+#if defined(_WIN32)
+#define HMD_DLL_EXPORT extern "C" __declspec( dllexport )
+#define HMD_DLL_IMPORT extern "C" __declspec( dllimport )
+#elif defined(__GNUC__) || defined(COMPILER_GCC) || defined(__APPLE__)
+#define HMD_DLL_EXPORT extern "C" __attribute__((visibility("default")))
+#define HMD_DLL_IMPORT extern "C" 
+#else
+#error "Unsupported Platform."
+#endif
+
+inline HmdQuaternion_t HmdQuaternion_Init(double w, double x, double y, double z)
+{
+	HmdQuaternion_t quat;
+	quat.w = w;
+	quat.x = x;
+	quat.y = y;
+	quat.z = z;
+	return quat;
+}
+
+inline void HmdMatrix_SetIdentity(HmdMatrix34_t *pMatrix)
+{
+	pMatrix->m[0][0] = 1.f;
+	pMatrix->m[0][1] = 0.f;
+	pMatrix->m[0][2] = 0.f;
+	pMatrix->m[0][3] = 0.f;
+	pMatrix->m[1][0] = 0.f;
+	pMatrix->m[1][1] = 1.f;
+	pMatrix->m[1][2] = 0.f;
+	pMatrix->m[1][3] = 0.f;
+	pMatrix->m[2][0] = 0.f;
+	pMatrix->m[2][1] = 0.f;
+	pMatrix->m[2][2] = 1.f;
+	pMatrix->m[2][3] = 0.f;
+}
+
+
+// keys for use with the settings API
+static const char * const k_pch_Zamna_Section = "zamna";
+static const char * const k_pch_Zamna_SerialNumber_String = "serialNumber";
+static const char * const k_pch_Zamna_ModelNumber_String = "modelNumber";
+static const char * const k_pch_Zamna_WindowX_Int32 = "windowX";
+static const char * const k_pch_Zamna_WindowY_Int32 = "windowY";
+static const char * const k_pch_Zamna_WindowWidth_Int32 = "windowWidth";
+static const char * const k_pch_Zamna_WindowHeight_Int32 = "windowHeight";
+static const char * const k_pch_Zamna_RenderWidth_Int32 = "renderWidth";
+static const char * const k_pch_Zamna_RenderHeight_Int32 = "renderHeight";
+static const char * const k_pch_Zamna_SecondsFromVsyncToPhotons_Float = "secondsFromVsyncToPhotons";
+static const char * const k_pch_Zamna_DisplayFrequency_Float = "displayFrequency";
+static const char * const k_pch_Zamna_DistortionK1_Float = "DistortionK1";
+static const char * const k_pch_Zamna_DistortionK2_Float = "DistortionK2";
+static const char * const k_pch_Zamna_ZoomWidth_Float = "ZoomWidth";
+static const char * const k_pch_Zamna_ZoomHeight_Float = "ZoomHeight";
+static const char * const k_pch_Zamna_DistanceBetweenEyes_Int32 = "DistanceBetweenEyes";
+static const char * const k_pch_Zamna_ScreenOffsetX_Int32 = "ScreenOffsetX";
+static const char * const k_pch_Zamna_DebugMode_Bool = "DebugMode";
+
+typedef struct _HMDData
+{
+	double	X;
+	double	Y;
+	double	Z;
+	double	Yaw;
+	double	Pitch;
+	double	Roll;
+} THMD, *PHMD;
+
+typedef struct _Controller
+{
+	double	X;
+	double	Y;
+	double	Z;
+	double	Yaw;
+	double	Pitch;
+	double	Roll;
+	unsigned short	Buttons;
+	float	Trigger;
+	float	AxisX;
+	float	AxisY;
+} TController, *PController;
+
+#define ZAMNA_SUCCESS 0
+#define ZAMNA_FAILURE 1
+
+
+/*
+typedef DWORD(__stdcall *_GetHMDData)(__out THMD *HMD);
+typedef DWORD(__stdcall *_GetControllersData)(__out TController *FirstController, __out TController *SecondController);
+typedef DWORD(__stdcall *_SetControllerData)(__in int dwIndex, __in unsigned char MotorSpeed);
+typedef DWORD(__stdcall *_SetCentering)(__in int dwIndex);
+
+_GetHMDData GetHMDData;
+_GetControllersData GetControllersData;
+_SetControllerData SetControllerData;
+_SetCentering SetCentering;
+*/
+
+
+#define GRIP_BTN	0x0001
+#define THUMB_BTN	0x0002
+#define A_BTN		0x0004
+#define B_BTN		0x0008
+#define MENU_BTN	0x0010
+#define SYS_BTN		0x0020
+
+HMODULE hDll;
+THMD MyHMD;
+TController MyCtrl, MyCtrl2;
+
+bool HMDConnected = false, ctrlsConnected = false;
+
+double DegToRad(double f) {
+	return f * (3.14159265358979323846 / 180);
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+
+class CWatchdogDriver_Zamna : public IVRWatchdogProvider
+{
+public:
+	CWatchdogDriver_Zamna()
+	{
+		m_pWatchdogThread = nullptr;
+	}
+
+	virtual EVRInitError Init(vr::IVRDriverContext *pDriverContext);
+	virtual void Cleanup();
+
+private:
+	std::thread *m_pWatchdogThread;
+};
+
+CWatchdogDriver_Zamna g_watchdogDriverNull;
+
+
+EVRInitError CWatchdogDriver_Zamna::Init(vr::IVRDriverContext *pDriverContext)
+{
+	VR_INIT_WATCHDOG_DRIVER_CONTEXT(pDriverContext);
+	InitDriverLog(vr::VRDriverLog());
+
+	// Watchdog mode on Windows starts a thread that listens for the 'Y' key on the keyboard to 
+	// be pressed. A real driver should wait for a system button event or something else from the 
+	// the hardware that signals that the VR system should start up.
+
+	return VRInitError_None;
+}
+
+
+void CWatchdogDriver_Zamna::Cleanup()
+{
+	CleanupDriverLog();
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+class CZamnaDeviceDriver : public vr::ITrackedDeviceServerDriver, public vr::IVRDisplayComponent
+{
+public:
+	CZamnaDeviceDriver()
+	{
+		HMDIndex_t = vr::k_unTrackedDeviceIndexInvalid;
+		m_ulPropertyContainer = vr::k_ulInvalidPropertyContainer;
+
+		DriverLog("Using settings values\n");
+		m_flIPD = vr::VRSettings()->GetFloat(k_pch_SteamVR_Section, k_pch_SteamVR_IPD_Float);
+
+		char buf[1024];
+		vr::VRSettings()->GetString(k_pch_Zamna_Section, k_pch_Zamna_SerialNumber_String, buf, sizeof(buf));
+		m_sSerialNumber = buf;
+
+		vr::VRSettings()->GetString(k_pch_Zamna_Section, k_pch_Zamna_ModelNumber_String, buf, sizeof(buf));
+		m_sModelNumber = buf;
+
+		m_nWindowX = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_WindowX_Int32);
+		m_nWindowY = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_WindowY_Int32);
+		m_nWindowWidth = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_WindowWidth_Int32);
+		m_nWindowHeight = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_WindowHeight_Int32);
+		m_nRenderWidth = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_RenderWidth_Int32);
+		m_nRenderHeight = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_RenderHeight_Int32);
+		m_flSecondsFromVsyncToPhotons = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_SecondsFromVsyncToPhotons_Float);
+		m_flDisplayFrequency = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_DisplayFrequency_Float);
+
+		m_fDistortionK1 = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_DistortionK1_Float);
+		m_fDistortionK2 = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_DistortionK2_Float);
+		m_fZoomWidth = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_ZoomWidth_Float);
+		m_fZoomHeight = vr::VRSettings()->GetFloat(k_pch_Zamna_Section, k_pch_Zamna_ZoomHeight_Float);
+		m_nDistanceBetweenEyes = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_DistanceBetweenEyes_Int32);
+		m_nScreenOffsetX = vr::VRSettings()->GetInt32(k_pch_Zamna_Section, k_pch_Zamna_ScreenOffsetX_Int32);
+		m_bDebugMode = vr::VRSettings()->GetBool(k_pch_Zamna_Section, k_pch_Zamna_DebugMode_Bool);
+
+		/*
+		m_flSecondsFromVsyncToPhotons = 0.004999999888241291;
+		m_sModelNumber = "1000";
+		m_nRenderWidth = 1920;
+		m_nRenderHeight = 1080;
+		m_nWindowWidth = 1920;
+		m_nWindowHeight = 1080;
+		m_nWindowX = 1920;
+		m_nWindowY = 0;
+		m_flDisplayFrequency = 60;
+		m_flIPD = 0.065f;
+		m_fDistortionK1 = 0;
+		m_fDistortionK2 = 0;
+		m_fZoomWidth = 0.8f;
+		m_fZoomHeight = 0.8f;
+		m_nDistanceBetweenEyes = 0;
+		m_nScreenOffsetX = 0;
+		m_bDebugMode = false;
+
+		sprintf_s(buf,
+		"Serial No %s\n"
+		"IPD %f\n"
+		"WindowX %d\n"
+		"WindowY %d\n"
+		"WindowWidth %d\n"
+		"WindowHeight %d\n"
+		"RenderWidth %d\n"
+		"RenderHeight %d\n"
+		"Seconds %f\n"
+		"DistorionK1 %f\n"
+		"DistorionK2 %f\n"
+		, m_sSerialNumber.c_str()
+		, m_flIPD
+		, m_nWindowX
+		, m_nWindowY
+		, m_nWindowWidth
+		, m_nWindowHeight
+		, m_nRenderWidth
+		, m_nRenderHeight
+		, m_flSecondsFromVsyncToPhotons
+		, m_fDistortionK1
+		, m_fDistortionK2
+		);
+		MessageBoxA(NULL, buf, "ZAMNA", MB_OK);
+		*/
+
+
+		DriverLog("driver_zamna: Serial Number: %s\n", m_sSerialNumber.c_str());
+		DriverLog("driver_zamna: Model Number: %s\n", m_sModelNumber.c_str());
+		DriverLog("driver_zamna: Window: %d %d %d %d\n", m_nWindowX, m_nWindowY, m_nWindowWidth, m_nWindowHeight);
+		DriverLog("driver_zamna: Render Target: %d %d\n", m_nRenderWidth, m_nRenderHeight);
+		DriverLog("driver_zamna: Seconds from Vsync to Photons: %f\n", m_flSecondsFromVsyncToPhotons);
+		DriverLog("driver_zamna: Display Frequency: %f\n", m_flDisplayFrequency);
+		DriverLog("driver_zamna: IPD: %f\n", m_flIPD);
+
+		/*
+		CRegKey key;
+		TCHAR libPath[MAX_PATH];
+
+		LONG status = key.Open(HKEY_CURRENT_USER, _T("Software\\TrueOpenVR"));
+		if (status == ERROR_SUCCESS)
+		{
+			ULONG libPathSize = sizeof(libPath);
+
+#ifdef _WIN64
+			status = key.QueryStringValue(_T("Library64"), libPath, &libPathSize);
+#else
+			status = key.QueryStringValue(_T("Library"), libPath, &libPathSize);
+#endif
+
+			if (status == ERROR_SUCCESS)
+			{
+
+				hDll = LoadLibrary(libPath);
+				GetHMDData = (_GetHMDData)GetProcAddress(hDll, "GetHMDData");
+				GetControllersData = (_GetControllersData)GetProcAddress(hDll, "GetControllersData");
+				SetControllerData = (_SetControllerData)GetProcAddress(hDll, "SetControllerData");
+				SetCentering = (_SetCentering)GetProcAddress(hDll, "SetCentering");
+
+				if (GetHMDData != NULL && GetHMDData(&MyHMD) == ZAMNA_SUCCESS) {
+					HMDConnected = true;
+#ifdef _WIN64
+					//MessageBox(NULL,_T("HMD Connected ok!! (x64--)"),_T("ZAMNA"),MB_OK);
+#else
+					//MessageBox(NULL, _T("HMD Connected ok!! (x86)"), _T("ZAMNA"), MB_OK);
+#endif
+				}
+				else {
+					//MessageBox(NULL, _T("HMD Connecting error!!"), _T("ZAMNA"), MB_OK);
+				}
+
+				if (GetControllersData != NULL && SetControllerData != NULL && GetControllersData(&MyCtrl, &MyCtrl2) == ZAMNA_SUCCESS)
+					ctrlsConnected = true;
+
+				if (SetCentering == NULL) {
+					//MessageBox(NULL, _T("HMD centering error!!"), _T("ZAMNA"), MB_OK);
+					HMDConnected = false;
+					ctrlsConnected = false;
+				}
+			}
+		}
+
+		key.Close();
+		*/
+		HMDConnected = true;
+		ctrlsConnected = true;
+	}
+
+	virtual ~CZamnaDeviceDriver()
+	{
+	}
+
+
+	virtual EVRInitError Activate(vr::TrackedDeviceIndex_t unObjectId)
+	{
+		//MessageBox(NULL, _T("HMD Activate..."), _T("ZAMNA"), MB_OK);
+		HMDIndex_t = unObjectId;
+		m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(HMDIndex_t);
+
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_ModelNumber_String, m_sModelNumber.c_str());
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_RenderModelName_String, m_sModelNumber.c_str());
+		vr::VRProperties()->SetFloatProperty(m_ulPropertyContainer, Prop_UserIpdMeters_Float, m_flIPD);
+		vr::VRProperties()->SetFloatProperty(m_ulPropertyContainer, Prop_UserHeadToEyeDepthMeters_Float, 0.f);
+		vr::VRProperties()->SetFloatProperty(m_ulPropertyContainer, Prop_DisplayFrequency_Float, m_flDisplayFrequency);
+		vr::VRProperties()->SetFloatProperty(m_ulPropertyContainer, Prop_SecondsFromVsyncToPhotons_Float, m_flSecondsFromVsyncToPhotons);
+
+		// return a constant that's not 0 (invalid) or 1 (reserved for Oculus)
+		vr::VRProperties()->SetUint64Property(m_ulPropertyContainer, Prop_CurrentUniverseId_Uint64, 2);
+
+		// avoid "not fullscreen" warnings from vrmonitor
+		vr::VRProperties()->SetBoolProperty(m_ulPropertyContainer, Prop_IsOnDesktop_Bool, false);
+
+		//Debug mode activate Windowed Mode (borderless fullscreen), lock to 30 FPS 
+		vr::VRProperties()->SetBoolProperty(m_ulPropertyContainer, Prop_DisplayDebugMode_Bool, m_bDebugMode);
+
+		// Icons can be configured in code or automatically configured by an external file "drivername\resources\driver.vrresources".
+		// Icon properties NOT configured in code (post Activate) are then auto-configured by the optional presence of a driver's "drivername\resources\driver.vrresources".
+		// In this manner a driver can configure their icons in a flexible data driven fashion by using an external file.
+		//
+		// The structure of the driver.vrresources file allows a driver to specialize their icons based on their HW.
+		// Keys matching the value in "Prop_ModelNumber_String" are considered first, since the driver may have model specific icons.
+		// An absence of a matching "Prop_ModelNumber_String" then considers the ETrackedDeviceClass ("HMD", "Controller", "GenericTracker", "TrackingReference")
+		// since the driver may have specialized icons based on those device class names.
+		//
+		// An absence of either then falls back to the "system.vrresources" where generic device class icons are then supplied.
+		//
+		// Please refer to "bin\drivers\zamna\resources\driver.vrresources" which contains this zamna configuration.
+		//
+		// "Alias" is a reserved key and specifies chaining to another json block.
+		//
+		// In this zamna configuration file (overly complex FOR EXAMPLE PURPOSES ONLY)....
+		//
+		// "Model-v2.0" chains through the alias to "Model-v1.0" which chains through the alias to "Model-v Defaults".
+		//
+		// Keys NOT found in "Model-v2.0" would then chase through the "Alias" to be resolved in "Model-v1.0" and either resolve their or continue through the alias.
+		// Thus "Prop_NamedIconPathDeviceAlertLow_String" in each model's block represent a specialization specific for that "model".
+		// Keys in "Model-v Defaults" are an example of mapping to the same states, and here all map to "Prop_NamedIconPathDeviceOff_String".
+		//
+		bool bSetupIconUsingExternalResourceFile = true;
+		if (!bSetupIconUsingExternalResourceFile)
+		{
+			// Setup properties directly in code.
+			// Path values are of the form {drivername}\icons\some_icon_filename.png
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceOff_String, "{zamna}/icons/headset_zamna_status_off.png");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceSearching_String, "{zamna}/icons/headset_zamna_status_searching.gif");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceSearchingAlert_String, "{zamna}/icons/headset_zamna_status_searching_alert.gif");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceReady_String, "{zamna}/icons/headset_zamna_status_ready.png");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceReadyAlert_String, "{zamna}/icons/headset_zamna_status_ready_alert.png");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceNotReady_String, "{zamna}/icons/headset_zamna_status_error.png");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceStandby_String, "{zamna}/icons/headset_zamna_status_standby.png");
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceAlertLow_String, "{zamna}/icons/headset_zamna_status_ready_low.png");
+		}
+
+		//SetPriorityClass(GetCurrentProcess(), HIGH_PRIORITY_CLASS);
+
+		timeBeginPeriod(1);
+		gHMDInterface.Start();
+		
+		m_bRunThread = true;
+		m_thread = AfxBeginThread(RunDialogThread, this, THREAD_PRIORITY_NORMAL);
+
+		return VRInitError_None;
+	}
+
+	virtual void Deactivate()
+	{
+		HMDIndex_t = vr::k_unTrackedDeviceIndexInvalid;
+
+		gHMDInterface.Stop();
+		m_bRunThread = false;
+		timeEndPeriod(0);
+	}
+
+	virtual void EnterStandby()
+	{
+	}
+
+	void *GetComponent(const char *pchComponentNameAndVersion)
+	{
+		//MessageBoxA(NULL, "GetComponent", "ZAMNA", MB_OK);
+		if (!_stricmp(pchComponentNameAndVersion, vr::IVRDisplayComponent_Version))
+		{
+			return (vr::IVRDisplayComponent*)this;
+		}
+
+		// override this to add a component to a driver
+		return NULL;
+	}
+
+	virtual void PowerOff()
+	{
+	}
+
+	/** debug request from a client */
+	virtual void DebugRequest(const char *pchRequest, char *pchResponseBuffer, uint32_t unResponseBufferSize)
+	{
+		if (unResponseBufferSize >= 1)
+			pchResponseBuffer[0] = 0;
+	}
+
+	virtual void GetWindowBounds(int32_t *pnX, int32_t *pnY, uint32_t *pnWidth, uint32_t *pnHeight)
+	{
+		*pnX = m_nWindowX;
+		*pnY = m_nWindowY;
+		*pnWidth = m_nWindowWidth;
+		*pnHeight = m_nWindowHeight;
+	}
+
+	virtual bool IsDisplayOnDesktop()
+	{
+		return true;
+	}
+
+	virtual bool IsDisplayRealDisplay()
+	{
+		return true;
+	}
+
+	virtual void GetRecommendedRenderTargetSize(uint32_t *pnWidth, uint32_t *pnHeight)
+	{
+		*pnWidth = m_nRenderWidth;
+		*pnHeight = m_nRenderHeight;
+	}
+
+	virtual void GetEyeOutputViewport(EVREye eEye, uint32_t *pnX, uint32_t *pnY, uint32_t *pnWidth, uint32_t *pnHeight)
+	{
+		/**pnY = 0;
+		*pnWidth = m_nWindowWidth / 2;
+		*pnHeight = m_nWindowHeight;
+
+		if ( eEye == Eye_Left )
+		{
+		*pnX = 0;
+		}
+		else
+		{
+		*pnX = m_nWindowWidth / 2;
+		}*/
+		*pnY = m_nScreenOffsetX;
+		*pnWidth = m_nWindowWidth / 2;
+		*pnHeight = m_nWindowHeight;
+
+		if (eEye == Eye_Left)
+		{
+			*pnX = m_nDistanceBetweenEyes;
+		}
+		else
+		{
+			*pnX = (m_nWindowWidth / 2) - m_nDistanceBetweenEyes;
+		}
+	}
+
+	virtual void GetProjectionRaw(EVREye eEye, float *pfLeft, float *pfRight, float *pfTop, float *pfBottom)
+	{
+		*pfLeft = -1.0;
+		*pfRight = 1.0;
+		*pfTop = -1.0;
+		*pfBottom = 1.0;
+	}
+
+	virtual DistortionCoordinates_t ComputeDistortion(EVREye eEye, float fU, float fV)
+	{
+		DistortionCoordinates_t coordinates;
+
+		//distortion for lens from https://github.com/HelenXR/openvr_survivor/blob/master/src/head_mount_display_device.cc
+		float hX;
+		float hY;
+		double rr;
+		double r2;
+		double theta;
+
+		rr = sqrt((fU - 0.5f)*(fU - 0.5f) + (fV - 0.5f)*(fV - 0.5f));
+		r2 = rr * (1 + m_fDistortionK1 * (rr*rr) + m_fDistortionK2 * (rr*rr*rr*rr));
+		theta = atan2(fU - 0.5f, fV - 0.5f);
+		hX = (float)(sin(theta)*r2*m_fZoomWidth);
+		hY = (float)(cos(theta)*r2*m_fZoomHeight);
+
+		coordinates.rfBlue[0] = hX + 0.5f;
+		coordinates.rfBlue[1] = hY + 0.5f;
+		coordinates.rfGreen[0] = hX + 0.5f;
+		coordinates.rfGreen[1] = hY + 0.5f;
+		coordinates.rfRed[0] = hX + 0.5f;
+		coordinates.rfRed[1] = hY + 0.5f;
+
+		return coordinates;
+	}
+
+	virtual DriverPose_t GetPose()
+	{
+		DriverPose_t pose = { 0 };
+
+		pose.shouldApplyHeadModel = true;
+		pose.willDriftInYaw = true;
+
+		if (HMDConnected) {
+			pose.poseIsValid = true;
+			pose.result = TrackingResult_Running_OK;
+			pose.deviceIsConnected = true;
+		}
+		else
+		{
+			pose.poseIsValid = false;
+			pose.result = TrackingResult_Uninitialized;
+			pose.deviceIsConnected = false;
+		}
+
+		pose.qWorldFromDriverRotation = HmdQuaternion_Init(1, 0, 0, 0);
+		pose.qDriverFromHeadRotation = HmdQuaternion_Init(1, 0, 0, 0);
+
+		if (HMDConnected) {
+			/*
+			if ((GetAsyncKeyState(VK_NUMPAD5) & 0x8000) != 0 || ((GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0 && (GetAsyncKeyState(VK_MENU) & 0x8000) != 0 && (GetAsyncKeyState(82) & 0x8000) != 0))
+			SetCentering(0);
+			GetHMDData(&MyHMD);
+			//Set head tracking rotation
+			pose.qRotation.w = cos(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5) + sin(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5);
+			pose.qRotation.x = cos(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5) - sin(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5);
+			pose.qRotation.y = cos(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5) + sin(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5);
+			pose.qRotation.z = sin(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5) - cos(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5);
+			*/
+			//double data[3];
+			//gHMDInterface.m_IMUDevice.GetPosistion(data);
+			MyHMD.X = 0.0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[2];
+			MyHMD.Y = 0;; //gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[1];
+			MyHMD.Z = 0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[0];
+			//gHMDInterface.m_IMUDevice.GetEuler(data);
+			//[0]:좌우 [1]:갸유뚱, [2]:위아래
+			//OpenVR 좌표방향 X축:좌우 , Y축:위아래 , Z:앞뒤
+			//                X축이 좌우르므로 Pitch, Y축이 위아래이므로 Yaw, Z축이 앞뒤이므로 Roll
+			//MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[1] - gHMDInterface.m_IMUDevice.m_Roll_Base;// roll
+			//MyHMD.Pitch = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[0] - gHMDInterface.m_IMUDevice.m_Yaw_Base;//yaw
+			//MyHMD.Roll = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[2] - gHMDInterface.m_IMUDevice.m_Pitch_Base;//pitch
+
+
+			MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_Roll;// -gHMDInterface.m_IMUDevice.m_Roll_Ref;// roll
+			MyHMD.Pitch = -(gHMDInterface.m_IMUDevice.m_Yaw - gHMDInterface.m_IMUDevice.m_Yaw_Ref);// -(7.51 * 3.141592 / 180.0);//yaw
+			MyHMD.Roll = gHMDInterface.m_IMUDevice.m_Pitch;// -gHMDInterface.m_IMUDevice.m_Pitch_Ref - (10 * 3.141592 / 180);//pitch
+
+			MyHMD.Yaw += (-4 * 3.141592 / 180.0);
+
+			/*double yaw = MyHMD.Pitch * 180.0 / 3.141592;
+			if (yaw >= +180.0f) yaw -= 360.0f;
+			else if (yaw <  -180.0f) yaw += 360.0f;
+			MyHMD.Pitch = yaw * 3.141592 / 180.0;
+			*/
+			//MyHMD.Yaw += (MyHMD.Yaw * fabs(MyHMD.Pitch) / (90.0 * 3.141592 / 180.0) * 2.0);
+
+
+#define _Roll	MyHMD.Roll
+#define _Pitch	MyHMD.Pitch
+#define _Yaw	MyHMD.Yaw
+			
+			/*
+			pose.qRotation.w = cos((MyHMD.Yaw) * 0.5) * cos((MyHMD.Roll) * 0.5) * cos((MyHMD.Pitch) * 0.5) + sin((MyHMD.Yaw) * 0.5) * sin((MyHMD.Roll) * 0.5) * sin((MyHMD.Pitch) * 0.5);
+			pose.qRotation.x = cos((MyHMD.Yaw) * 0.5) * sin((MyHMD.Roll) * 0.5) * cos((MyHMD.Pitch) * 0.5) - sin((MyHMD.Yaw) * 0.5) * cos((MyHMD.Roll) * 0.5) * sin((MyHMD.Pitch) * 0.5);
+			pose.qRotation.y = cos((MyHMD.Yaw) * 0.5) * cos((MyHMD.Roll) * 0.5) * sin((MyHMD.Pitch) * 0.5) + sin((MyHMD.Yaw) * 0.5) * sin((MyHMD.Roll) * 0.5) * cos((MyHMD.Pitch) * 0.5);
+			pose.qRotation.z = sin((MyHMD.Yaw) * 0.5) * cos((MyHMD.Roll) * 0.5) * cos((MyHMD.Pitch) * 0.5) - cos((MyHMD.Yaw) * 0.5) * sin((MyHMD.Roll) * 0.5) * sin((MyHMD.Pitch) * 0.5);
+			*/
+
+			pose.qRotation.w = cos((_Yaw) * 0.5) * cos((_Roll) * 0.5) * cos((_Pitch) * 0.5) + sin((_Yaw) * 0.5) * sin((_Roll) * 0.5) * sin((_Pitch) * 0.5);
+			pose.qRotation.x = cos((_Yaw) * 0.5) * sin((_Roll) * 0.5) * cos((_Pitch) * 0.5) - sin((_Yaw) * 0.5) * cos((_Roll) * 0.5) * sin((_Pitch) * 0.5);
+			pose.qRotation.y = cos((_Yaw) * 0.5) * cos((_Roll) * 0.5) * sin((_Pitch) * 0.5) + sin((_Yaw) * 0.5) * sin((_Roll) * 0.5) * cos((_Pitch) * 0.5);
+			pose.qRotation.z = sin((_Yaw) * 0.5) * cos((_Roll) * 0.5) * cos((_Pitch) * 0.5) - cos((_Yaw) * 0.5) * sin((_Roll) * 0.5) * sin((_Pitch) * 0.5);
+
+			/*
+			pose.qRotation.w = gHMDInterface.m_IMUDevice.m_imu_cntx.quaternion[2];
+			pose.qRotation.x = gHMDInterface.m_IMUDevice.m_imu_cntx.quaternion[1];
+			pose.qRotation.y = gHMDInterface.m_IMUDevice.m_imu_cntx.quaternion[0];
+			pose.qRotation.z = gHMDInterface.m_IMUDevice.m_imu_cntx.quaternion[3];
+			*/
+
+			/*
+#define _Roll	MyHMD.Roll
+#define _Pitch	MyHMD.Pitch
+#define _Yaw	MyHMD.Yaw
+
+			double cy = cos(_Yaw * 0.5);
+			double sy = sin(_Yaw * 0.5);
+			double cp = cos(_Pitch * 0.5);
+			double sp = sin(_Pitch * 0.5);
+			double cr = cos(_Roll * 0.5);
+			double sr = sin(_Roll * 0.5);
+
+			pose.qRotation.w = cy * cp * cr + sy * sp * sr;
+			pose.qRotation.x = cy * cp * sr - sy * sp * cr;
+			pose.qRotation.y = sy * cp * sr + cy * sp * cr;
+			pose.qRotation.z = sy * cp * cr - cy * sp * sr;
+			*/
+			//Set position tracking
+			pose.vecPosition[0] = MyHMD.X;
+			pose.vecPosition[1] = MyHMD.Y;
+			pose.vecPosition[2] = MyHMD.Z;
+		}
+
+		return pose;
+	}
+
+
+	void RunFrame()
+	{
+		// In a real driver, this should happen from some pose tracking thread.
+		// The RunFrame interval is unspecified and can be very irregular if some other
+		// driver blocks it for some periodic task.
+		if (HMDIndex_t != vr::k_unTrackedDeviceIndexInvalid)
+		{
+			vr::VRServerDriverHost()->TrackedDevicePoseUpdated(HMDIndex_t, GetPose(), sizeof(DriverPose_t));
+		}
+	}
+
+	std::string GetSerialNumber() const { return m_sSerialNumber; }
+
+private:
+	vr::TrackedDeviceIndex_t HMDIndex_t;
+	vr::PropertyContainerHandle_t m_ulPropertyContainer;
+
+	std::string m_sSerialNumber;
+	std::string m_sModelNumber;
+
+	int32_t m_nWindowX;
+	int32_t m_nWindowY;
+	int32_t m_nWindowWidth;
+	int32_t m_nWindowHeight;
+	int32_t m_nRenderWidth;
+	int32_t m_nRenderHeight;
+	float m_flSecondsFromVsyncToPhotons;
+	float m_flDisplayFrequency;
+	float m_flIPD;
+	float m_fDistortionK1;
+	float m_fDistortionK2;
+	float m_fZoomWidth;
+	float m_fZoomHeight;
+	int32_t m_nDistanceBetweenEyes;
+	int32_t m_nScreenOffsetX;
+	bool m_bDebugMode;
+
+public:
+	static UINT RunDialogThread(LPVOID lparam)
+	{
+		AFX_MANAGE_STATE(AfxGetStaticModuleState());
+
+		/*
+		MSG Msg;
+		CZamnaDeviceDriver *pProc = (CZamnaDeviceDriver *)lparam;
+		while (pProc->m_bRunThread) {
+			if (::PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
+				//MessageBox(NULL, _T("AA"), _T("DD"), MB_OK);
+				if (gpDlgDebug && Msg.hwnd == gpDlgDebug->m_hWnd || gpDlgDebug->m_hWnd == ::GetParent(Msg.hwnd)) {
+					::TranslateMessage(&Msg);
+					::DispatchMessage(&Msg);
+				}
+			}
+		}*/
+		return true;
+	}
+
+	CWinThread *m_thread;
+	bool m_bRunThread;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+
+class CZamnaControllerDriver : public vr::ITrackedDeviceServerDriver
+{
+	int32_t ControllerIndex;
+public:
+	CZamnaControllerDriver()
+	{
+		Ctrl1Index_t = vr::k_unTrackedDeviceIndexInvalid;
+		Ctrl2Index_t = vr::k_unTrackedDeviceIndexInvalid;
+		m_ulPropertyContainer = vr::k_ulInvalidPropertyContainer;
+	}
+
+	virtual void SetControllerIndex(int32_t CtrlIndex)
+	{
+		ControllerIndex = CtrlIndex;
+	}
+
+	virtual ~CZamnaControllerDriver()
+	{
+	}
+
+	virtual EVRInitError Activate(vr::TrackedDeviceIndex_t unObjectId)
+	{
+		//MessageBox(NULL, _T("Controller Activate..."), _T("ZAMNA"), MB_OK);
+		switch (ControllerIndex)
+		{
+		case 1:
+			Ctrl1Index_t = unObjectId;
+			//Ctrl1Index_t = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl1Index_t);
+			m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl1Index_t);
+			break;
+		case 2:
+			Ctrl2Index_t = unObjectId;
+			//Ctrl2Index_t = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl2Index_t);
+			m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl2Index_t);
+			break;
+		}
+
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ControllerType_String, "vive_controller");
+		//vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_LegacyInputProfile_String, "vive_controller");
+
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ModelNumber_String, "ViveMV");
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ManufacturerName_String, "HTC");
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_RenderModelName_String, "vr_controller_vive_1_5");
+
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_TrackingSystemName_String, "VR Controller");
+		vr::VRProperties()->SetInt32Property(m_ulPropertyContainer, Prop_DeviceClass_Int32, TrackedDeviceClass_Controller);
+
+		switch (ControllerIndex)
+		{
+		case 1:
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_SerialNumber_String, "CTRL1Serial");
+			break;
+		case 2:
+			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_SerialNumber_String, "CTRL2Serial");
+			break;
+		}
+
+		uint64_t supportedButtons = 0xFFFFFFFFFFFFFFFFULL;
+		vr::VRProperties()->SetUint64Property(m_ulPropertyContainer, vr::Prop_SupportedButtons_Uint64, supportedButtons);
+
+		// return a constant that's not 0 (invalid) or 1 (reserved for Oculus)
+		//vr::VRProperties()->SetUint64Property( m_ulPropertyContainer, Prop_CurrentUniverseId_Uint64, 2 );
+
+		// avoid "not fullscreen" warnings from vrmonitor
+		//vr::VRProperties()->SetBoolProperty( m_ulPropertyContainer, Prop_IsOnDesktop_Bool, false );
+
+		// our zamna device isn't actually tracked, so set this property to avoid having the icon blink in the status window
+		//vr::VRProperties()->SetBoolProperty( m_ulPropertyContainer, Prop_NeverTracked_Bool, false );
+
+		// even though we won't ever track we want to pretend to be the right hand so binding will work as expected
+
+		switch (ControllerIndex)
+		{
+		case 1:
+			vr::VRProperties()->SetInt32Property(m_ulPropertyContainer, Prop_ControllerRoleHint_Int32, TrackedControllerRole_LeftHand);
+			break;
+		case 2:
+			vr::VRProperties()->SetInt32Property(m_ulPropertyContainer, Prop_ControllerRoleHint_Int32, TrackedControllerRole_RightHand);
+			break;
+		}
+
+
+		// this file tells the UI what to show the user for binding this controller as well as what default bindings should
+		// be for legacy or other apps
+		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, Prop_InputProfilePath_String, "{zamna}/input/mycontroller_profile.json");
+
+		//  Buttons handles
+		vr::VRDriverInput()->CreateBooleanComponent(m_ulPropertyContainer, "/input/application_menu/click", &HButtons[0]);
+		vr::VRDriverInput()->CreateBooleanComponent(m_ulPropertyContainer, "/input/grip/click", &HButtons[1]);
+		vr::VRDriverInput()->CreateBooleanComponent(m_ulPropertyContainer, "/input/system/click", &HButtons[2]);
+		vr::VRDriverInput()->CreateBooleanComponent(m_ulPropertyContainer, "/input/trackpad/click", &HButtons[3]);
+		vr::VRDriverInput()->CreateBooleanComponent(m_ulPropertyContainer, "/input/trackpad/touch", &HButtons[4]);
+
+		// Analog handles
+		vr::VRDriverInput()->CreateScalarComponent(
+			m_ulPropertyContainer, "/input/trackpad/x", &HAnalog[0],
+			vr::VRScalarType_Absolute, vr::VRScalarUnits_NormalizedTwoSided
+		);
+		vr::VRDriverInput()->CreateScalarComponent(
+			m_ulPropertyContainer, "/input/trackpad/y", &HAnalog[1],
+			vr::VRScalarType_Absolute, vr::VRScalarUnits_NormalizedTwoSided
+		);
+		vr::VRDriverInput()->CreateScalarComponent(
+			m_ulPropertyContainer, "/input/trigger/value", &HAnalog[2],
+			vr::EVRScalarType::VRScalarType_Absolute, vr::EVRScalarUnits::VRScalarUnits_NormalizedOneSided
+		);
+
+		vr::VRProperties()->SetInt32Property(m_ulPropertyContainer, vr::Prop_Axis0Type_Int32, vr::k_eControllerAxis_TrackPad);
+
+		// create our haptic component
+		vr::VRDriverInput()->CreateHapticComponent(m_ulPropertyContainer, "/output/haptic", &m_compHaptic);
+
+		return VRInitError_None;
+	}
+
+	virtual void Deactivate()
+	{
+		switch (ControllerIndex)
+		{
+		case 1:
+			Ctrl1Index_t = vr::k_unTrackedDeviceIndexInvalid;
+			break;
+		case 2:
+			Ctrl2Index_t = vr::k_unTrackedDeviceIndexInvalid;
+			break;
+		}
+	}
+
+
+	virtual void EnterStandby()
+	{
+	}
+
+	void *GetComponent(const char *pchComponentNameAndVersion)
+	{
+		// override this to add a component to a driver
+		return NULL;
+	}
+
+	virtual void PowerOff()
+	{
+	}
+
+	/** debug request from a client */
+	virtual void DebugRequest(const char *pchRequest, char *pchResponseBuffer, uint32_t unResponseBufferSize)
+	{
+		if (unResponseBufferSize >= 1)
+			pchResponseBuffer[0] = 0;
+	}
+
+	virtual DriverPose_t GetPose()
+	{
+		DriverPose_t pose = { 0 };
+		//pose.poseIsValid = false;
+		pose.poseIsValid = true;
+		//pose.result = TrackingResult_Calibrating_OutOfRange;
+		pose.result = TrackingResult_Running_OK;
+		pose.deviceIsConnected = true;
+
+		pose.qWorldFromDriverRotation = HmdQuaternion_Init(1, 0, 0, 0);
+		pose.qDriverFromHeadRotation = HmdQuaternion_Init(1, 0, 0, 0);
+
+		//Controllers positions and rotations
+		if (ControllerIndex == 1) {
+
+			pose.vecPosition[0] = MyCtrl.X;
+			pose.vecPosition[1] = MyCtrl.Y;
+			pose.vecPosition[2] = MyCtrl.Z;
+
+			//Convert yaw, pitch, roll to quaternion
+			pose.qRotation.w = cos(DegToRad(MyCtrl.Yaw) * 0.5) * cos(DegToRad(MyCtrl.Roll) * 0.5) * cos(DegToRad(MyCtrl.Pitch) * 0.5) + sin(DegToRad(MyCtrl.Yaw) * 0.5) * sin(DegToRad(MyCtrl.Roll) * 0.5) * sin(DegToRad(MyCtrl.Pitch) * 0.5);
+			pose.qRotation.x = cos(DegToRad(MyCtrl.Yaw) * 0.5) * sin(DegToRad(MyCtrl.Roll) * 0.5) * cos(DegToRad(MyCtrl.Pitch) * 0.5) - sin(DegToRad(MyCtrl.Yaw) * 0.5) * cos(DegToRad(MyCtrl.Roll) * 0.5) * sin(DegToRad(MyCtrl.Pitch) * 0.5);
+			pose.qRotation.y = cos(DegToRad(MyCtrl.Yaw) * 0.5) * cos(DegToRad(MyCtrl.Roll) * 0.5) * sin(DegToRad(MyCtrl.Pitch) * 0.5) + sin(DegToRad(MyCtrl.Yaw) * 0.5) * sin(DegToRad(MyCtrl.Roll) * 0.5) * cos(DegToRad(MyCtrl.Pitch) * 0.5);
+			pose.qRotation.z = sin(DegToRad(MyCtrl.Yaw) * 0.5) * cos(DegToRad(MyCtrl.Roll) * 0.5) * cos(DegToRad(MyCtrl.Pitch) * 0.5) - cos(DegToRad(MyCtrl.Yaw) * 0.5) * sin(DegToRad(MyCtrl.Roll) * 0.5) * sin(DegToRad(MyCtrl.Pitch) * 0.5);
+
+		}
+		else {
+			//Controller2
+			pose.vecPosition[0] = MyCtrl2.X;
+			pose.vecPosition[1] = MyCtrl2.Y;
+			pose.vecPosition[2] = MyCtrl2.Z;
+
+			pose.qRotation.w = cos(DegToRad(MyCtrl2.Yaw) * 0.5) * cos(DegToRad(MyCtrl2.Roll) * 0.5) * cos(DegToRad(MyCtrl2.Pitch) * 0.5) + sin(DegToRad(MyCtrl2.Yaw) * 0.5) * sin(DegToRad(MyCtrl2.Roll) * 0.5) * sin(DegToRad(MyCtrl2.Pitch) * 0.5);
+			pose.qRotation.x = cos(DegToRad(MyCtrl2.Yaw) * 0.5) * sin(DegToRad(MyCtrl2.Roll) * 0.5) * cos(DegToRad(MyCtrl2.Pitch) * 0.5) - sin(DegToRad(MyCtrl2.Yaw) * 0.5) * cos(DegToRad(MyCtrl2.Roll) * 0.5) * sin(DegToRad(MyCtrl2.Pitch) * 0.5);
+			pose.qRotation.y = cos(DegToRad(MyCtrl2.Yaw) * 0.5) * cos(DegToRad(MyCtrl2.Roll) * 0.5) * sin(DegToRad(MyCtrl2.Pitch) * 0.5) + sin(DegToRad(MyCtrl2.Yaw) * 0.5) * sin(DegToRad(MyCtrl2.Roll) * 0.5) * cos(DegToRad(MyCtrl2.Pitch) * 0.5);
+			pose.qRotation.z = sin(DegToRad(MyCtrl2.Yaw) * 0.5) * cos(DegToRad(MyCtrl2.Roll) * 0.5) * cos(DegToRad(MyCtrl2.Pitch) * 0.5) - cos(DegToRad(MyCtrl2.Yaw) * 0.5) * sin(DegToRad(MyCtrl2.Roll) * 0.5) * sin(DegToRad(MyCtrl2.Pitch) * 0.5);
+		}
+
+		return pose;
+	}
+
+	void RunFrame()
+	{
+#if defined( _WINDOWS )
+		// Your driver would read whatever hardware state is associated with its input components and pass that
+		// in to UpdateBooleanComponent. This could happen in RunFrame or on a thread of your own that's reading USB
+		// state. There's no need to update input state unless it changes, but it doesn't do any harm to do so.
+
+		if (ControllerIndex == 1) {
+
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[0], (MyCtrl.Buttons & MENU_BTN) != 0, 0); //Application Menu
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[1], (MyCtrl.Buttons & GRIP_BTN) != 0, 0); //Grip
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[2], (MyCtrl.Buttons & SYS_BTN) != 0, 0); //System
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[3], (MyCtrl.Buttons & THUMB_BTN) != 0, 0); //Trackpad
+
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[0], MyCtrl.AxisX, 0); //Trackpad x
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[1], MyCtrl.AxisY, 0); //Trackpad y
+
+			if (MyCtrl.AxisX != 0 || MyCtrl.AxisY != 0) {
+				vr::VRDriverInput()->UpdateBooleanComponent(HButtons[4], 1, 0); //Trackpad touch
+			}
+			else {
+				vr::VRDriverInput()->UpdateBooleanComponent(HButtons[4], 0, 0); //Trackpad touch
+			}
+
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[2], MyCtrl.Trigger, 0); //Trigger
+		}
+		else {
+			//Controller2
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[0], (MyCtrl2.Buttons & MENU_BTN) != 0, 0); //Application Menu
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[1], (MyCtrl2.Buttons & GRIP_BTN) != 0, 0); //Grip
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[2], (MyCtrl2.Buttons & SYS_BTN) != 0, 0); //System
+			vr::VRDriverInput()->UpdateBooleanComponent(HButtons[3], (MyCtrl2.Buttons & THUMB_BTN) != 0, 0); //Trackpad
+
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[0], MyCtrl2.AxisX, 0); //Trackpad x
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[1], MyCtrl2.AxisY, 0); //Trackpad y
+
+			if (MyCtrl2.AxisX != 0 || MyCtrl2.AxisY != 0) {
+				vr::VRDriverInput()->UpdateBooleanComponent(HButtons[4], 1, 0); //Trackpad touch
+			}
+			else {
+				vr::VRDriverInput()->UpdateBooleanComponent(HButtons[4], 0, 0); //Trackpad touch
+			}
+
+			vr::VRDriverInput()->UpdateScalarComponent(HAnalog[2], MyCtrl2.Trigger, 0); //Trigger
+		}
+
+		//Centring
+		if ((MyCtrl.Buttons & SYS_BTN) && (MyCtrl.Buttons & GRIP_BTN) && (MyCtrl2.Buttons & SYS_BTN) && (MyCtrl2.Buttons & GRIP_BTN))
+		{
+			//SetCentering(0);// Centering을 처리한다.
+			//SetCentering(1);
+			//SetCentering(2);
+		}
+
+		if (ControllerIndex == 1) {
+
+			if (Ctrl1Index_t != vr::k_unTrackedDeviceIndexInvalid)
+			{
+				vr::VRServerDriverHost()->TrackedDevicePoseUpdated(Ctrl1Index_t, GetPose(), sizeof(DriverPose_t));
+			}
+
+		}
+
+		if (ControllerIndex == 2) {
+
+			if (Ctrl2Index_t != vr::k_unTrackedDeviceIndexInvalid)
+			{
+				vr::VRServerDriverHost()->TrackedDevicePoseUpdated(Ctrl2Index_t, GetPose(), sizeof(DriverPose_t));
+			}
+
+		}
+
+#endif
+	}
+
+	void ProcessEvent(const vr::VREvent_t & vrEvent)
+	{
+		switch (vrEvent.eventType)
+		{
+		case vr::VREvent_Input_HapticVibration:
+		{
+			if (vrEvent.data.hapticVibration.componentHandle == m_compHaptic)
+			{
+				//SetControllerData(ControllerIndex, 100);  // Controller에 데이터를 보낸다.
+				// This is where you would send a signal to your hardware to trigger actual haptic feedback
+			}
+		}
+		break;
+		}
+	}
+
+	std::string GetSerialNumber() const {
+
+		switch (ControllerIndex)
+		{
+		case 1:
+			return "CTRL1Serial";
+			break;
+		case 2:
+			return "CTRL2Serial";
+			break;
+		}
+		return "CTRL1Serial";
+	}
+
+private:
+	vr::TrackedDeviceIndex_t Ctrl1Index_t;
+	vr::TrackedDeviceIndex_t Ctrl2Index_t;
+	vr::PropertyContainerHandle_t m_ulPropertyContainer;
+
+	//vr::VRInputComponentHandle_t m_compA;
+	//vr::VRInputComponentHandle_t m_compB;
+	//vr::VRInputComponentHandle_t m_compC;
+	vr::VRInputComponentHandle_t m_compHaptic;
+
+	vr::VRInputComponentHandle_t HButtons[5], HAnalog[3];
+	//std::string m_sSerialNumber;
+	//std::string m_sModelNumber;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+class CServerDriver_Zamna : public IServerTrackedDeviceProvider
+{
+public:
+	virtual EVRInitError Init(vr::IVRDriverContext *pDriverContext);
+	virtual void Cleanup();
+	virtual const char * const *GetInterfaceVersions() { return vr::k_InterfaceVersions; }
+	virtual void RunFrame();
+	virtual bool ShouldBlockStandbyMode() { return false; }
+	virtual void EnterStandby() {}
+	virtual void LeaveStandby() {}
+
+//private:
+	CZamnaDeviceDriver *m_pNullHmdLatest = nullptr;
+	CZamnaControllerDriver *m_pController = nullptr;
+	CZamnaControllerDriver *m_pController2 = nullptr;
+};
+
+CServerDriver_Zamna g_serverDriverNull;
+
+
+EVRInitError CServerDriver_Zamna::Init(vr::IVRDriverContext *pDriverContext)
+{
+	VR_INIT_SERVER_DRIVER_CONTEXT(pDriverContext);
+	InitDriverLog(vr::VRDriverLog());
+
+	m_pNullHmdLatest = new CZamnaDeviceDriver();
+	vr::VRServerDriverHost()->TrackedDeviceAdded(m_pNullHmdLatest->GetSerialNumber().c_str(), vr::TrackedDeviceClass_HMD, m_pNullHmdLatest);
+
+	if (ctrlsConnected) {
+		m_pController = new CZamnaControllerDriver();
+		m_pController->SetControllerIndex(1);
+		vr::VRServerDriverHost()->TrackedDeviceAdded(m_pController->GetSerialNumber().c_str(), vr::TrackedDeviceClass_Controller, m_pController);
+
+
+		m_pController2 = new CZamnaControllerDriver();
+		m_pController2->SetControllerIndex(2);
+		vr::VRServerDriverHost()->TrackedDeviceAdded(m_pController2->GetSerialNumber().c_str(), vr::TrackedDeviceClass_Controller, m_pController2);
+	}
+
+	return VRInitError_None;
+}
+
+void CServerDriver_Zamna::Cleanup()
+{
+	CleanupDriverLog();
+	//if (HMDConnected) {
+	delete m_pNullHmdLatest;
+	m_pNullHmdLatest = NULL;
+	//}
+
+	if (ctrlsConnected) {
+		delete m_pController;
+		m_pController = NULL;
+		delete m_pController2;
+		m_pController2 = NULL;
+	}
+	if (hDll != NULL) {
+		FreeLibrary(hDll);
+		hDll = nullptr;
+	}
+}
+
+
+void CServerDriver_Zamna::RunFrame()
+{
+	if (m_pNullHmdLatest)
+	{
+		m_pNullHmdLatest->RunFrame();
+	}
+	if (ctrlsConnected) {
+		//GetControllersData(&MyCtrl, &MyCtrl2);  //Controller의 위치상태를 가져온다.
+		MyCtrl.Buttons = 0;
+		MyCtrl.Trigger = MyCtrl.AxisX = MyCtrl.AxisY = MyCtrl.Pitch = MyCtrl.Roll = MyCtrl.X = MyCtrl.Y = MyCtrl.Z = MyCtrl.Yaw = 0;
+		MyCtrl2.Buttons = 0;
+		MyCtrl2.Trigger = MyCtrl2.AxisX = MyCtrl2.AxisY = MyCtrl2.Pitch = MyCtrl2.Roll = MyCtrl2.X = MyCtrl2.Y = MyCtrl2.Z = MyCtrl2.Yaw = 0;
+		MyCtrl.X = MyCtrl2.X = -0.2;
+		MyCtrl2.Y = MyCtrl2.Y = -0.5;
+
+		if (m_pController)
+		{
+			m_pController->RunFrame();
+		}
+		if (m_pController2)
+		{
+			m_pController2->RunFrame();
+		}
+
+		vr::VREvent_t vrEvent;
+		while (vr::VRServerDriverHost()->PollNextEvent(&vrEvent, sizeof(vrEvent)))
+		{
+			if (m_pController)
+			{
+				m_pController->ProcessEvent(vrEvent);
+			}
+			if (m_pController2)
+			{
+				m_pController2->ProcessEvent(vrEvent);
+			}
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+HMD_DLL_EXPORT void *HmdDriverFactory(const char *pInterfaceName, int *pReturnCode)
+{
+	if (0 == strcmp(IServerTrackedDeviceProvider_Version, pInterfaceName))
+	{
+		return &g_serverDriverNull;
+	}
+	if (0 == strcmp(IVRWatchdogProvider_Version, pInterfaceName))
+	{
+		return &g_watchdogDriverNull;
+	}
+	if (pReturnCode)
+		*pReturnCode = VRInitError_Init_InterfaceNotFound;
+
+	return NULL;
+}
+
+HMD_DLL_EXPORT void SetGyroScaleRange(int RangeNo)
+{
+	gHMDInterface.SetGyroScaleRange(RangeNo);
+}
+
+HMD_DLL_EXPORT void SetAccelerationScaleRange(int RangeNo)
+{
+	gHMDInterface.SetAccelerationScaleRange(RangeNo);
+}
+
+HMD_DLL_EXPORT void SetDebugWindow(HWND hWnd)
+{
+	gHMDInterface.m_hLogWnd = hWnd;
+}
+
+HMD_DLL_EXPORT void GetIMU_9DOFRawData(INT16 *pData)
+{
+	pData[0] = gHMDInterface.m_SensorDataRaw[0];
+	pData[1] = gHMDInterface.m_SensorDataRaw[1];
+	pData[2] = gHMDInterface.m_SensorDataRaw[2];
+	pData[3] = gHMDInterface.m_SensorDataRaw[3];
+	pData[4] = gHMDInterface.m_SensorDataRaw[4];
+	pData[5] = gHMDInterface.m_SensorDataRaw[5];
+	pData[6] = gHMDInterface.m_SensorDataRaw[6];
+	pData[7] = gHMDInterface.m_SensorDataRaw[7];
+	pData[8] = gHMDInterface.m_SensorDataRaw[8];
+}
+
+HMD_DLL_EXPORT void GetIMU_9DOFData(double *pData)
+{
+	pData[0] = gHMDInterface.m_SensorData[0];
+	pData[1] = gHMDInterface.m_SensorData[1];
+	pData[2] = gHMDInterface.m_SensorData[2];
+	pData[3] = gHMDInterface.m_SensorData[3];
+	pData[4] = gHMDInterface.m_SensorData[4];
+	pData[5] = gHMDInterface.m_SensorData[5];
+	pData[6] = gHMDInterface.m_SensorData[6];
+	pData[7] = gHMDInterface.m_SensorData[7];
+	pData[8] = gHMDInterface.m_SensorData[8];
+}
+
+HMD_DLL_EXPORT void GetIMU_RollPitchYaw(double *pData)
+{
+	//pData[0] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[0];//yaw
+	//pData[1] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[1];//pitch
+	//pData[2] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[2];//roll
+	pData[0] = gHMDInterface.m_SensorData[9];
+	pData[1] = gHMDInterface.m_SensorData[10];
+	pData[2] = gHMDInterface.m_SensorData[11];
+}
+
+HMD_DLL_EXPORT int DoInterface(int Command,INT16 *para1_16, INT16 *para2_16, double *para1_double, double *para2_double)
+{
+	/*
+	1.[10] : Request Sensor Data
+	2.[11] : Reset Sensor(HMD Centering)
+	3.[12] : Request Calibration
+	4.[13] : Request Firmware Version
+	5.[20] : Starting Bulk Send Sensor Data
+	6.[21] : Stop Bulk Send Sensor Data
+	7.[30] : Set Gyroscope Angle Range 0 : 250' , 1:500', 2 : 1000' , 3:2000'
+	8.[31] : Get Gyroscope Angle Range 0 : 250' , 1:500', 2 : 1000' , 3:2000'
+	9.[32] : Set Acceleration Range 0 : 2G, 1 : 4G, 2 : 8G, 3 : 16G
+	10.[33] : Get Acceleration Range 0 : 2G, 1 : 4G, 2 : 8G, 3 : 16G
+	11.[50] : System Reset
+	12.[51] : Firmware Download Mode
+	*/
+	bool ret;
+	switch (Command) {
+	case 0x10:// Get Data One time
+		ret = gHMDInterface.QuerySensorData();
+		break;
+	case 0x11:// HMD Centering
+		//ret = gHMDInterface.DoCentering();
+		break;
+	case 0x12:// Calibration
+		ret = gHMDInterface.RunCalibration();
+		break;
+	case 0x13:// Request Firmware Version
+		ret = gHMDInterface.QueryFirmwareVersion();
+		break;
+	case 0x20://Starting Bulk Sensor Data
+		ret = gHMDInterface.StartBulkMode();
+		break;
+	case 0x21://Stop Bulk Sensor Data
+		ret = gHMDInterface.StopBulkMode();
+		break;
+	case 0x30:// Set Gyro Scale 
+		ret = gHMDInterface.SetGyroScaleRange(*para1_16);
+		break;
+	case 0x31:// Get Gyro Scale 
+		ret = gHMDInterface.QueryGyroScaleRange();
+		break;
+	case 0x32:// Set Accel Scale 
+		ret = gHMDInterface.SetAccelerationScaleRange(*para1_16);
+		break;
+	case 0x33:// Get Accel Scale 
+		ret = gHMDInterface.QueryAccelerationScaleRange();
+		break;
+
+	case 0x50:// System Reset
+		ret = gHMDInterface.ResetHMD();
+		break;
+	case 0x100://HMD Soft Centering
+		gHMDInterface.m_IMUDevice.StartCalibration();
+		ret = true;
+		break;
+	}
+	return ret ? 1 : 0;
+}

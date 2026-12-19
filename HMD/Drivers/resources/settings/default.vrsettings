@@ -1,0 +1,21 @@
+{
+ "zamna" : {
+      "secondsFromVsyncToPhotons" : 0.004999999888241291,
+      "serialNumber" : "1000",
+      "renderWidth" : 1920,
+	  "renderHeight" : 1080,
+	  "windowWidth" : 1920,
+      "windowHeight" : 1080,
+      "windowX" : 1920,
+      "windowY" : 0,
+	  "displayFrequency" : 90,
+	  "ipd" : 0.055,
+	  "DistortionK1" : 0,
+	  "DistortionK2" : 0,
+	  "ZoomWidth" : 0.8,
+	  "ZoomHeight" : 0.8,
+	  "DistanceBetweenEyes" : 0,
+	  "ScreenOffsetX" : 0,
+	  "DebugMode" : false
+   }
+}
