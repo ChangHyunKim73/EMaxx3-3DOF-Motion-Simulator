@@ -18,7 +18,6 @@ public:
 		double PositiveLimit;	// 회전끝위치	200~255
 		double OriginOffset;	// 가변저항 설치에 따라 초기위치가 달라질 수 있는데 Offset을 조정하여 위치를 조정한다. 0 ~ 40
 		int MotorDirection;			// 모터 회전방향 (1:정방향, -1:역방향)
-		//int EncoderDirection;		// 엔코더 회전방향 (0:정방향, 1:역방향) - 본기능은 하드웨어내부에서 처리해야 할 항목이라 제외
 	};
 
 	struct _DOF_DATA {

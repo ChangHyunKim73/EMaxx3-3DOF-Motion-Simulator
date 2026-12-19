@@ -91,7 +91,6 @@ unsigned int CPluginFSX::ThreadFunction()
 						_TimerReset(m_Timer);
 						WatchdogValue = m_TelemetryData.AccelerationBody[2];
 					}
-					//if (_GetTimer(m_Timer) < gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) 
 					{
 						m_Geometry.m_Roll = m_MotionFilter.Do_LowPassFilter(0, -m_TelemetryData.PlaneRoll) + 128;//
 						if(m_TelemetryData.PlaneOnGround == 1.0) //이륙전일 떄
@@ -99,7 +98,6 @@ unsigned int CPluginFSX::ThreadFunction()
 						else //이륙후
 							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
 						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-						//m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + m_MotionFilter.Do_HighPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 10000) + 128;
 						m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 
 						//engin vibration
@@ -128,13 +126,6 @@ unsigned int CPluginFSX::ThreadFunction()
 						m_Geometry.m_TractionLoss = 128;
 						DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);
 					}
-					//else {
-					//	m_bGameStart = false;
-					//DoEvent(this, PM_GAMEEND, NULL, NULL);
-					//	gMotion->MoveHome();
-					// gMotion->WaitResponse();
-					//	nStep++;
-					//}
 					break;
 				case 1:
 					if (abs(m_TelemetryData.Speed - WatchdogValue) > 1) {
@@ -198,7 +189,6 @@ void CALLBACK CPluginFSX::DispatchProcedure(SIMCONNECT_RECV* pData, DWORD cbData
 					m_TelemetryData.WindVelocityY = pS->WindVelocityY;
 					m_TelemetryData.WindVelocityZ = pS->WindVelocityZ;
 
-					//TRACE(_T("\n%f %f %f"), pS->WindVelocityX, pS->WindVelocityY, pS->WindVelocityZ);
 					hr = _SimConnect_RequestDataOnSimObjectType(m_hSimConnect, REQUEST_1, DEFINITION_1, 0, SIMCONNECT_SIMOBJECT_TYPE_USER);
 					break;
 				}
@@ -215,7 +205,6 @@ void CALLBACK CPluginFSX::DispatchProcedure(SIMCONNECT_RECV* pData, DWORD cbData
 			break;
 
 		default:
-			//printf("\nReceived:%d", pData->dwID);
 			break;
 	}
 }
@@ -237,15 +226,11 @@ unsigned int CPluginFSX::ThreadFunction()
 
 			if (SUCCEEDED(hr)) DispatchProcedure(pData, cbData,NULL);
 
-			//_SimConnect_CallDispatch(m_hSimConnect, DispatchProcedure, NULL);
 			switch (nStep) {
 			case 0:
 				WindVelocity = m_TelemetryData.WindVelocityX + m_TelemetryData.WindVelocityY + m_TelemetryData.WindVelocityZ;
-				//TRACE(_T("%f\n"), WindVelocity);
-				//if (WindVelocity != WatchdogValue) {
 					_TimerReset(m_Timer);
 					WatchdogValue = WindVelocity;
-				//}
 				if (_GetTimer(m_Timer) < gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) 
 				{
 					m_Geometry.m_Speed = m_TelemetryData.Speed;
@@ -257,7 +242,6 @@ unsigned int CPluginFSX::ThreadFunction()
 					else //이륙후
 						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
 					m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-																													   //m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + m_MotionFilter.Do_HighPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 10000) + 128;
 					m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 
 					//engin vibration

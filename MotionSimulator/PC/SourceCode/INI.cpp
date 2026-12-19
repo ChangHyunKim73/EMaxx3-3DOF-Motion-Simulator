@@ -582,8 +582,6 @@ void CINI::SetUserLevel(int Level)
 	}
 	int pLevel = m_nCurrentPasswordLevel;
 	m_nCurrentPasswordLevel = Level;
-	//gMsgBox.MsgBox("User Level"),strPassword + " Level changed");
-	//((CTwoWiggleDlg *)AfxGetMainWnd())->m_lblLevel.SetText(gLang.GetString(1045)+ " : " + strPassword);
 }
 
 

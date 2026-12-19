@@ -32,8 +32,6 @@ CZamnaDashBoardApp::CZamnaDashBoardApp()
 
 // 유일한 CZamnaDashBoardApp 개체입니다.
 
-//CZamnaDashBoardApp theApp;
-
 
 // CZamnaDashBoardApp 초기화
 

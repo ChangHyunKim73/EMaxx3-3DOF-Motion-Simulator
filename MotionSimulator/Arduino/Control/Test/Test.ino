@@ -302,10 +302,7 @@ void EncoderProcess()
   }
   for(Index = 0;Index < _MAX_AXES;Index++){
 //#ifdef _SABERTOOTH_2_32
-    //AnalogValue[Index] = (AnalogValue[Index] - 7) / 323.4029;
-    //CurrentAnalogValue[Index] = (2047 * cos(AnalogValue[Index])) + 2047;        // conversion linéaire et transformation de 0 - 4095
 //#else
-    //_PID[Index].Encoder = map(AnalogValue[Index],7,1023,0,255);
     if(_AxesConfig[Index].EncoderDirection == 0)
       _PID[Index].Encoder = ScaleMap(1023 - AnalogValue[Index],_AxesConfig[Index].LimitMin,_AxesConfig[Index].LimitMax,0,255);
      else
@@ -462,9 +459,6 @@ void ParseCommand()
          //X!P{Motor No.}{P Value}{I Value}{D Value}E   Motor_No.:000 ~ 005 , PID Range : 000 ~ 255
           Index = _gStringToIntegerWithLength(&_commbuffer[2],3);
           if(Index >= 0 && Index < _MAX_AXES){
-            //_PID_RUN_P = _gStringToIntegerWithLength(&_commbuffer[5],3);
-            //_PID_RUN_I = _gStringToIntegerWithLength(&_commbuffer[8],3);
-            //_PID_RUN_D = _gStringToIntegerWithLength(&_commbuffer[11],3);
             _PID[Index].P = _gStringToIntegerWithLength(&_commbuffer[5],3) / 100.0;
             _PID[Index].I = _gStringToIntegerWithLength(&_commbuffer[8],3) / 100.0;
             _PID[Index].D = _gStringToIntegerWithLength(&_commbuffer[11],3) / 100.0;
@@ -663,9 +657,6 @@ void setup()
     OutputRatio = 16;
   #else
     OutputRatio = 1;
-    //ST.autobaud();
-    //if(_MAX_AXES > 2) ST2.autobaud();
-    //if(_MAX_AXES > 4) ST3.autobaud();
   #endif
 
   for(Index = 0;Index < _MAX_AXES;Index++){

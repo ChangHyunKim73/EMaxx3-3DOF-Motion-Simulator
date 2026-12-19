@@ -274,7 +274,6 @@ BOOL CPanelMonitor::OnInitDialog()
 	m_Label1.SetFontBold(TRUE);
 	m_Label1.SetTextColor(RGB(208, 50, 80));
 
-	//m_lblSpeed.SetFontName(_T("Tahoma"));
 	m_lblSpeed.SetFontSize(26);
 	m_lblSpeed.SetFontBold(TRUE);
 	m_lblSpeed.SetTextColor(RGB(208, 50, 80));
@@ -335,7 +334,6 @@ BOOL CPanelMonitor::OnInitDialog()
 
 	m_btnLoad.SetIcon(IDI_ICONOPEN);
 	m_btnSaveAs.SetIcon(IDI_ICONSAVEAS);
-	//m_btnEdit.SetIcon(IDI_ICONRECIPE);
 	m_btnLogin.SetIcon(IDI_ICONLOCK);
 	m_btnLogin.SetIconPosition(CMSButton8::ICONPOS_LEFT);
 	m_lblMotionProfile.SetTransparent(FALSE);
@@ -401,7 +399,6 @@ BOOL CPanelMonitor::OnInitDialog()
 	m_cboGameName.SetCurSel(0);
 	m_optGameLevel1.SetCheck(1);
 
-	//m_chkMultiMode.SetCheck(true);
 	m_chkVRMode.SetCheck(true);
 	m_optMultiModeHost.SetCheck(1);
 
@@ -503,7 +500,6 @@ LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 		case CPluginGame::_GAMENAME_NOLIMITS2:
 		{
 			CPluginNoLimits2::sTelemetryData *pTelemetryData = (CPluginNoLimits2::sTelemetryData *)lParam;
-			//int curGear = pTelemetryData->gear & 0xf;
 
 			m_lblSpeed.SetText(_T(": %0.0f km/h"), pTelemetryData->Speed);
 			m_lblRPM.SetText(_T(": 0"));
@@ -534,19 +530,12 @@ LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 		case CPluginGame::_GAMENAME_FSX:
 		{
 			CPluginFSX::sTelemetryData *pTelemetryData = (CPluginFSX::sTelemetryData *)lParam;
-			//int curGear = 1;
 			m_lblSpeed.SetText(_T(": %0.0f knots"), pTelemetryData->Speed);
 			m_lblRPM.SetText(_T(": %d"), (int)(pTelemetryData->EnginRPM));
-			//m_lblGear.SetText(_T(": %c"), curGear == 15 ? 'R' : curGear == 0 ? 'N' : curGear + '0');
 		}
 		break;
 		case CPluginGame::_GAMENAME_PROJECTCARS2:
 		{
-			//CPluginProjectCars2::sTelemetryData *pTelemetryData = (CPluginProjectCars2::sTelemetryData *)lParam;
-			//int curGear = pTelemetryData->sGearNumGears & 0xf;
-			//m_lblSpeed.SetText(_T(": %0.0f km/h"), _CONVERT_SPEED_MILE_KM(pTelemetryData->sSpeed));
-			//m_lblRPM.SetText(_T(": %d"), pTelemetryData->sRpm);
-			//m_lblGear.SetText(_T(": %c"), curGear == 15 ? 'R' : curGear == 0 ? 'N' : curGear + '0');
 			pCARS2_SharedMemory *pTelemetryData = (pCARS2_SharedMemory *)lParam;
 			int curGear = pTelemetryData->mGear & 0xf;
 
@@ -612,7 +601,6 @@ LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 			*/
 			break;
 		}
-
 
 
 		}
@@ -843,7 +831,6 @@ void CPanelMonitor::OnCbnSelchangeComboGamename()
 			((CPluginDirt2 *)gGame)->Close();
 			break;
 		case CPluginGame::_GAMENAME_PROJECTCARS2:
-			//((CPluginProjectCars2 *)gGame)->Close();
 			break;
 		case CPluginGame::_GAMENAME_GTA5:
 			((CPluginGTA5 *)gGame)->Close();
@@ -861,10 +848,8 @@ void CPanelMonitor::OnCbnSelchangeComboGamename()
 			((CPluginKartKraft *)gGame)->Close();
 			break;
 		case CPluginGame::_GAMENAME_SIMTOOLS:
-			//((CPluginSimTools *)gGame)->Close();
 			break;
 	}
-	//DoEvents(1000);
 
 
 	gINI.m_GameType = m_cboGameName.GetCurSel() + CPluginGame::_GAMENAME_BEGIN;
@@ -930,7 +915,6 @@ void CPanelMonitor::OnCbnSelchangeComboGamename()
 	DoEvents(1000);
 	gGame->Start();
 
-	//gMsgBox.MsgBox(_T("Game Changed"), _T("You have to re-start this program"));
 }
 
 void CPanelMonitor::OnBnClickedCheckIndividual()
@@ -1099,10 +1083,6 @@ bool CPanelMonitor::StartGame()
 		CPoint MousePosition;
 		int Index;
 		bool bError = false;
-		//m_pWndCurrentGame->GetWindowRect(rect);
-		//tmp.Format(_T("width %d , Height %d"), rect.Width(), rect.Height());
-		//AfxMessageBox(tmp);
-		//1920*1024  - 576,916  - 688,963
 		
 		switch (gGame->m_GameName) {
 		case CPluginGame::_GAMENAME_NOLIMITS2:
@@ -1138,28 +1118,14 @@ bool CPanelMonitor::StartGame()
 			}
 			
 			// query ready to run from slave pc ' current file name'
-			// tmp2: Current Rollercoaster file name;
 			
-			// long time;
-			// _TimerReset(time);
-			// m_Game->QuerySlaveFileName();
-			// while(m_Game->m_bReadyOK == false && _GetTimer(time) > 1000) Sleep(10);
-			// if(m_Game->m_bError) return error
-			// tmp = m_Game->GetFileName();
-			// tmp.MakeUpper();
-			// if(tmp2 != tmp){
-			//		gMsgBox.MsgBox(_T("Error"),tmp == _T("") ? _T("Slave PC's file name is not Loading") : _T("Slave PC's file name is not matching"));
-			//		return false;
-			// }
 
 		clickplay:;
 			m_pWndCurrentGame->SetForegroundWindow();
 			
-			//MousePosition.x = 610;//pimax
 			MousePosition.x = 560;//oculus
 			MousePosition.y = m_chkVRMode.GetCheck() ? 780 : 940;
 
-			//DoEvents(1000L);
 			/*
 			MSG Msg;
 			long dTime;
@@ -1204,8 +1170,6 @@ void CPanelMonitor::OnBnClickedButtonStartRacing()
 	CheckConditionMultiPlay();
 	switch (gGame->m_GameName) {
 	case CPluginGame::_GAMENAME_NOLIMITS2:
-		//((CPluginNoLimits2*)gGame)->SetAttractionMode(true);
-		//((CPluginNoLimits2*)gGame)->LoadPark(filename);
 		//send information to slave simulator with IPAddress
 		if (FindCurrentGame() == false || StartGame() == false) {
 			return;
@@ -1228,7 +1192,6 @@ void CPanelMonitor::OnBnClickedButtonLoadCircuit()
 	if (dlg.DoModal() == IDOK) {
 		CString filename(dlg.GetFolderPath() + _T("\\") + dlg.GetFileName());
 		m_edtRacingCircuitName.SetData(filename);
-		//((CPluginNoLimits2*)gGame)->LoadPark(filename);
 	}
 }
 

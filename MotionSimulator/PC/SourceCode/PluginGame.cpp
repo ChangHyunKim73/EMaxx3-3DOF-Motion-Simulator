@@ -43,7 +43,6 @@ void CPluginGame::ConvertRange(int count,double *Values, double Scale)
 {
 	int Index;
 	for (Index = 0; Index < count; Index++) {
-		//Values[Index] = double(int(Values[Index] * Scale));
 		Values[Index] = double(Values[Index] * Scale);
 	}
 }
@@ -52,7 +51,6 @@ void CPluginGame::ConvertRange(int count, FLOAT *Values, double Scale)
 {
 	int Index;
 	for (Index = 0; Index < count; Index++) {
-		//Values[Index] = FLOAT(int(Values[Index] * Scale));
 		Values[Index] = FLOAT(Values[Index] * Scale);
 	}
 }

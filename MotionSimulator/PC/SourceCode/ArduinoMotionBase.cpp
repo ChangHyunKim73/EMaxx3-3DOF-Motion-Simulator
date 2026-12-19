@@ -102,7 +102,6 @@ bool CArduinoMotionBase::InitialMotion()
 	}
 
 	SetMotionPosition(128, 128, 0, 0);
-	//MoveHome();
 	SetMode(2);//auto run
 	return true;
 }
@@ -111,7 +110,6 @@ bool CArduinoMotionBase::Open(int CommPort, DWORD Baudrate)
 {
 	m_nCommPort = CommPort;
 	m_nBaudrate = Baudrate;
-	//if (PortOpen(CommPort, Baudrate) == false) return false;
 	if (!PortOpen(CommPort, Baudrate)) return false;
 	Start();
 	return true;
@@ -396,18 +394,13 @@ bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Hea
 		Roll = m_Filter.Do_LowPassFilter(0, Roll);
 		Pitch = m_Filter.Do_LowPassFilter(1, Pitch);
 		Heave = m_Filter.Do_LowPassFilter(2, Heave);
-		//TRACE(_T("\n%03d - pitch : %0.3f "), m_FadeInStep,Pitch);
 	}
-	//if (m_bProcessingCommand == true) return false;
 
-	//m_nError = 0;
-	//m_bProcessingCommand = true;
 	Roll = Scale(Roll, m_MotionValue_Roll);
 	Pitch = Scale(Pitch, m_MotionValue_Pitch);
 	Heave = Scale(Heave, m_MotionValue_Heave);
 	WindPower = Scale(WindPower, m_MotionValue_WindPower);
 	ConvertRealPosition();
-	//m_SendBuffer.Format(_T("X!T%03d%03d%03d000E"), (int)Roll, (int)Pitch, (int)Heave);
 	
 	return true;
 }
@@ -416,8 +409,6 @@ bool CArduinoMotionBase::ConvertRealPosition()
 {
 #define _MOVING_SCALE	1
 	//Dead zone 문제로 
-	//if (m_MotionValue_Pitch->ScaleValue < 55 && m_MotionValue_Heave->ScaleValue > 150) m_MotionValue_Pitch->ScaleValue = 55;
-	//else if (m_MotionValue_Pitch->ScaleValue > 200 && m_MotionValue_Heave->ScaleValue < 105) m_MotionValue_Pitch->ScaleValue = 200;
 
 	if (m_bFrontTwoAxes) {
 		Scale((m_MotionValue_Pitch->ScaleValue * 1.0 + (m_MotionValue_Heave->ScaleValue - 128) * 1.0), &m_AxisPosition[2]);//Back
@@ -448,7 +439,6 @@ bool CArduinoMotionBase::ConvertRealPosition()
 	int Index,position;
 	for (Index = 0; Index < 3; Index++) {
 		position = (int)(m_AxisPosition[Index].ScaleValue + 0.5);
-		//m_AxisPosition[Index].ScaleValue = m_CorrectionTable[position];
 		m_AxisPosition[Index].ScaleValue = position;
 	}
 	return true;
@@ -553,7 +543,6 @@ void CArduinoMotionBase::Process()
 			{
 				CString msg;
 				msg.Format(_T("X!T%03d%03d%03d%03dE"), (int)m_AxisPosition[0].ScaleValue, (int)m_AxisPosition[1].ScaleValue, (int)m_AxisPosition[2].ScaleValue, (int)m_MotionValue_WindPower->ScaleValue);
-				//TRACE(_T("%d , %d , %d \n"), (int)m_AxisPosition[0].ScaleValue, (int)m_AxisPosition[1].ScaleValue, (int)m_AxisPosition[2].ScaleValue);
 				ClearBuffer();
 				SendString(msg);
 				_TimerReset(m_Timer1);

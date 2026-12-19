@@ -174,9 +174,7 @@ void CPanelSetup::OnBnClickedButtonUpdate()
 		case CMotionBase::_MOTIONBASE_EMAXX3://E-Maxx3 2DOF Simulator (v1)
 		case CMotionBase::_MOTIONBASE_EMAXX3_2://E-Maxx3 2DOF Simulator (v2)
 			{
-			//m_lblMotionDataName.SetText(dlg.GetFileName());
 			//avrdude - v - v - patmega2560 - cstk500v2 - PCOM12 - b57600 - Uflash:w:Control.ino.hex:i
-			//ShellExecute(NULL, _T("open"), _T("steam://rungameid/400330"), NULL, NULL, SW_SHOW);
 			CString filename = dlg.GetFolderPath() + _T("\\") + dlg.GetFileName();
 			CString sPort;
 			CSerialComm tmpcomm;
@@ -218,7 +216,6 @@ void CPanelSetup::OnBnClickedButtonUpdate()
 
 			SHELLEXECUTEINFO ShExecInfo = { 0 };
 			CString ssFile = sPath + _T("\\avrdude.exe");
-			//CString ssParameters = _T("-v -v -patmega2560 -cstk500v2 -PCOM") + sPort + _T(" -b57600 -Uflash:w:") + filename + _T(":i");
 			CString ssParameters = _T("-C") + sPath + _T("\\avrdude.conf -v -v -patmega2560 -cstk500v2 -PCOM") + sPort + _T(" -b57600 -Uflash:w:") + filename + _T(":i");
 			ShExecInfo.cbSize = sizeof(SHELLEXECUTEINFO);
 			ShExecInfo.fMask = SEE_MASK_NOCLOSEPROCESS;

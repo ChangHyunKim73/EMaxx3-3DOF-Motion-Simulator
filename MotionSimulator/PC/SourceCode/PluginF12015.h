@@ -16,7 +16,6 @@ public:
 
 	struct sTelemetryData {//extradata = "3"
 		static const   u32 sPacketSize = 280;
-		//f32 Lap;							// The number of laps since the session began. Restarting a Session in the game will set this back to 0.
 		f32	Time;							// Time in seconds since this telemetry session began, Restarting a Session in the game will set this back to 0.
 		f32	TimeofCurrentLap;				// Time in seconds since the lap began. F1 2012 has a capture/send rate of 60 telemetry packets per second.  This is 0 for an 'out lap'
 		f32	DistanceDrivenonCurrentLap;		// The distance in meters since the lap began.  This can be negative for 'out' laps.  

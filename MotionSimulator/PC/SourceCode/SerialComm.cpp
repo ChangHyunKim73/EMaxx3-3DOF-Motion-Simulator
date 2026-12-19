@@ -48,9 +48,6 @@ void CSerialComm::SetCommPort(DWORD Baudrate, DWORD Timeout)
 	GetCommState(m_hComm,&LdpDcb);
 	LdpDcb.BaudRate = Baudrate;
 	LdpDcb.fDtrControl = DTR_CONTROL_DISABLE;
-	//LdpDcb.fDtrControl = DTR_CONTROL_ENABLE;
-	//LdpDcb.fRtsControl = RTS_CONTROL_ENABLE;
-	//LdpDcb.fRtsControl = RTS_CONTROL_DISABLE;
 	LdpDcb.Parity = m_nParityBit;
 	LdpDcb.StopBits = m_nStopBit;
 	LdpDcb.ByteSize = m_nDataBit;
@@ -95,7 +92,6 @@ int CSerialComm::PortOpen(int port, int brate)
 		return 0;
 	} 
 	SetCommPort(brate,1);//time out을 반드시 1이상으로 해야함.
-	//SetCommMask(m_hComm,EV_RXCHAR);
 	SetupComm(m_hComm,1024,1024);
 	PurgeComm(m_hComm,PURGE_TXABORT|PURGE_TXCLEAR|PURGE_RXABORT|PURGE_RXCLEAR);
 	ClearBuffer();
@@ -257,7 +253,6 @@ void CSerialComm::GetString(CString &refString , unsigned char eoc)
 	if((CommLength - CommIndex) > 0){
 		char buff[COMM_BUFFER_LENGTH],*tbuff;
 		tbuff = &buff[0];
-//		if(buff != NULL){
 			while(CommIndex < CommLength){
 				*tbuff = CommBuffer[CommIndex];
 				if(CommBuffer[CommIndex++] == eoc){
@@ -268,7 +263,6 @@ void CSerialComm::GetString(CString &refString , unsigned char eoc)
 			}
 			//CommIndex++;
 			refString = buff;
-//		}
 	}else
 		refString = _T("");
 	if(m_pLogWnd != NULL){
@@ -284,7 +278,6 @@ void CSerialComm::GetString(CString &refString , char *eoc)
 		char buff[COMM_BUFFER_LENGTH],*tbuff;
 		int sidx = 0;
 		tbuff = &buff[0];
-		//		if(buff != NULL){
 		while(CommIndex < CommLength){
 			*tbuff = CommBuffer[CommIndex];
 			tbuff++;
@@ -310,7 +303,6 @@ void CSerialComm::GetString(CString &refString , char *eoc)
 		//CommIndex++;
 		*tbuff = 0;
 		refString = buff;
-		//		}
 	}else
 		refString = _T("");
 	if(m_pLogWnd != NULL){

@@ -33,8 +33,6 @@ void CGeometry::AccelerationToPitchRoll(double Xg, double Yg, double Zg)
 
 	// http://forum.arduino.cc/index.php?topic=42057.0
 	//Roll & Pitch Equations
-	//m_Roll = (atan2(-m_Accelerationfactor.Y, m_Accelerationfactor.Z) * 180.0) / _PI;
-	//m_Pitch = (atan2(m_Accelerationfactor.X, sqrt(m_Accelerationfactor.Y * m_Accelerationfactor.Y + m_Accelerationfactor.Z * m_Accelerationfactor.Z)) * 180.0) / _PI;
 	m_Roll	= 180.0 * atan(m_Accelerationfactor.Y / sqrt(m_Accelerationfactor.X * m_Accelerationfactor.X + m_Accelerationfactor.Z * m_Accelerationfactor.Z)) / _PI;
 	m_Pitch = 180.0 * atan(m_Accelerationfactor.X / sqrt(m_Accelerationfactor.Y * m_Accelerationfactor.Y + m_Accelerationfactor.Z * m_Accelerationfactor.Z)) / _PI;
 	m_Yaw	= 180.0 * atan(sqrt(m_Accelerationfactor.X * m_Accelerationfactor.X + m_Accelerationfactor.Z * m_Accelerationfactor.Z) / m_Accelerationfactor.Z) / _PI;

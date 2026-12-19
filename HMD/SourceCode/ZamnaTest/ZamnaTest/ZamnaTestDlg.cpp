@@ -50,7 +50,6 @@ END_MESSAGE_MAP()
 // CZamnaTestDlg 대화 상자
 
 
-
 CZamnaTestDlg::CZamnaTestDlg(CWnd* pParent /*=NULL*/)
 	: CDialogEx(IDD_ZAMNATEST_DIALOG, pParent)
 {
@@ -148,12 +147,9 @@ BOOL CZamnaTestDlg::OnInitDialog()
 	m_pgs_Roll.SetRange(0, 1800);
 	m_pgs_Pitch.SetRange(0, 1800);
 	m_pgs_Yaw.SetRange(0, 1800);
-	//m_Serial.PortOpen(9, 250000);
-	//SetTimer(0, 1, NULL);
 	SetTimer(10, 10, NULL);
 	m_chkOnlyCurrentData.SetCheck(1);
 	m_chkEnableLog.SetCheck(1);
-	//m_Interface.m_hLogWnd = m_hWnd;
 	m_Interface.Start();
 	return TRUE;  // 포커스를 컨트롤에 설정하지 않으면 TRUE를 반환합니다.
 }
@@ -208,11 +204,9 @@ HCURSOR CZamnaTestDlg::OnQueryDragIcon()
 }
 
 
-
 void CZamnaTestDlg::OnBnClickedButton1()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
-	//SendFrame(0x10);
 	m_Interface.QuerySensorData();
 }
 
@@ -241,7 +235,6 @@ void CZamnaTestDlg::OnBnClickedButton4()
 void CZamnaTestDlg::OnBnClickedButton5()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
-	//SendFrame(0x20);
 	m_Interface.StartBulkMode();
 }
 
@@ -249,7 +242,6 @@ void CZamnaTestDlg::OnBnClickedButton5()
 void CZamnaTestDlg::OnBnClickedButton6()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
-	//SendFrame(0x21);
 	m_Interface.StopBulkMode();
 }
 

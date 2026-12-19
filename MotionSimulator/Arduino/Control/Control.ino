@@ -84,9 +84,6 @@ void setup()
   pinMode(_IO_ESC_SW,INPUT_PULLUP);
 #endif
 
-  //SetPinADCMode(A0);
-  //SetPinADCMode(A1);
-  //SetPinADCMode(A2);
  
   digitalWrite(LED_BUILTIN, LOW); 
 
@@ -246,7 +243,6 @@ void ParseCommand()
           break;
           
 
-        
         case 'J':
           //set Jog Speed
           //X!J{Speed}000000000E   Speed Range : 1 ~ 50
@@ -388,7 +384,6 @@ void ParseCommand()
         case 'S':
           sprintf(_commsendbuffer,"X?S%012luE",_ProcessScanTime);
           SerialUSB.print(_commsendbuffer);
-          //SerialUSB.print("X?S");SerialUSB.print(_ProcessScanTime);SerialUSB.print("E");
           break;
 
           //Get Firmware Version
@@ -426,10 +421,8 @@ void SerialProcess()
   if(SerialUSB.available()){
     if(_commbuffercount == -1){
       if(SerialUSB.read() != 'X'){
-        //digitalWrite(LED_BUILTIN, LOW); 
         _commbuffercount = -1;
       }else{
-        //digitalWrite(LED_BUILTIN, HIGH); 
         _commbuffercount = 0;
       }
     }else{
@@ -440,7 +433,6 @@ void SerialProcess()
           ParseCommand();
         }
         _commbuffercount = -1;
-        //digitalWrite(LED_BUILTIN, LOW); 
       }
     }
   }
@@ -578,7 +570,6 @@ void SwitchProcess()
           if(nCurrentSelectAxis > 0 && nCurrentSelectAxis <= _MAX_AXES){
             Index = nCurrentSelectAxis - 1;
             // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
-            //if(gMotion.GetEncoderPosition(Index) < _HARDWARE_AXIS_LIMIT_PLUS) gMotion.m_PID[Index].Output = 20;
             gMotion.m_PID[Index].Output = 60;
             nStepSW = 45;
             return;
@@ -592,7 +583,6 @@ void SwitchProcess()
       return;
     case 45:
       // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
-      //if(gMotion.GetEncoderPosition(Index) >= _HARDWARE_AXIS_LIMIT_PLUS) gMotion.m_PID[nCurrentSelectAxis - 1].Output = 0;
       if(GetJogUpSwitch() == true) return;
       _TimerReset(TimerSW);
       break;
@@ -628,7 +618,6 @@ void SwitchProcess()
           if(nCurrentSelectAxis > 0 && nCurrentSelectAxis <= _MAX_AXES){
             Index = nCurrentSelectAxis - 1;
             // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
-            //if(gMotion.GetEncoderPosition(Index) > _HARDWARE_AXIS_LIMIT_MINUS)  gMotion.m_PID[Index].Output = -20;
             gMotion.m_PID[Index].Output = -60;
             nStepSW = 55;
             return;
@@ -642,7 +631,6 @@ void SwitchProcess()
       return;
     case 55:
       // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
-      //if(gMotion.GetEncoderPosition(Index) <= _HARDWARE_AXIS_LIMIT_MINUS)  gMotion.m_PID[nCurrentSelectAxis - 1].Output = 0;
       if(GetJogDownSwitch() == true) return;
       _TimerReset(TimerSW);
       break;
@@ -726,7 +714,6 @@ void SwitchProcess()
 
     case 1000:
       if(GetModeSwitch() == false){
-        //nStepSW = 0;
         nStepSW = 1002;
         return;
       }
@@ -754,12 +741,9 @@ void SwitchProcess()
       gMotion.EncoderProcess();
       if(_GetTimer(TimerSW) < 1000) return;
       for(Index = 0;Index < _MAX_AXES;Index++){
-        //gMotion.m_PID[Index].Initial = gMotion.m_PID[Index].Encoder;
         gMotion.m_PID[Index].Target = gMotion.m_PID[Index].Encoder;
-        //gMotion.m_PID[Index].Target = 90;
         gMotion.m_PID[Index].Current = gMotion.m_PID[Index].Target;
       }
-      //gMotion.m_bEnablePIDControl = true;
       gMotion.EnablePIDControl(true);
       nStepSW = 0;
       return;
@@ -864,7 +848,6 @@ void MotionTestProcess()
   switch(nStepMT){
     case 0:
       if(nProcessMode != 2) return;
-      //for(Index = 0;Index < _MAX_AXES;Index++) gMotion.StartMove(Index,200,2000,100);
       gMotion.StartMove(0,140,1000,50);
       gMotion.StartMove(1,80,1000,50);
       break;
@@ -886,7 +869,6 @@ void MotionTestProcess()
       break;
     case 3:
       if(nProcessMode != 2) return;
-      //for(Index = 0;Index < _MAX_AXES;Index++) gMotion.StartMove(Index,40,2000,10);
       gMotion.StartMove(1,140,1000,50);
       gMotion.StartMove(0,80,1000,50);
       break;
@@ -899,8 +881,6 @@ void MotionTestProcess()
 
 void loop()
 { 
-  //SerialUSB.print(analogRead(A0));SerialUSB.print(" , ");SerialUSB.print(analogRead(A1));SerialUSB.print(" , ");SerialUSB.println(analogRead(A2));
-  //return;
   static unsigned long loopcounter = 0;
   loopcounter++;
   if((loopcounter % 10) == 0){
@@ -912,15 +892,11 @@ void loop()
   SerialProcess();
   
 #ifndef _CPU_SAM 
-  //Serial1.WriteHandler();
 #endif
 
   gIO.Process();
   gMotion.MotionProcess();
-  //MotionTestProcess();
   if(_GetTimer(Timer2) >= 1000){
-    //SerialUSB.println(gMotion.m_AnalogValue[1]);
-    //SerialUSB.println(loopcounter);
     _ProcessScanTime = loopcounter;
     _TimerReset(Timer2);
     loopcounter = 0;

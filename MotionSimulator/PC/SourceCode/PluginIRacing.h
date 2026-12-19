@@ -382,7 +382,6 @@ public:
 	int irsdk_varNameToIndex(const char *name);
 	int irsdk_varNameToOffset(const char *name);
 
-	//sTelemetryData	*m_TelemetryData;
 	
 	// Local memory
 

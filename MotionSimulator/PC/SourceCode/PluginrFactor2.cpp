@@ -29,7 +29,6 @@ bool CPluginrFactor2::ConnectToGame()
 	if (!m_hMapFile)
 	{
 		//게임 실행 중이 아니면 계속 에러메세지가 뜨므로 
-		//MessageBoxA(GetActiveWindow(), "OpenFileMapping failed (Telemetry)", "rFactor2", MB_OK);
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
 		return false;
@@ -39,7 +38,6 @@ bool CPluginrFactor2::ConnectToGame()
 	{
 		CloseHandle(m_hMapFile);
 		//게임 실행 중이 아니면 계속 에러메세지가 뜨므로 
-		//MessageBoxA(GetActiveWindow(), "MapViewOfFile failed (Telemetry)", "rFactor2", MB_OK);
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
 		return false;
@@ -70,7 +68,6 @@ unsigned int CPluginrFactor2::ThreadFunction()
 				*/
 				switch (nStep) {
 				case 0:
-					//TRACE(_T("\n%d "), m_StaticInfoData->numberOfSessions);
 					if (m_TelemetryData->mEngineRPM != WatchdogValue) {
 						_TimerReset(m_Timer);
 						WatchdogValue = m_TelemetryData->mEngineRPM;
@@ -116,7 +113,6 @@ unsigned int CPluginrFactor2::ThreadFunction()
 						m_Geometry.m_Heave = ((m_TelemetryData->mWheels[0].mRideHeight + m_TelemetryData->mWheels[2].mRideHeight
 							+ m_TelemetryData->mWheels[1].mRideHeight + m_TelemetryData->mWheels[3].mRideHeight)) * -10.0 +
 							m_TelemetryData->mLocalAccel.y * 2.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->mLocalAccel.y * 1);
-						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//브레이킹 시 아래로 다운되는 느낌을 주기위해
 
 						// tacking loss 처리
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
@@ -156,7 +152,6 @@ unsigned int CPluginrFactor2::ThreadFunction()
 					}
 					break;
 				case 1:
-					//TRACE(_T("\n%f "), m_TelemetryData->mEngineRPM);
 					if (abs(m_TelemetryData->mEngineRPM - WatchdogValue) > 10) {
 						DoEvent(this, PM_GAMESTART, NULL, NULL);
 						gMotion->MoveIdle();

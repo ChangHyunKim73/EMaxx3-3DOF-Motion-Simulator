@@ -16,7 +16,6 @@ CPluginGridAutoSport::CPluginGridAutoSport()
 		m_MotionFilter.m_CollisionLevel[Index] = 255;
 	}
 	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//저속 서스펜션 조절 필터
-	//m_MotionFilter.m_JumpeffectSuspensionReference = -100;
 }
 
 
@@ -89,11 +88,7 @@ void CPluginGridAutoSport::OnReceive(int nErrorCode)
 	u8 rcvBuffer[_RECEIVE_BUFFER_MAX];
 	int recvMsgSize;
 
-	//CString strSendersIp;
 
-	//UINT uSendersPort;
-
-	//recvMsgSize = ReceiveFromEx2(rcvBuffer, _RECEIVE_BUFFER_MAX);// , strSendersIp, uSendersPort);
 	recvMsgSize = Receive(rcvBuffer, _RECEIVE_BUFFER_MAX);
 
 	switch (recvMsgSize)
@@ -153,8 +148,6 @@ void CPluginGridAutoSport::OnReceive(int nErrorCode)
 						((m_TelemetryData->PositionofSuspensionRearLeft + m_TelemetryData->PositionofSuspensionRearRight) / 2.0)) * 70);
 					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch  *= (m_TelemetryData->Speed / 60);//저속일 때 너무 달가닥 거려 속도가 느릴수록 서스펜션 적용안함
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData->GForceLongitudinal * -40);
-					//m_Geometry.m_Pitch = sus_pitch + m_TelemetryData->GForceLongitudinal * -80;
-					//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + (m_TelemetryData->GForceLongitudinal * -80) + CollisionPitch;
 					m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -80) + CollisionPitch;
 
 					// 경사 또는 비탈길의 느낌처리
@@ -189,10 +182,8 @@ void CPluginGridAutoSport::OnReceive(int nErrorCode)
 							+ m_TelemetryData->PositionofSuspensionFrontRight + m_TelemetryData->PositionofSuspensionRearRight) / 4, m_TelemetryData->Position[1], m_TelemetryData->RollVector[1], m_TelemetryData->PitchVector[1]);
 					m_Geometry.m_Heave += jumpvector;
 					if (m_MotionFilter.m_bJumpEffect == true) {
-						//TRACE(_T("\n %lu %f %f "), clock(), m_Geometry.m_Pitch, (m_MotionFilter.m_JumpCarPositionPitchReference - m_TelemetryData->PitchVector[1]) * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Roll += (m_MotionFilter.m_JumpCarPositionRollReference - m_TelemetryData->RollVector[1]) * _CONVERT_RAD_ROLL_HALF;
 						// 경사 또는 비탈길의 느낌처리를 이미 했으므로 삭제
-						//m_Geometry.m_Pitch += (m_MotionFilter.m_JumpCarPositionPitchReference - m_TelemetryData->PitchVector[1]) * _CONVERT_RAD_PITCH;
 						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//착지 중에 아래까지 완전히 내려가 있으면 땅에 닿을 때의 충격표현이 안될 수 있어 제한해야한다. 
 					}
 
@@ -272,7 +263,6 @@ double CPluginGridAutoSport::Do_CollisionFilter(int DOF, double Value)
 	if (sumDelta[DOF] > 128) sumDelta[DOF] = 128;
 	else if (sumDelta[DOF] < -128) sumDelta[DOF] = -128;
 
-	//TRACE(_T("%0.3f\n"), sumDelta);
 
 	prevValue[DOF] = Value;
 

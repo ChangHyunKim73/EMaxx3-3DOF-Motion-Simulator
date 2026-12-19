@@ -24,7 +24,6 @@ Sabertooth gST3(130)
 ;
 MotionControl::MotionControl()
 {
-	//MotionInitialize();
 }
 
 void MotionControl::Initialize()
@@ -76,7 +75,6 @@ void MotionControl::Initialize()
 
  for(Index = 0;Index < _MAX_AXES;Index++){
     m_PID[Index].Initial = 94;//모터대기위치  각도기준:60도-10도~145도, 모터제저기준:94-0~255
-    //m_PID[Index].Target = 94;//m_PID[Index].Encoder;//;//현재의 엔코더상태를 그대로 적용하여 현재위치에서 SERVO ON이 되도록
     SetTargetPosition(Index,94);
     m_PID[Index].P = _PID_UP_P;
     m_PID[Index].I = _PID_UP_I;
@@ -153,8 +151,6 @@ void MotionControl::Initialize()
 
   m_pST->setRamping(4);
   m_pST2->setRamping(4);
-  //m_pST->setDeadband(0);//15
-  //m_pST2->setDeadband(0);
 #endif
   
   ADCBooster();
@@ -333,7 +329,6 @@ void MotionControl::MotionProcess()
         
       //+Acceleration start
       case 1:
-        //if(Index == 0){SerialUSB.print("+AC Factor:");SerialUSB.println(m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -354,7 +349,6 @@ void MotionControl::MotionProcess()
         continue;
       // +constant moving
       case 2:
-        //if(Index == 0){SerialUSB.print("+CT Factor:");SerialUSB.println(m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -368,7 +362,6 @@ void MotionControl::MotionProcess()
 
       // +Deceleration
       case 3:
-        //if(Index == 0){SerialUSB.print("+DC Factor:");SerialUSB.println(m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -412,7 +405,6 @@ void MotionControl::MotionProcess()
 
       //-Acceleration start
       case 5:
-        //if(Index == 0){SerialUSB.print("-AC Factor:");SerialUSB.print(m_AxesMove[Index].MovingFactor);SerialUSB.print(" , Current:");SerialUSB.print(m_PID[Index].Current);SerialUSB.print(", Current+factor:");SerialUSB.println(m_PID[Index].Current + m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -433,7 +425,6 @@ void MotionControl::MotionProcess()
         continue;
       // -constant moving
       case 6:
-        //if(Index == 0){SerialUSB.print("-CT Factor:");SerialUSB.println(m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -447,7 +438,6 @@ void MotionControl::MotionProcess()
 
       // -Deceleration
       case 7:
-        //if(Index == 0){SerialUSB.print("-DC Factor:");SerialUSB.println(m_AxesMove[Index].MovingFactor);}
         if(m_AxesMove[Index].bRun == false){
           m_AxesMove[Index].nStep = 0;
           continue;
@@ -459,7 +449,6 @@ void MotionControl::MotionProcess()
           ||  m_AxesMove[Index].TargetPosition > m_PID[Index].Current){
           SetTargetPosition(Index,m_AxesMove[Index].TargetPosition);
           m_AxesMove[Index].bRun = false;
-          //SerialUSB.print("Axis:");SerialUSB.print(Index);SerialUSB.print("-Time:");SerialUSB.println(_GetTimer(m_AxesMove[Index].TimeStamp));
           m_AxesMove[Index].nStep++;
         }
         continue;
@@ -497,9 +486,6 @@ void MotionControl::MotionProcess()
 
 void MotionControl::EncoderProcess()
 {
-  //static int nStep[6] = {0,0,0,0,0,0};
-  //bool bReadOK;
-  //float Data;
   // reading data range 0 ~ 1023
 
 
@@ -581,15 +567,12 @@ void MotionControl::EncoderProcess()
   }
   */
   //#ifdef _SABERTOOTH_2_32
-    //m_AnalogValue[Index] = (m_AnalogValue[Index] - 7) / 323.4029;
-    //Currentm_AnalogValue[Index] = (2047 * cos(m_AnalogValue[Index])) + 2047;        // conversion lin챕aire et transformation de 0 - 4095
   //#else
 }
 
 void MotionControl::PIDControlProcess()
 {
   if(m_bEnablePIDControl == true){
-    //SerialUSB.print( m_PID[0].Target); SerialUSB.print(",");SerialUSB.println(m_PID[0].Encoder);
     for(Index = 0;Index < _MAX_AXES;Index++){
       if(m_PID[Index].bRun == true){
         m_PID[Index].Error = m_PID[Index].Target - m_PID[Index].Encoder;
@@ -633,7 +616,6 @@ void MotionControl::PIDControlProcess()
 
             if(fabs(m_PID[Index].Error) > 40){
               if(++m_PID[Index].TrackingTime > 30){//50에서 100으로 수정
-                //SetError(100 + Index);
                 return;
               }
             }else{
@@ -648,16 +630,13 @@ void MotionControl::PIDControlProcess()
           m_PID[Index].prevEncoder = m_PID[Index].Encoder;
         }
 #endif
-        //if(abs(m_PID[Index].ErrorSum) < 50) m_PID[Index].ErrorSum += (m_PID[Index].Error * m_PID_DT_Correction);
         m_PID[Index].ErrorSum += (m_PID[Index].Error * m_PID_DT_Correction);
         if(m_PID[Index].ErrorSum < -50) m_PID[Index].ErrorSum = -50;
         else if(m_PID[Index].ErrorSum > 50) m_PID[Index].ErrorSum = 50;
         m_PID[Index].Output = (m_PID[Index].P * m_PID[Index].Error) + (m_PID[Index].I * m_PID[Index].ErrorSum) + (m_PID[Index].D * (m_PID[Index].Error - m_PID[Index].LastError) / m_PID_DT_Correction);
         if(m_PID[Index].Output > m_PID[Index].Max) m_PID[Index].Output = m_PID[Index].Max;
         else if(m_PID[Index].Output < m_PID[Index].Min) m_PID[Index].Output = m_PID[Index].Min;
-        //if(fabs(m_PID[Index].Output) < 5) m_PID[Index].Output = m_PID[Index].Output >= 0 ? 5 : -5;
         m_PID[Index].LastError = m_PID[Index].Error;
-        //m_PID[Index].Output = lowpassfilter2(Index,m_PID[Index].Output);
       }else{
         m_PID[Index].Output = m_PID[Index].Target;
       }
@@ -693,7 +672,6 @@ int MotionControl::NormalizeMotorPower(int AxisNo)
   // Motor DeadZone cutting
   // DEADZONE처리를 하지 않을 경우 모터가 저속이동 시 꿀럭꿀럭거리는 문제발생
 #ifdef _EMAXX3
-    //if(Output != 0) Output = Output * m_PID[AxisNo].DeadZoneScale / 100 + m_PID[AxisNo].DeadZone;  
 #endif
   
   if(m_AxesConfig[AxisNo].MotorDirection == 0)  Output = -Output;
@@ -723,9 +701,7 @@ void MotionControl::SetTargetPosition(int AxisNo,float Position)
   if(Position < 0) Position = 0;//software limit
   else if(Position > 255) Position = 255;//software limit
   m_PID[AxisNo].Current = Position;
-  //if(m_AxesConfig[AxisNo].MotorDirection == 0) Position = 255 - Position;//역방향 --- 이 코드는 사용하면 절대 안됨
   m_PID[AxisNo].Target = Position;
-  //if(AxisNo == 0) SerialUSB.println(m_PID[AxisNo].Current);
 }
 
 #ifdef _CPU_SAM 

@@ -27,7 +27,6 @@ bool CPluginProjectCars_SharedMemory::ConnectToGame()
 	m_hMapFile = OpenFileMapping(PAGE_READONLY, FALSE, szName);
 	if (!m_hMapFile)
 	{
-		//MessageBoxA(GetActiveWindow(), "CreateFileMapping failed (Telemetry)", "pCARS", MB_OK);
 		return false;
 	}
 	m_TelemetryFileBuffer = (pCARS_SharedMemory *)MapViewOfFile(m_hMapFile, PAGE_READONLY, 0, 0, sizeof(pCARS_SharedMemory));
@@ -52,7 +51,6 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 			if (m_bBeginSharedMemory && m_TelemetryFileBuffer) {
 				memcpy(&m_TelemetryData, m_TelemetryFileBuffer, sizeof(pCARS_SharedMemory));
 				m_CurrentTime = m_TelemetryData.mCurrentTime;
-				//TRACE(_T("\n %d "), m_TelemetryData.mGameState);
 				switch (nStep) {
 				case 0:
 					if (m_TelemetryData.mGameState == GAME_INGAME_PLAYING) {
@@ -85,7 +83,6 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 							m_MotionFilter.Do_HighPassFilter(2, (((m_TelemetryData.mSuspensionTravel[0] + m_TelemetryData.mSuspensionTravel[2] + m_TelemetryData.mSuspensionTravel[1] + m_TelemetryData.mSuspensionTravel[3]) / 4.0) * 10000) * -1) +
 							m_TelemetryData.mLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.mLocalAcceleration[1] * 0.6) + 128;
 
-						//TRACE(_T("\n %f "), (double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 4.0);
 						// tacking loss 처리
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 4.0, m_Geometry.m_Roll) + 128;
@@ -100,19 +97,16 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 								gMotion->MoveHome();
 								gMotion->WaitResponse();
 								m_nGameStep = 10;
-								//TRACE(_T("\n HOME"));
 							}
 						}
 						else {
 							m_PreviousTime = m_CurrentTime;
 							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
-																												  //m_Geometry.m_Roll = 128 + (m_TelemetryData.sRpm - 1000.0) / 2000.0;
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.mRpm > 0)
 										m_Geometry.m_Pitch = 128 +
 										(((rand() % 20000) / m_TelemetryData.mRpm * 2.5) - 16) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / 5.0);
 									else
-										//m_Geometry.m_Heave = 128;
 										m_Geometry.m_Pitch = 128;
 								}
 								else {
@@ -121,7 +115,6 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 											(((rand() % (int)m_TelemetryData.mRpm) / 280 - 16.0) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / -5.0));
 									}
 									else
-										//m_Geometry.m_Heave = 128;
 										m_Geometry.m_Pitch = 128;
 								}
 								DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);
@@ -134,7 +127,6 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						gMotion->MoveHome();
 						gMotion->WaitResponse();
 						nStep++;
-						//TRACE(_T("\n HOME"));
 					}
 					break;
 				case 1:
@@ -142,7 +134,6 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						gMotion->MoveIdle();
 						gMotion->WaitResponse();
 						nStep = 0;
-						//TRACE(_T("\n IDLE"));
 					}
 					break;
 				}

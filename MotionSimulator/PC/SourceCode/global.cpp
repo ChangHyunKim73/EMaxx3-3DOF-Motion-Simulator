@@ -1,17 +1,12 @@
 #include "stdafx.h"
 #include "twowiggledlg.h"
 
-//CDisCraftApp				theApp;
 CMSMsgBoxDialog				gMsgBox;
-//CLanguage					gLang;
 CINI						gINI;
-//CDeviceData				gDevice;
-//CMSHistory				gHistory;
 CSyncSimulator				gSyncSimulator;
 CCScript					gScript[10];
 CPluginGame					*gGame;
 CPluginProjectCars			gGame_ProjectCars;
-//CPluginProjectCars_SharedMemory			gGame_ProjectCars;
 CPluginDirtRally			gGame_DirtRally;
 CPluginAssettoCorsa			gGame_AssettoCorsa;
 CPluginNoLimits2			gGame_NoLimits2;
@@ -67,7 +62,6 @@ bool CreateDirectorys(CString path)
 	WCHAR szPathBuffer[MAX_PATH];	
 	UINT len = _tcslen(path);
 	for(UINT i = 0; i < len; i++){
-		//szPathBuffer[i] = *(path + i);
 		szPathBuffer[i] = path[i];
 		if(szPathBuffer[i] == TEXT('\\') || szPathBuffer[i] == TEXT('/')){
 			szPathBuffer[i + 1] = NULL;
@@ -119,10 +113,8 @@ int GetNumberOfProcessors(void)
 void SetArrangeAppDirectory(void)
 {
 	WCHAR AppPath[MAX_PATH], sPath[MAX_PATH], sDrv[8], sFile[MAX_PATH], sExt[128];
-	//CString curPath;
 	GetModuleFileName(NULL, AppPath, sizeof(AppPath));
 	_wsplitpath_s(AppPath, sDrv, 8, sPath, MAX_PATH, sFile, MAX_PATH, sExt, 128);
-	//curPath.Format(_T("%s%s"), sDrv, sPath);
 	swprintf_s(gWorkingDirectory, MAX_PATH, _T("%s%s"), sDrv, sPath);
 	SetCurrentDirectory(gWorkingDirectory);
 	GetCurrentDirectory(MAX_PATH, gWorkingDirectory);

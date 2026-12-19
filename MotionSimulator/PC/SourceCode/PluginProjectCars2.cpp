@@ -19,8 +19,6 @@ CPluginProjectCars2::CPluginProjectCars2()
 	memset(&m_TimingsData, 0, sizeof(sTimingsData));
 	memset(&m_TelemetryData, 0, sizeof(sTelemetryData));
 
-	//for (int Index = 0; Index < 6; Index++)
-	//	m_MotionFilter.m_HighPassFilterLimit[Index] = 15;
 
 	m_MotionFilter.m_LowPassFilterRatio[9] = 0.1;//경사 및 비탈길 경사용 필터
 
@@ -97,11 +95,7 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 	u8 rcvBuffer[_RECEIVE_BUFFER_MAX];
 	int recvMsgSize;
 
-	//CString strSendersIp;
 
-	//UINT uSendersPort;
-
-	//recvMsgSize = ReceiveFromEx(rcvBuffer, _RECEIVE_BUFFER_MAX, strSendersIp, uSendersPort);
 	recvMsgSize = Receive(rcvBuffer, _RECEIVE_BUFFER_MAX);
 
 	switch (recvMsgSize)
@@ -149,19 +143,15 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 					m_Geometry.m_EnginRPM = m_TelemetryData.sRpm;
 
 					m_Geometry.m_Roll =
-						//(((m_TelemetryData.sSuspensionTravel[0] + m_TelemetryData.sSuspensionTravel[2]) / 2.0) -
-						//((m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 2.0)) * 100.0 + //1000
 						m_TelemetryData.sLocalAcceleration[0] * 0.2 +
 						m_MotionFilter.Do_CollisionFilter(0, m_TelemetryData.sLocalAcceleration[0] * 0.2) + 128;//0.12
 					double sus_pitch = m_MotionFilter.Do_HighPassFilter(1, 
 						(m_TelemetryData.sSuspensionTravel[1] - ((m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[3]) / 2.0)) * 10000);
-					//TRACE(_T("\n %f %f"), sus_pitch , m_TelemetryData.sSuspensionTravel[1]);
 					double MainPitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.sLocalAcceleration[2] * 0.7);
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData.sLocalAcceleration[2] * 0.4);
 					m_Geometry.m_Pitch = sus_pitch + MainPitch + CollisionPitch + 128;
 					
 					// 경사 또는 비탈길의 느낌처리
-					//m_Geometry.m_Pitch -= m_MotionFilter.Do_LowPassFilter(9, double(m_TimingsData.sPartcipants[m_ParticipantIndex].sOrientation[1] - 127) / 256.0 * _PI * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Roll += (m_TelemetryData.sOrientation[2] * _CONVERT_RAD_ROLL);
 					m_Geometry.m_Pitch -= (m_TelemetryData.sOrientation[0] * _CONVERT_RAD_PITCH);
 
@@ -170,16 +160,11 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 						if (m_Geometry.m_Pitch > 255) m_Geometry.m_Pitch = 255 - (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 						else if (m_Geometry.m_Pitch < 0) m_Geometry.m_Pitch = 0 + (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 					}
-					//TRACE(_T("\n %f %f "), sus_pitch,
-						//((((m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 3.0) * 1000) - 75) * -1);
-						//m_MotionFilter.Do_HighPassFilter(2, (m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 3.0 * 1000));
 					m_Geometry.m_Heave = 
 						m_MotionFilter.Do_HighPassFilter(2,(((m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 3.0) * 10000) * -1) +
 						m_TelemetryData.sLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.sLocalAcceleration[1] * 0.6) + 128;
 
 					// tacking loss 처리
-					//m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
-//						(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 6.0, m_TelemetryData.mLocalAcceleration[0] * 0.15);
 
 					// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
 					if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
@@ -217,13 +202,11 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 							_TimerReset(m_Timer);
 							m_PreviousTime = m_CurrentTime;
 							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
-																												  //m_Geometry.m_Roll = 128 + (m_TelemetryData.sRpm - 1000.0) / 2000.0;
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.sRpm > 0)
 										m_Geometry.m_Pitch = 128 +
 										(((rand() % 20000) / m_TelemetryData.sRpm * 2.5) - 16) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / 5.0);
 									else
-										//m_Geometry.m_Heave = 128;
 										m_Geometry.m_Pitch = 128;
 								}
 								else {
@@ -232,7 +215,6 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 											(((rand() % m_TelemetryData.sRpm) / 280 - 16.0) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / -5.0));
 									}
 									else
-										//m_Geometry.m_Heave = 128;
 										m_Geometry.m_Pitch = 128;
 								}
 								DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);

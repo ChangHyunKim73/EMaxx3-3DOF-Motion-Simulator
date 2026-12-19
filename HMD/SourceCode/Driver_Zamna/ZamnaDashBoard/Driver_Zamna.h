@@ -18,7 +18,6 @@ public:
 	int DoInterface(int Command, INT16 *para1_16 = 0, INT16 *para2_16 = 0, double *para1_double = 0, double *para2_double = 0);
 
 	HINSTANCE m_hInstance;
-	//void *HmdDriverFactory(const char *pInterfaceName, int *pReturnCode);
 	void(*_SetGyroScaleRange)(int RangeNo);
 	void(*_SetAccelerationScaleRange)(int RangeNo);
 	void(*_SetDebugWindow)(HWND hWnd);

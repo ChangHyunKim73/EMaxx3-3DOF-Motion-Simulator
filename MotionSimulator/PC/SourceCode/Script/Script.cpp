@@ -20,14 +20,12 @@ CCScript*	CCScript::m_pScripts[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 //int	CCScript::m_ProcStep[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
 int	CCScript::m_ProcState_integer[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
 double CCScript::m_ProcState_double[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-//CCScript::_PROCTIMER CCScript::m_ProcTimer[50];
 
 CCScript::CCScript()
 {
 	WCHAR tPath[512];
 	GetCurrentDirectory(512,tPath);
 	m_strPath = tPath;
-	//m_strPath += ("\\Script");
 
 	m_L = NULL;
 	m_RunIntervalTime = 0;
@@ -140,15 +138,6 @@ unsigned CCScript::ThreadFunction(void)
 	//  ** Situation Event **
 	//  시작 후 Dispenser에 작업을 넘기기 전까지 제품을 핸들링하는 이벤트 (예:  BeltConveyor, Shuttle Conveyor , Fliiper, Vacuum unit)
 	//  제품을 받는 Interface, 디스펜싱 후 제품을 넘기는 Interface (SMEMA interface ,  상위장비와 interface)
-	//  if(isLoadScript()){
-	//		if(isAvailableFunc("EVENT_ReceiveDevice"){				// Script에서 제품받는 함수가 정의 되있는가?
-	//			lua_call(L,"EVENT_ReceiveDevice");					// Script의 함수를 실행한다.
-	//			bReceive = lua_tointeger(L,1) ? true : false;	// 제품을 받았다.
-	//			nDeviceExistInfo = lua_tointeger(L,2);			// 제품 몇개를 받았는가? 배열정보
-	//			if(bReceive){
-	//				gProcDispenser.bRequestDevice = true;		// 디스펜싱을 시작해라
-	//				while(gProcDispenser.bRequestDevice == true) Sleep(10);	// 작업이 완료되었는가?
-	//				if(isAvailableFunc("EVENT_TransferDevice"){		// Script에서 제품보내는 함수가 정의 되있는가?
 	//
 	//------------------------------------------------
 	//   SMEMA Interface in Lua
@@ -166,12 +155,9 @@ unsigned CCScript::ThreadFunction(void)
 	//	end
 	//
 	//	repeat
-	//		SMEMA_SetMachineReady(0);
-	//		while (SMEMA_GetBoardAvailable() == 0 and IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 0) do
 	//		end
 	//		SMEMA_SetMachineReady(1)
 	//		Proc_SetTimer(10,5000)
-	//		while (Proc_IsTimeOver(10) == 0 or IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 0) do
 	//		end
 	//		SMEMA_SetMachineReady(0)
 	//		if Proc_IsTimeOver(10) == 0 then
@@ -249,7 +235,6 @@ unsigned CCScript::ThreadFunction(void)
 		}
 		int ptop;
 		do{
-			//if(lua_pcall(m_L, 0, LUA_MULTRET, 0)){
 			ptop = lua_gettop(m_L);
 			if(lua_pcall(m_L, 0, 0, 0)){
 				MessageBox(AfxGetMainWnd()->GetSafeHwnd(),lua_tostring(m_L, -1),"Script syntax error",MB_OK + MB_ICONEXCLAMATION);
@@ -312,8 +297,6 @@ int CCScript::func_IO_GetInputStatus(lua_State *L)
 		int count = 0;
 		while(count++ < 10){	//10msec동안 센서신호 상태를 모니터링한다.
 			Sleep(1);
-			//if(gIO.GetInputPort(input_no)) OnCount++;
-			//else OffCount++;
 		}
 		lua_pushinteger(L, OnCount > OffCount ? 1 : 0);
 		return 1;
@@ -328,7 +311,6 @@ int CCScript::func_IO_GetOutputStatus(lua_State *L)
 {
 	if(lua_gettop(L) > 0){
 		int output_no = lua_tointeger(L, 1);
-		//lua_pushinteger(L, gIO.GetOutputPort(output_no) ? 1 : 0);
 		return 1;
 	}
 	return 0;
@@ -339,7 +321,6 @@ int CCScript::func_IO_SetOutput(lua_State *L)
 	if(lua_gettop(L) > 1){
 		int output_no = lua_tointeger(L, 1);
 		int value = lua_tointeger(L, 2);
-		//gIO.SetOutputPort(output_no,value ? true : false);
 	}
 	return 0;
 }
@@ -347,48 +328,41 @@ int CCScript::func_IO_SetOutput(lua_State *L)
 
 int CCScript::func_Proc_GetRunMode(lua_State *L)
 {
-	//lua_pushinteger(L, gProcess.m_bRunMode ? 1 : 0);
 	return 1;
 }
 
 int CCScript::func_Proc_SetRunMode(lua_State *L)
 {
 	if(lua_gettop(L) > 0){
-		//gProcess.SetRunMode(lua_tointeger(L, 1) ? true : false);
 	}
 	return 0;
 }
 
 int CCScript::func_Proc_GetRunType(lua_State *L)
 {
-	//lua_pushinteger(L, gProcDispenser.m_RunType);
 	return 1;
 }
 
 int CCScript::func_Proc_SetRunType(lua_State *L)
 {
 	if(lua_gettop(L) > 0){
-		//gProcDispenser.m_RunType = lua_tointeger(L, 1);
 	}
 	return 0;
 }
 
 int CCScript::func_Proc_SetRunAbort(lua_State *L)
 {
-	//gProcDispenser.m_bAbortRun = true;
 	return 0;
 }
 
 int CCScript::func_Proc_GetMessage(lua_State *L)
 {
-	//lua_pushinteger(L, gMessage.m_nMessageNo);
 	return 1;
 }
 
 int CCScript::func_Proc_SetMessage(lua_State *L)
 {
 	if(lua_gettop(L) > 0){
-		//gMessage.MessageNo(lua_tointeger(L, 1));
 	}
 	return 0;
 }

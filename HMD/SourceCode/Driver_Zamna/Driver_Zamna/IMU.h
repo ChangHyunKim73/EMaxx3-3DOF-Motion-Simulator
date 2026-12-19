@@ -168,7 +168,6 @@ public:
 	void GetEuler(float *data);
 	void GetVelocity(float *data);
 	void GetPosistion(float *data);
-	//void GetYawPitchRoll(float *data, float *gravity);
 	void GetAccelWorld(float *wdata);
 	void GetAccelLinear(float *ldata);
 	float HPF(float pre_hpf, float cur, float pre, float cof);

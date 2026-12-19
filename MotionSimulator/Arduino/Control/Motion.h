@@ -143,7 +143,6 @@ public:
   
   float preVal_filter[_MAX_AXES];
   float preVal_filter2[_MAX_AXES];
-  //unsigned long preVal_filter2[_MAX_AXES];
 
   float m_JogSpeed;
 

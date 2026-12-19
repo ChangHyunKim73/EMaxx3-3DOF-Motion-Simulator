@@ -17,10 +17,8 @@
 //		예:
 //
 //		extern "C" BOOL PASCAL EXPORT ExportedFunction()
-//		{
 //			AFX_MANAGE_STATE(AfxGetStaticModuleState());
 //			// 일반적인 함수 본문은 여기에 옵니다.
-//		}
 //
 //		이 매크로는 MFC로 호출하기 전에
 //		각 함수에 반드시 들어 있어야 합니다.
@@ -71,10 +69,6 @@ BOOL CDriver_ZamnaApp::InitInstance()
 
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
-	//CDebugThread*  gpDebugThread = new CDebugThread();
-	//gpDebugThread->CreateThread();
-	//gpDebugThread->ResumeThread();
-	//gpDebugThread = ::AfxBeginThread(RUNTIME_CLASS(CDebugThread));
 
 	/*
 	gpDlgDebug = new CDlgDebug;
@@ -96,10 +90,8 @@ BOOL CDriver_ZamnaApp::InitInstance()
 				DispatchMessage(&Msg);
 			}
 		}
-		//Sleep(0);
 	}
 	*/
-	//m_thread = AfxBeginThread(RunDialogThread, this, THREAD_PRIORITY_NORMAL);
 
 	return TRUE;
 }
@@ -108,9 +100,6 @@ BOOL CDriver_ZamnaApp::InitInstance()
 int CDriver_ZamnaApp::ExitInstance()
 {
 	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
-	//if (gpDlgDebug && gpDlgDebug->GetSafeHwnd() && gpDlgDebug->IsWindowVisible()) {
-		//gpDlgDebug->DestroyWindow();
-	//}
 	
 	return CWinApp::ExitInstance();
 }

@@ -42,7 +42,6 @@ bool CSyncSimulator::Connect(bool bHostMode , CString IPAddress, bool(*func)(voi
 	m_bHostMode = bHostMode;
 	m_UDPPort = 5555;
 	m_UDPIP = IPAddress;
-	//m_pParent = pParent;
 	m_pfnHookFunction = func;
 
 	if (m_bEnableSyncSimulator == false) return false;
@@ -73,13 +72,10 @@ void CSyncSimulator::OnSend(int nErrorCode)
 
 bool CSyncSimulator::Send(const void* lpBuf, int nBufLen)
 {
-	//if (m_bConnected == false || !m_bReadyToSend) return false;
 	if (m_bConnected == false) return false;
 	m_bReadyToSend = false;
 	int dwBytes;
-	//CAsyncSocket *paSocket = this;
 	// Specify destination here (IP number obscured - could use computer name instead)
-	//if ((dwBytes = CAsyncSocket::SendToEx((LPCWSTR)lpBuf, nBufLen, m_UDPPort, m_UDPIP)) == SOCKET_ERROR){
 	if ((dwBytes = SendToEx(lpBuf, nBufLen, m_UDPPort, m_UDPIP)) == SOCKET_ERROR) {
 		UINT uErr = GetLastError();
 		if (uErr != WSAEWOULDBLOCK)
@@ -101,7 +97,6 @@ void CSyncSimulator::OnReceive(int nErrorCode)
 
 	m_ReceiveLength = ReceiveFromEx(m_ReceiveBuffer, _RECEIVE_BUFFER_MAX, strSendersIp, uSendersPort);
 
-	//TRACE(_T("Received %d\n"), m_ReceiveLength);
 
 	switch (m_ReceiveLength)
 	{
@@ -117,7 +112,6 @@ void CSyncSimulator::OnReceive(int nErrorCode)
 		}
 		break;
 	default: // Normal case: Receive() returned the # of bytes received.
-		//m_ReceiveBuffer[m_ReceiveLength] = 0; //terminate the string (assuming a string for this example)
 		if (m_pfnHookFunction) {
 			if (m_pfnHookFunction(m_pParent, m_ReceiveBuffer, m_ReceiveLength)) {
 				//

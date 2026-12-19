@@ -78,7 +78,6 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 	while (IsStopped() == FALSE) {
 		//CAsyncSocket의 이벤트는 Thread내에서 처리가 되지 않고 메세지 기반의 Thread에서 가능한다.
 		// cbythead를 사용하고자 한다면 메세지 펌핑을 해야한다.
-		//DoEvents(1, 1);//메세지 펌핑
 		//socket message 처리
 		if (PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
 			TranslateMessage(&Msg);
@@ -229,7 +228,6 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 			switch (m_nGameStep) {
 			case 0:
 				if (m_TelemetryData.CurrentRenderFrame == 0) goto extfunc;// Game start
-				//m_MotionFilter.m_LowPassFilterRatio[0] = 0.2;//Roll이 경우에 따라 급격히 움직이는 구간이 있어 모두 표현을 하되 충격을 줄이기 위해 로패스 필터량을 높임
 				m_bGameStart = true;
 				m_bEffectOn = false;
 
@@ -266,15 +264,9 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_EnginRPM = 0;
 
 					//초기 시작시 쓰레기값이 들어와서 1보다 작은 값으로 필터링 함
-					//if(fabs(m_TelemetryData.GForceX < 1)) 
 					// 기존방식 (쇼미더VR)
-					//m_Geometry.m_Roll = m_TelemetryData.GForceX * 125; //m_MotionFilter.Do_LowPassFilter(0,m_TelemetryData.GForceX * 125);
-					//m_Geometry.m_Pitch = (m_TelemetryData.RotationX) * -_CONVERT_RAD_PITCH * m_ConvertSign + (1 - m_TelemetryData.GForceY) * 10;
 					
 					// 새로운방식
-					//m_MotionFilter.ConvertEulerAngle(m_TelemetryData.RotationW, m_TelemetryData.RotationX, m_TelemetryData.RotationY, m_TelemetryData.RotationZ, m_Geometry.m_Roll, m_Geometry.m_Pitch, m_Geometry.m_Yaw);
-					//m_Geometry.m_Roll *= (_CONVERT_RAD_ROLL_HALF / 2.0);
-					//m_Geometry.m_Pitch *= -_CONVERT_RAD_PITCH_HALF;
 
 					// ConvertEulerAngle함수는 정확히 각도를 구하지만 360회전할 때 문제가 발생되어 사용할 수 없음
 					m_Geometry.m_Roll = 0;
@@ -291,7 +283,6 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_Surge = (1 - m_TelemetryData.GForceY);
 					if(m_Geometry.m_Surge >= 0) m_Geometry.m_Surge *= 40;
 					if (m_Geometry.m_Surge < 0) m_Geometry.m_Surge *= 80;//가속에 대해 더 크게느끼도록
-					//m_Geometry.m_Yaw *= 10.0;
 					
 
 					m_PreviousPitchAngle = m_TelemetryData.RotationX;
@@ -448,7 +439,6 @@ bool CPluginNoLimits2::SetAttractionMode(bool bMode)
 bool CPluginNoLimits2::LoadPark(CString ParkName)
 {
 	if (m_bSendCommand) return false;
-	//CStringA sParkName(_T("/") + ParkName);
 	CStringA sParkName("intern:parks\\Forest Mountain Park\\Forest Mountain Park.nl2park");
 	sParkName.Replace("\\", "/");
 	int Index, Length = sParkName.GetLength();

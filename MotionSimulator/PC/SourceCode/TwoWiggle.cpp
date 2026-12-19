@@ -103,7 +103,6 @@ BOOL CTwoWiggleApp::InitInstance()
 	gMotion = &gMotion_Arduino;
 	gMotion->SetGame(gGame);
 
-	//gHistory.AddSystemEventLog(CMSHistory::EVENT_POWERON, _T("Program start"));
 
 	gGame->SetEventHandler(PluginEventHandler);
 	gGame->ConnectToGame();
@@ -114,12 +113,7 @@ BOOL CTwoWiggleApp::InitInstance()
 		while (gMotion->Open(gINI.m_MotionSimulator.CommPortNo, gINI.m_MotionSimulator.Baudrate) == false) {// 5, 250000);// CBR_115200);
 			if (MessageBox(NULL, _T("Retry connect to motion simulator?"), _T("Error"), MB_YESNO | MB_ICONEXCLAMATION) != IDYES) break;
 		}
-		//if (gMotion->Open(gINI.m_MotionSimulator.CommPortNo, gINI.m_MotionSimulator.Baudrate) == false) {
-			//int portlist[128], portcount = 0;
-			//int i1, i2, detectport;
-			//portcount = DetectComPorts(portlist, 128);
 
-		//}
 	}
 
 	CTwoWiggleDlg dlg;
@@ -161,7 +155,6 @@ BOOL CTwoWiggleApp::InitInstance()
 }
 
 
-
 int CTwoWiggleApp::ExitInstance()
 {
 	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
@@ -169,7 +162,6 @@ int CTwoWiggleApp::ExitInstance()
 		::ReleaseMutex(m_hMutexOneInstance);
 	timeEndPeriod(0);
 
-	//gHistory.AddSystemEventLog(CMSHistory::EVENT_POWEROFF, _T("Program end"));
 
 	return CWinApp::ExitInstance();
 }
@@ -187,12 +179,10 @@ int PluginEventHandler(CPluginGame *pGame, CPluginGame::_PLUG_MSG Message, LPARA
 	cFilter[5] = gINI.Do_DOFFilter(5, pGame->m_Geometry.m_Heave);
 	cFilter[6] = pGame->m_Geometry.m_TractionLoss;
 	cWind = gINI.Do_WindEffect(pGame->m_Geometry.m_Speed);
-	//if(gINI.m_MotionSyncInfo.bHostMode && gINI.m_MotionSyncInfo.bMotionSync) gSyncSimulator.SendMotionData(cRoll, cPitch, cHeave, cTraction);
 
 	switch (Message) {
 		case CPluginGame::PM_TELEMETRYDATA:
 		{
-			//if (gMotion->IsRunningMotion()) {
 				switch (gMotion->m_MotionBaseName) {
 					case CMotionBase::_MOTIONBASE_VMAXX3:
 					case CMotionBase::_MOTIONBASE_EMAXX3:
@@ -238,13 +228,10 @@ int PluginEventHandler(CPluginGame *pGame, CPluginGame::_PLUG_MSG Message, LPARA
 						((CArduinoMotionBase *)gMotion)->SetMotionPosition(cRoll,cPitch,cHeave,cWind);
 						break;
 				}
-			//}
 			if (pWnd) {
 				if(pWnd->GetSafeHwnd() && pWnd->IsWindowVisible()) pWnd->SendMessage(WM_TELEMETRYDATA, 0, Para1);
 			}
 			if (gpWndTelemetryLog) {
-				//cMotion = cRoll | (cPitch << 8) | (cHeave << 16) | (cTraction << 24);
-				//gpWndTelemetryLog->SendMessage(WM_TELEMETRYDATA, 0, cMotion);
 				gpWndTelemetryLog->SendMessage(WM_TELEMETRYDATA, 0, (LPARAM)cFilter);
 			}
 		}

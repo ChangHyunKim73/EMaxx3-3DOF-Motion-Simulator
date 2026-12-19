@@ -97,11 +97,7 @@ void CPluginForzaHorizon4::OnReceive(int nErrorCode)
 	u8 rcvBuffer[_RECEIVE_BUFFER_MAX];
 	int recvMsgSize;
 
-	//CString strSendersIp;
 
-	//UINT uSendersPort;
-
-	//recvMsgSize = ReceiveFromEx(rcvBuffer, _RECEIVE_BUFFER_MAX, strSendersIp, uSendersPort);
 	recvMsgSize = Receive(rcvBuffer, _RECEIVE_BUFFER_MAX);
 
 	switch (recvMsgSize)
@@ -190,7 +186,6 @@ void CPluginForzaHorizon4::OnReceive(int nErrorCode)
 					((m_TelemetryData->NormalizedSuspensionTravelFrontLeft + m_TelemetryData->NormalizedSuspensionTravelRearLeft
 						+ m_TelemetryData->NormalizedSuspensionTravelFrontRight + m_TelemetryData->NormalizedSuspensionTravelRearRight) / 4 - 0.5) * 250, 
 						m_TelemetryData->PositionY2, m_TelemetryData->Roll, m_TelemetryData->Pitch);
-						//m_TelemetryData->PositionX2, m_TelemetryData->PositionY2, m_TelemetryData->PositionZ2);
 				m_Geometry.m_Heave += (jumpvector / 2.0);//점프를 너무 높게하는 것이 많아 착률거리를 반으로 줄여 넓은 영역이 표현될 수 있도록
 				if (m_MotionFilter.m_bJumpEffect == true) {
 					m_Geometry.m_Roll += (m_MotionFilter.m_JumpCarPositionRollReference - m_TelemetryData->Roll) * _CONVERT_RAD_ROLL_HALF;

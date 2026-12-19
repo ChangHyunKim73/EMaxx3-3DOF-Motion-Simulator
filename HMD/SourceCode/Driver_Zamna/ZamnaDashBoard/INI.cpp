@@ -40,24 +40,18 @@ bool CINI::Load()
 	CString sSection,tmpbuf;
 	CString filename = m_strPath + _T("\\default.ini");
 
-	//if(Open(m_strPath + _T("\\default.ini"))){
 	if (Open(filename)) {//2019/06
 		while(!EOF_Data()){
 			sSection = GetSection();
 			if(sSection == _T("PRODUCT_INFO")){
 				m_Operator		= GetData_String();
 				m_DeviceName	= GetData_String();
-				//gDevice.Load(m_DeviceName);
 			}else if(sSection == _T("PASSWORD")){
 				m_strMasterPassword = GetData_String();
 				m_strEngineerPassword = GetData_String();
 				m_strMasterPassword.MakeUpper();
 				m_strEngineerPassword.MakeUpper();
 			}else if (sSection == _T("SCRIPT")) {
-				//gScript[0].SetScriptFile(GetData_String());
-				//gScript[1].SetScriptFile(GetData_String());
-				//gScript[2].SetScriptFile(GetData_String());
-				//gScript[3].SetScriptFile(GetData_String());
 			}else if(sSection == _T("VER")) m_Version = GetData_double();
 		}
 		Close();
@@ -80,9 +74,6 @@ bool CINI::Load()
 
 bool CINI::IsINIDataBroken()
 {
-	//if (m_Dispenser.IDLEPosition.X == 0 && m_Dispenser.IDLEPosition.Y == 0 && m_Dispenser.IDLEPosition.Z == 0 &&
-		//m_Dispenser.PurgePosition.X == 0 && m_Dispenser.PurgePosition.Y == 0 && m_Dispenser.PurgePosition.Z == 0 &&
-		//m_Dispenser.NeedleCleaningPosition.X == 0 && m_Dispenser.NeedleCleaningPosition.Y == 0 && m_Dispenser.NeedleCleaningPosition.Z == 0) return true;
 	return false;
 }
 
@@ -98,7 +89,6 @@ void CINI::Save()
 
 	CopyFile(filename, filename + _T(".bak"), FALSE);
 
-	//if(Open(m_strPath + _T("\\default.ini"),true)){
 	if (Open(filename, true)) {//2019/06
 		WriteData(_T("//"));
 		WriteData(_T("// Zamna HMD MAEULSOFT Inc."));
@@ -150,7 +140,6 @@ int CINI::GetUserLevel()
 			gMsgBox.MsgBox(_T("User Level"),gLang.GetString(1127));//"Password not matched");
 			return -1;
 		}
-		//gMsgBox.MsgBox("User Level"),strPassword + " Level changed");
 		((CDisCraftDlg *)AfxGetApp()->m_pMainWnd)->m_lblLevel.SetText(gLang.GetString(1045)+ " : " + strPassword);
 	}else
 		return -1;
@@ -199,7 +188,6 @@ void CINI::SetUserLevel(int Level)
 	}
 	int pLevel = m_nCurrentPasswordLevel;
 	m_nCurrentPasswordLevel = Level;
-	//gMsgBox.MsgBox("User Level"),strPassword + " Level changed");
 	((CDisCraftDlg *)AfxGetApp()->m_pMainWnd)->m_lblLevel.SetText(gLang.GetString(1045)+ " : " + strPassword);
 
 	CString tmpstr,strPrevLevel,strNewLevel;

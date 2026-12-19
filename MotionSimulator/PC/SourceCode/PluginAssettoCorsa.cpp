@@ -150,7 +150,6 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 							m_Geometry.m_Sway = (m_TelemetryData->accG[0] * 22.5) + m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData->accG[0] * 20);
 						}
 						/*else if (fabs(m_TelemetryData->accG[0]) <= 0.5){
-							//m_Geometry.m_Sway = (m_TelemetryData->accG[0] * 60.0) + m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData->accG[0] * 20);
 							if (m_TelemetryData->accG[0] >= 0)
 								m_Geometry.m_Sway = (3.0 + (m_TelemetryData->accG[0] - 0.2) * 57) + m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData->accG[0] * 20);
 							else
@@ -168,22 +167,13 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 						m_Geometry.m_SuspensionPitch = m_MotionFilter.Do_HighPassFilter(_DOF_SURGE, m_Geometry.m_SuspensionPitch * 15000.0) * 0.4;
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->accG[2] * 20);
 
-						//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_WashOutFilter(_DOF_SURGE, m_TelemetryData->accG[2] * -90);//m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -90)); 
-						//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -90));
 
-						//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_MotionFilter.Do_WashOutFilter(_DOF_SURGE, m_TelemetryData->accG[2] * -40));
-						//if(m_Geometry.m_Speed < 60)
-							//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40)) * (m_Geometry.m_Speed / 100.0 + 0.4);
-						//else
-							//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40));
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40));
 						
 						// 경사 또는 비탈길의 느낌처리   - (m_TelemetryData->pitch * 300)
 						m_Geometry.m_Roll = -(m_TelemetryData->roll * _CONVERT_RAD_ROLL);//_CONVERT_RAD_ROLL_HALF  2020/03/13
 						m_Geometry.m_Pitch = -(m_TelemetryData->pitch * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
-						//if (m_Geometry.m_Speed < 60) m_Geometry.m_Pitch += (m_Geometry.m_SuspensionPitch * (m_Geometry.m_Speed / 60.0));
-						//else m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
 						m_Geometry.m_Yaw = m_TelemetryData->velocity[1] * 20;
 
 						/*
@@ -196,7 +186,6 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 							+ m_TelemetryData->suspensionTravel[1] + m_TelemetryData->suspensionTravel[3]) / 4.0) * -10.0 + //10.0
 							m_TelemetryData->accG[1] * 50 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->accG[1] * 20);
 
-						//m_Geometry.m_Heave += (m_TelemetryData->accG[2] * 90 * 0.2);//브레이킹 시 아래로 다운되는 느낌을 주기위해
 
 						// tacking loss 처리
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
@@ -233,7 +222,6 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 					}
 					break;
 				case 1:
-					//TRACE(_T("\n%d "), m_StaticInfoData->numberOfSessions);	
 					if (abs(m_TelemetryData->rpms - WatchdogValue) > 10) {
 						DoEvent(this, PM_GAMESTART, NULL, NULL);
 						gMotion->MoveIdle();
@@ -310,7 +298,6 @@ double CPluginAssettoCorsa::Do_CollisionFilter(int DOF, double Value)
 	if (sumDelta[DOF] > 128) sumDelta[DOF] = 128;
 	else if (sumDelta[DOF] < -128) sumDelta[DOF] = -128;
 
-	//TRACE(_T("%0.3f\n"), sumDelta);
 
 	prevValue[DOF] = Value;
 

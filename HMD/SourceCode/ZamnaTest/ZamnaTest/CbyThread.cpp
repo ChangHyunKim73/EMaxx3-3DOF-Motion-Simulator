@@ -63,7 +63,6 @@ unsigned __stdcall CbyThread::ThreadStarter (void* PtrToInstance)
 {
 	CbyThread *pInstance = reinterpret_cast<CbyThread*>(PtrToInstance);
 	unsigned iRetCode = pInstance->ThreadFunction();
-	//::CloseHandle (pInstance->m_hThread);
 	pInstance->Stop ();
 
 	_endthreadex(iRetCode);

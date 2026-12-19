@@ -13,7 +13,6 @@ typedef HRESULT(__stdcall *t_SimConnect_Open)(HANDLE * phSimConnect, LPCSTR szNa
 typedef HRESULT(__stdcall *t_SimConnect_Close)(HANDLE hSimConnect);
 typedef HRESULT(__stdcall *t_SimConnect_SubscribeToSystemEvent)(HANDLE hSimConnect, SIMCONNECT_CLIENT_EVENT_ID EventID, const char * SystemEventName);
 typedef HRESULT(__stdcall *t_SimConnect_CallDispatch)(HANDLE hSimConnect, DispatchProc pfcnDispatch, void * pContext);
-//typedef HRESULT(__stdcall *t_SimConnect_AddToDataDefinition)(HANDLE hSimConnect, SIMCONNECT_DATA_DEFINITION_ID DefineID, const char * DatumName, const char * UnitsName, SIMCONNECT_DATATYPE DatumType = SIMCONNECT_DATATYPE_FLOAT64, float fEpsilon = 0, DWORD DatumID = SIMCONNECT_UNUSED);
 typedef HRESULT(__stdcall *t_SimConnect_AddToDataDefinition)(HANDLE hSimConnect, SIMCONNECT_DATA_DEFINITION_ID DefineID, const char * DatumName, const char * UnitsName, SIMCONNECT_DATATYPE DatumType, float fEpsilon, DWORD DatumID);
 typedef HRESULT(__stdcall *t_SimConnect_RequestDataOnSimObjectType)(HANDLE hSimConnect, SIMCONNECT_DATA_REQUEST_ID RequestID, SIMCONNECT_DATA_DEFINITION_ID DefineID, DWORD dwRadiusMeters, SIMCONNECT_SIMOBJECT_TYPE type);
 typedef HRESULT(__stdcall *t_SimConnect_GetNextDispatch)(HANDLE hSimConnect, SIMCONNECT_RECV ** ppData, DWORD * pcbData);

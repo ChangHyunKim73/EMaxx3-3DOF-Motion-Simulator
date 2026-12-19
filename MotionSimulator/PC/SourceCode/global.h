@@ -46,15 +46,11 @@
 
 extern CTwoWiggleApp				theApp;
 extern CMSMsgBoxDialog				gMsgBox;
-//extern CLanguage					gLang;
 extern CINI							gINI;
-//extern CDeviceData				gDevice;
-//extern CMSHistory					gHistory;
 extern CSyncSimulator				gSyncSimulator;
 extern CCScript						gScript[];
 extern CPluginGame					*gGame;
 extern CPluginProjectCars			gGame_ProjectCars;
-//extern CPluginProjectCars_SharedMemory			gGame_ProjectCars;
 extern CPluginDirtRally				gGame_DirtRally;
 extern CPluginAssettoCorsa			gGame_AssettoCorsa;
 extern CPluginNoLimits2				gGame_NoLimits2;
@@ -62,7 +58,6 @@ extern CPluginGridAutoSport			gGame_GridAutoSport;
 extern CPluginIRacing				gGame_IRacing;
 extern CPluginFSX					gGame_FSX;
 extern CPluginDirt2					gGame_Dirt2;
-//extern CPluginProjectCars2			gGame_ProjectCars2;
 extern CPluginProjectCars2_SharedMemory			gGame_ProjectCars2;
 extern CPluginrFactor2				gGame_rFactor2;
 extern CPluginGTA5					gGame_GTA5;

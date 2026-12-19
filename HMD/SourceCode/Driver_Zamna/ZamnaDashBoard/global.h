@@ -21,11 +21,7 @@
 
 extern CZamnaDashBoardApp			theApp;
 extern CMSMsgBoxDialog				gMsgBox;
-//extern CLanguage					gLang;
 extern CINI							gINI;
-//extern CDeviceData					gDevice;
-//extern CMSHistory					gHistory;
-//extern CCScript						gScript[];
 extern CDriver_Zamna				gDriver_Zamna;
 
 extern HWND							ghWnd_DoEvents;

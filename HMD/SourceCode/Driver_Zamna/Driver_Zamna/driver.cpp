@@ -295,20 +295,16 @@ public:
 				if (GetHMDData != NULL && GetHMDData(&MyHMD) == ZAMNA_SUCCESS) {
 					HMDConnected = true;
 #ifdef _WIN64
-					//MessageBox(NULL,_T("HMD Connected ok!! (x64--)"),_T("ZAMNA"),MB_OK);
 #else
-					//MessageBox(NULL, _T("HMD Connected ok!! (x86)"), _T("ZAMNA"), MB_OK);
 #endif
 				}
 				else {
-					//MessageBox(NULL, _T("HMD Connecting error!!"), _T("ZAMNA"), MB_OK);
 				}
 
 				if (GetControllersData != NULL && SetControllerData != NULL && GetControllersData(&MyCtrl, &MyCtrl2) == ZAMNA_SUCCESS)
 					ctrlsConnected = true;
 
 				if (SetCentering == NULL) {
-					//MessageBox(NULL, _T("HMD centering error!!"), _T("ZAMNA"), MB_OK);
 					HMDConnected = false;
 					ctrlsConnected = false;
 				}
@@ -328,7 +324,6 @@ public:
 
 	virtual EVRInitError Activate(vr::TrackedDeviceIndex_t unObjectId)
 	{
-		//MessageBox(NULL, _T("HMD Activate..."), _T("ZAMNA"), MB_OK);
 		HMDIndex_t = unObjectId;
 		m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(HMDIndex_t);
 
@@ -386,7 +381,6 @@ public:
 			vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_NamedIconPathDeviceAlertLow_String, "{zamna}/icons/headset_zamna_status_ready_low.png");
 		}
 
-		//SetPriorityClass(GetCurrentProcess(), HIGH_PRIORITY_CLASS);
 
 		timeBeginPeriod(1);
 		gHMDInterface.Start();
@@ -412,7 +406,6 @@ public:
 
 	void *GetComponent(const char *pchComponentNameAndVersion)
 	{
-		//MessageBoxA(NULL, "GetComponent", "ZAMNA", MB_OK);
 		if (!_stricmp(pchComponentNameAndVersion, vr::IVRDisplayComponent_Version))
 		{
 			return (vr::IVRDisplayComponent*)this;
@@ -553,18 +546,12 @@ public:
 			pose.qRotation.y = cos(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5) + sin(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5);
 			pose.qRotation.z = sin(DegToRad(MyHMD.Yaw) * 0.5) * cos(DegToRad(MyHMD.Roll) * 0.5) * cos(DegToRad(MyHMD.Pitch) * 0.5) - cos(DegToRad(MyHMD.Yaw) * 0.5) * sin(DegToRad(MyHMD.Roll) * 0.5) * sin(DegToRad(MyHMD.Pitch) * 0.5);
 			*/
-			//double data[3];
-			//gHMDInterface.m_IMUDevice.GetPosistion(data);
 			MyHMD.X = 0.0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[2];
 			MyHMD.Y = 0;; //gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[1];
 			MyHMD.Z = 0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[0];
-			//gHMDInterface.m_IMUDevice.GetEuler(data);
 			//[0]:좌우 [1]:갸유뚱, [2]:위아래
 			//OpenVR 좌표방향 X축:좌우 , Y축:위아래 , Z:앞뒤
 			//                X축이 좌우르므로 Pitch, Y축이 위아래이므로 Yaw, Z축이 앞뒤이므로 Roll
-			//MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[1] - gHMDInterface.m_IMUDevice.m_Roll_Base;// roll
-			//MyHMD.Pitch = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[0] - gHMDInterface.m_IMUDevice.m_Yaw_Base;//yaw
-			//MyHMD.Roll = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[2] - gHMDInterface.m_IMUDevice.m_Pitch_Base;//pitch
 
 
 			MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_Roll;// -gHMDInterface.m_IMUDevice.m_Roll_Ref;// roll
@@ -578,7 +565,6 @@ public:
 			else if (yaw <  -180.0f) yaw += 360.0f;
 			MyHMD.Pitch = yaw * 3.141592 / 180.0;
 			*/
-			//MyHMD.Yaw += (MyHMD.Yaw * fabs(MyHMD.Pitch) / (90.0 * 3.141592 / 180.0) * 2.0);
 
 
 #define _Roll	MyHMD.Roll
@@ -678,7 +664,6 @@ public:
 		CZamnaDeviceDriver *pProc = (CZamnaDeviceDriver *)lparam;
 		while (pProc->m_bRunThread) {
 			if (::PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
-				//MessageBox(NULL, _T("AA"), _T("DD"), MB_OK);
 				if (gpDlgDebug && Msg.hwnd == gpDlgDebug->m_hWnd || gpDlgDebug->m_hWnd == ::GetParent(Msg.hwnd)) {
 					::TranslateMessage(&Msg);
 					::DispatchMessage(&Msg);
@@ -718,23 +703,19 @@ public:
 
 	virtual EVRInitError Activate(vr::TrackedDeviceIndex_t unObjectId)
 	{
-		//MessageBox(NULL, _T("Controller Activate..."), _T("ZAMNA"), MB_OK);
 		switch (ControllerIndex)
 		{
 		case 1:
 			Ctrl1Index_t = unObjectId;
-			//Ctrl1Index_t = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl1Index_t);
 			m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl1Index_t);
 			break;
 		case 2:
 			Ctrl2Index_t = unObjectId;
-			//Ctrl2Index_t = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl2Index_t);
 			m_ulPropertyContainer = vr::VRProperties()->TrackedDeviceToPropertyContainer(Ctrl2Index_t);
 			break;
 		}
 
 		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ControllerType_String, "vive_controller");
-		//vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_LegacyInputProfile_String, "vive_controller");
 
 		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ModelNumber_String, "ViveMV");
 		vr::VRProperties()->SetStringProperty(m_ulPropertyContainer, vr::Prop_ManufacturerName_String, "HTC");
@@ -757,13 +738,10 @@ public:
 		vr::VRProperties()->SetUint64Property(m_ulPropertyContainer, vr::Prop_SupportedButtons_Uint64, supportedButtons);
 
 		// return a constant that's not 0 (invalid) or 1 (reserved for Oculus)
-		//vr::VRProperties()->SetUint64Property( m_ulPropertyContainer, Prop_CurrentUniverseId_Uint64, 2 );
 
 		// avoid "not fullscreen" warnings from vrmonitor
-		//vr::VRProperties()->SetBoolProperty( m_ulPropertyContainer, Prop_IsOnDesktop_Bool, false );
 
 		// our zamna device isn't actually tracked, so set this property to avoid having the icon blink in the status window
-		//vr::VRProperties()->SetBoolProperty( m_ulPropertyContainer, Prop_NeverTracked_Bool, false );
 
 		// even though we won't ever track we want to pretend to be the right hand so binding will work as expected
 
@@ -849,9 +827,7 @@ public:
 	virtual DriverPose_t GetPose()
 	{
 		DriverPose_t pose = { 0 };
-		//pose.poseIsValid = false;
 		pose.poseIsValid = true;
-		//pose.result = TrackingResult_Calibrating_OutOfRange;
 		pose.result = TrackingResult_Running_OK;
 		pose.deviceIsConnected = true;
 
@@ -936,9 +912,6 @@ public:
 		//Centring
 		if ((MyCtrl.Buttons & SYS_BTN) && (MyCtrl.Buttons & GRIP_BTN) && (MyCtrl2.Buttons & SYS_BTN) && (MyCtrl2.Buttons & GRIP_BTN))
 		{
-			//SetCentering(0);// Centering을 처리한다.
-			//SetCentering(1);
-			//SetCentering(2);
 		}
 
 		if (ControllerIndex == 1) {
@@ -970,7 +943,6 @@ public:
 		{
 			if (vrEvent.data.hapticVibration.componentHandle == m_compHaptic)
 			{
-				//SetControllerData(ControllerIndex, 100);  // Controller에 데이터를 보낸다.
 				// This is where you would send a signal to your hardware to trigger actual haptic feedback
 			}
 		}
@@ -997,14 +969,9 @@ private:
 	vr::TrackedDeviceIndex_t Ctrl2Index_t;
 	vr::PropertyContainerHandle_t m_ulPropertyContainer;
 
-	//vr::VRInputComponentHandle_t m_compA;
-	//vr::VRInputComponentHandle_t m_compB;
-	//vr::VRInputComponentHandle_t m_compC;
 	vr::VRInputComponentHandle_t m_compHaptic;
 
 	vr::VRInputComponentHandle_t HButtons[5], HAnalog[3];
-	//std::string m_sSerialNumber;
-	//std::string m_sModelNumber;
 };
 
 //-----------------------------------------------------------------------------
@@ -1055,10 +1022,8 @@ EVRInitError CServerDriver_Zamna::Init(vr::IVRDriverContext *pDriverContext)
 void CServerDriver_Zamna::Cleanup()
 {
 	CleanupDriverLog();
-	//if (HMDConnected) {
 	delete m_pNullHmdLatest;
 	m_pNullHmdLatest = NULL;
-	//}
 
 	if (ctrlsConnected) {
 		delete m_pController;
@@ -1080,7 +1045,6 @@ void CServerDriver_Zamna::RunFrame()
 		m_pNullHmdLatest->RunFrame();
 	}
 	if (ctrlsConnected) {
-		//GetControllersData(&MyCtrl, &MyCtrl2);  //Controller의 위치상태를 가져온다.
 		MyCtrl.Buttons = 0;
 		MyCtrl.Trigger = MyCtrl.AxisX = MyCtrl.AxisY = MyCtrl.Pitch = MyCtrl.Roll = MyCtrl.X = MyCtrl.Y = MyCtrl.Z = MyCtrl.Yaw = 0;
 		MyCtrl2.Buttons = 0;
@@ -1174,9 +1138,6 @@ HMD_DLL_EXPORT void GetIMU_9DOFData(double *pData)
 
 HMD_DLL_EXPORT void GetIMU_RollPitchYaw(double *pData)
 {
-	//pData[0] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[0];//yaw
-	//pData[1] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[1];//pitch
-	//pData[2] = gHMDInterface.m_IMUDevice.m_imu_cntx.eulerAngle[2];//roll
 	pData[0] = gHMDInterface.m_SensorData[9];
 	pData[1] = gHMDInterface.m_SensorData[10];
 	pData[2] = gHMDInterface.m_SensorData[11];
@@ -1204,7 +1165,6 @@ HMD_DLL_EXPORT int DoInterface(int Command,INT16 *para1_16, INT16 *para2_16, dou
 		ret = gHMDInterface.QuerySensorData();
 		break;
 	case 0x11:// HMD Centering
-		//ret = gHMDInterface.DoCentering();
 		break;
 	case 0x12:// Calibration
 		ret = gHMDInterface.RunCalibration();

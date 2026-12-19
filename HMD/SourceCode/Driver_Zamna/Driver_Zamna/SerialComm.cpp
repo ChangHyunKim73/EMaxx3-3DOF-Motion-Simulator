@@ -31,7 +31,6 @@ CSerialComm::CSerialComm()
 	m_nParityBit = _PARITY_NONE;	// 0-4=no,odd,even,mark,spa
 	m_bPortOpen = false;
 	m_bRePortOpen = false;
-	//m_hLogWnd = NULL;
 	m_pCommBuffer	= &CommBuffer[0];
 	m_pCommIndex	= &CommIndex;
 	m_pCommLength	= &CommLength;
@@ -53,9 +52,6 @@ void CSerialComm::SetCommPort(DWORD Baudrate, DWORD Timeout)
 	GetCommState(m_hComm,&LdpDcb);
 	LdpDcb.BaudRate = Baudrate;
 	LdpDcb.fDtrControl = DTR_CONTROL_DISABLE;
-	//LdpDcb.fDtrControl = DTR_CONTROL_ENABLE;
-	//LdpDcb.fRtsControl = RTS_CONTROL_ENABLE;
-	//LdpDcb.fRtsControl = RTS_CONTROL_DISABLE;
 	LdpDcb.Parity = m_nParityBit;
 	LdpDcb.StopBits = m_nStopBit;
 	LdpDcb.ByteSize = m_nDataBit;
@@ -124,7 +120,6 @@ int CSerialComm::PortOpen(int port, int brate)
 		return 0;
 	} 
 	SetCommPort(brate,1);//time out을 반드시 1이상으로 해야함.
-	//SetCommMask(m_hComm,EV_RXCHAR);
 	SetupComm(m_hComm, COMM_BUFFER_LENGTH, COMM_BUFFER_LENGTH);
 	PurgeComm(m_hComm,PURGE_TXABORT|PURGE_TXCLEAR|PURGE_RXABORT|PURGE_RXCLEAR);
 	ClearBuffer();
@@ -189,12 +184,10 @@ void CSerialComm::SendString(CString refString,...)
 	if(m_hLogWnd != NULL){
 		CString tmpstring;
 		tmpstring.Format(_T("%s> Send:%s"),m_strLogDeviceName,CString(refStringA));
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA, 0, (LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		COPYDATASTRUCT cds;
 		cds.dwData = 0x1000;
 		cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);
 		cds.lpData = (PVOID)(LPWSTR)(LPCWSTR)tmpstring;
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA, 0, (LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		SendMessage(m_hLogWnd, WM_COPYDATA, 0, (LPARAM)&cds);
 	}
 }
@@ -212,11 +205,7 @@ void CSerialComm::SendFrame(unsigned char *pFrameData,int FrameLength, bool bSen
 		ClearBuffer();
 	}
 	else {
-		//CString buff;
-		//buff.Format(_T("%d- %02X %02X %02X %02X %02X"), FrameLength, pFrameData[0], pFrameData[1], pFrameData[2], pFrameData[3], pFrameData[4]);
-		//MessageBox(NULL, buff, _T("VR"), MB_OK);
 		WriteData((char *)pFrameData, FrameLength);
-		//TRACE(_T("Send Frame\n"));
 	}
 	if(m_hLogWnd != NULL){
 		CString tmpstring,tmp;
@@ -227,7 +216,6 @@ void CSerialComm::SendFrame(unsigned char *pFrameData,int FrameLength, bool bSen
 		}
 		tmp.Format(_T("%02X"),pFrameData[Index]);
 		tmpstring += tmp;
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA, 0, (LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		COPYDATASTRUCT cds;
 		cds.dwData = 0x1000;
 		cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);
@@ -311,7 +299,6 @@ void CSerialComm::GetString(CString &refString , unsigned char eoc)
 	if((CommLength - CommIndex) > 0){
 		char buff[COMM_BUFFER_LENGTH],*tbuff;
 		tbuff = &buff[0];
-//		if(buff != NULL){
 			while(CommIndex < CommLength){
 				*tbuff = CommBuffer[CommIndex];
 				if(CommBuffer[CommIndex++] == eoc){
@@ -322,13 +309,11 @@ void CSerialComm::GetString(CString &refString , unsigned char eoc)
 			}
 			//CommIndex++;
 			refString = buff;
-//		}
 	}else
 		refString = _T("");
 	if(m_hLogWnd != NULL){
 		CString tmpstring;
 		tmpstring.Format(_T("%s> Receive:%s"),m_strLogDeviceName,refString);
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA,0,(LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		COPYDATASTRUCT cds;
 		cds.dwData = 0x1000;
 		cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);
@@ -347,7 +332,6 @@ void CSerialComm::GetString(CString &refString , char *eoc)
 		int sidx = 0;
 		
 		tbuff = &buff[0];
-		//		if(buff != NULL){
 		while(CommIndex < CommLength){
 			*tbuff = CommBuffer[CommIndex];
 			tbuff++;
@@ -363,7 +347,6 @@ void CSerialComm::GetString(CString &refString , char *eoc)
 					if(m_hLogWnd != NULL){
 						CString tmpstring;
 						tmpstring.Format(_T("%s> Receive:%s"),m_strLogDeviceName,refString);
-						//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA,0,(LPARAM)(LPWSTR)(LPCWSTR)tmpstring);			
 						cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);
 						cds.lpData = (PVOID)(LPWSTR)(LPCWSTR)tmpstring;
 						SendMessage(m_hLogWnd, WM_COPYDATA, 0, (LPARAM)&cds);
@@ -376,13 +359,11 @@ void CSerialComm::GetString(CString &refString , char *eoc)
 		//CommIndex++;
 		*tbuff = 0;
 		refString = buff;
-		//		}
 	}else
 		refString = _T("");
 	if(m_hLogWnd != NULL){
 		CString tmpstring;
 		tmpstring.Format(_T("%s> Receive:%s"),m_strLogDeviceName,refString);
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA,0,(LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);
 		cds.lpData = (PVOID)(LPWSTR)(LPCWSTR)tmpstring;
 		SendMessage(m_hLogWnd, WM_COPYDATA, 0, (LPARAM)&cds);
@@ -412,7 +393,6 @@ bool CSerialComm::GetFrame(unsigned char *pFrameData,int FrameLength)
 		}
 		tmp.Format(_T("%02X"),pFrameData[Index]);
 		tmpstring += tmp;
-		//SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA,0,(LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 		COPYDATASTRUCT cds;
 		cds.dwData = 0x1000;
 		cds.cbData = tmpstring.GetLength() * sizeof(TCHAR);

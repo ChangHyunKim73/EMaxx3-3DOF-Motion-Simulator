@@ -40,13 +40,10 @@ void CUDPSendSocket::OnSend(int nErrorCode)
 
 bool CUDPSendSocket::Send(const void* lpBuf, int nBufLen)
 {
-	//if (m_bConnected == false || !m_bReadyToSend) return false;
 	if (m_bConnected == false) return false;
 	m_bReadyToSend = false;
 	int dwBytes;
-	//CAsyncSocket *paSocket = this;
 	// Specify destination here (IP number obscured - could use computer name instead)
-	//if ((dwBytes = CAsyncSocket::SendToEx((LPCWSTR)lpBuf, nBufLen, m_UDPPort, m_UDPIP)) == SOCKET_ERROR){
 	if ((dwBytes = SendToEx(lpBuf, nBufLen, m_UDPPort, m_UDPIP)) == SOCKET_ERROR) {
 		UINT uErr = GetLastError();
 		if (uErr != WSAEWOULDBLOCK)

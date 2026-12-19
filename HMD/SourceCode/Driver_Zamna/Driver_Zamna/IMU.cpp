@@ -107,7 +107,6 @@ int CIMU::matInverse3x3(float a[3][3], float invA[3][3])
 		- a[0][0] * a[2][1] * a[1][2] - a[2][0] * a[1][1] * a[0][2] - a[1][0] * a[0][1] * a[2][2];
 
 	if (det == 0) {
-		//DPRINT("det is zero. inverse failed\n");
 		return 0;
 	}
 	det = 1 / det;
@@ -145,14 +144,11 @@ void CIMU::matPrint3x3(char *str, float in[3][3])
 {
 	int i, j;
 
-	//DPRINT("%s\n", str);
 	for (i = 0; i < 3; i++)
 	{
 		for (j = 0; j < 3; j++)
 		{
-			//DPRINT("%.3f ", in[i][j]);
 		}
-		//DPRINT("\n");
 	}
 }
 
@@ -189,7 +185,6 @@ float CIMU::getCalValue(int type, float x)
 void CIMU::setCalValue(int type, float *x, float *y, int n)
 {
 	curveFitting(x, y, n, &m_cal_info.a[type], &m_cal_info.b[type]);
-	//DPRINT("cal type%d, a=%f, b=%f\n", type, m_cal_info.a[type], m_cal_info.b[type]);
 }
 
 /*
@@ -212,13 +207,11 @@ void CIMU::setCrossTalk(float in[3][3], float out[3][3])
 
 	if (!matInverse3x3(out, invOut))
 	{
-		//DPRINT("Cannot create inverse matrix !\n");
 		return;
 	}
 
 	matMultiply3x3(in, invOut, m_cal_info.ct);
 
-	//matPrint3x3("Cross Talk Matrix", m_cal_info.ct);
 }
 
 void CIMU::getCrossTalkedValue(float *in, float *out)
@@ -378,9 +371,6 @@ void CIMU::GetEuler(float *data)
 	m_Yaw = data[0] = atan2(2.0f * (q1*q2 + q0*q3), q0*q0 + q1*q1 - q2*q2 - q3*q3);// -(8.5 * 3.141592 / 180.0);    /* yaw */
 	m_Roll = data[1] = -asin(2.0f * (q1*q3 - q0*q2));                             /* pitch */
 	m_Pitch = data[2] = atan2(2.0f * (q2*q3 + q0*q1), q0*q0 - q1*q1 - q2*q2 + q3*q3);// -(90.0 * 3.141592 / 180.0);    /* roll */
-	//m_Roll = data[2] = atan2f(q0*q1 + q2*q3, 0.5f - q1*q1 - q2*q2);
-	//m_Pitch = data[1] = asinf(-2.0f * (q1*q3 - q0*q2));
-	//m_Yaw = data[0] = atan2f(q1*q2 + q0*q3, 0.5f - q2*q2 - q3*q3);
 #endif
 }
 
@@ -507,13 +497,10 @@ float CIMU::DoLPF(UINT8 idx, float val)
 		preVal[idx] = curVal;
 		return val;
 	}
-	//curVal = (preVal[idx] * (8 - 1) + curVal * 1) / 8;
 	curVal = preVal[idx] * (1.0 - 0.9) + curVal * 0.9;
 	preVal[idx] = curVal;
 	return curVal;
 
-	//m_prevValue_LowPass[DOF] = m_prevValue_LowPass[DOF] * (1.0 - m_LowPassFilterRatio[DOF]) + Value * m_LowPassFilterRatio[DOF];
-	//return m_prevValue_LowPass[DOF] * (m_LowPassFilterScale[DOF] / 100.0);
 }
 
 void CIMU::AccelHPF(void)
@@ -545,23 +532,9 @@ void CIMU::GetVelocityAndPositionInWorldCoord(float sampleTime)
 	float abs_accel;
 	UINT8 i;
 
-#if 0
-#define FA0    m_imu_cntx.accelWorld_hpf[0]
-#define FA1    m_imu_cntx.accelWorld_hpf[1]
-#define FA2    m_imu_cntx.accelWorld_hpf[2]   
-
-	for (i = 0; i < 3; i++)
-	{
-		//CIMU::DoLPF (i, m_imu_cntx.accelWorld[i]);
-		m_imu_cntx.accelWorld_hpf[i] = CIMU::HPF(m_imu_cntx.accelWorld_hpf[i], m_imu_cntx.accelWorld[i], m_imu_cntx.preAccelWorld[i], 0.995);
-		m_imu_cntx.preAccelWorld[i] = m_imu_cntx.accelWorld[i];
-	}
-
-#else
 #define FA0    m_imu_cntx.accelWorld[0]
 #define FA1    m_imu_cntx.accelWorld[1]
 #define FA2    m_imu_cntx.accelWorld[2]   
-#endif
 
 	abs_accel = (float)sqrt(FA0*FA0 + FA1*FA1 + FA2*FA2);
 
@@ -583,15 +556,9 @@ void CIMU::GetVelocityAndPositionInWorldCoord(float sampleTime)
 		m_imu_cntx.velWorld_hpf[i] = CIMU::HPF(m_imu_cntx.velWorld_hpf[i], m_imu_cntx.velWorld[i], m_imu_cntx.preVelWorld[i], 0.2f);
 	}
 
-#if 0
-#define FV0    m_imu_cntx.velWorld_hpf[0]
-#define FV1    m_imu_cntx.velWorld_hpf[1]
-#define FV2    m_imu_cntx.velWorld_hpf[2]   
-#else
 #define FV0    m_imu_cntx.velWorld[0]
 #define FV1    m_imu_cntx.velWorld[1]
 #define FV2    m_imu_cntx.velWorld[2]   
-#endif
 
 	m_imu_cntx.posWorld[0] += FV0 * sampleTime;
 	m_imu_cntx.posWorld[1] += FV1 * sampleTime;
@@ -664,9 +631,6 @@ void CIMU::UpdateGyroSensor9DOF(float *Gyro, float *Accel, float *Compass)
 	Accel[1] += 0.045;
 	Accel[2] -= (1.012 - 1.0);//중력 값 제거 1G=9.8mm/sec2
 
-	//Compass[0] = (Compass[0] - 296.879) * 1.034;
-	//Compass[1] = (Compass[1] + 340.361) * 0.892;
-	//Compass[2] = (Compass[2] + 173.179) * 1.097;
 
 	Compass[0] = (Compass[0] - 296.879) * 1.034;//pitch
 	Compass[1] = (Compass[1] + 300.361) * 0.892;
@@ -695,25 +659,13 @@ void CIMU::Update6DOF(float sampleTime)
 	float s0, s1, s2, s3;
 	float qDot1, qDot2, qDot3, qDot4;
 	float ax, ay, az, gx, gy, gz;
-	//float sampleTime = ((float)timerCnt) / TIMER_CNT_PER_SECf;
 
-#if 0
-	float temp[6];
-	getHistoryDataAndFilter(temp);
-	gx = temp[3];
-	gy = temp[4];
-	gz = temp[5];
-	ax = temp[0];
-	ay = temp[1];
-	az = temp[2];
-#else
 	gx = m_fdata[GYRO][0];
 	gy = m_fdata[GYRO][1];
 	gz = m_fdata[GYRO][2];
 	ax = m_fdata[ACCEL_S][0];
 	ay = m_fdata[ACCEL_S][1];
 	az = m_fdata[ACCEL_S][2];
-#endif
 
 	/* Rate of change of quaternion from gyroscope */
 	qDot1 = 0.5f * (-q1 * gx - q2 * gy - q3 * gz);
@@ -807,7 +759,6 @@ void CIMU::Update9DOF(float sampleTime)
 	float qDot1, qDot2, qDot3, qDot4;
 	float hx, hy;
 	float ax, ay, az, gx, gy, gz, mx, my, mz;
-	//float sampleTime = ((float)timerCnt) / TIMER_CNT_PER_SECf;
 
 	gx = m_fdata[GYRO][0];
 	gy = m_fdata[GYRO][1];
@@ -969,13 +920,6 @@ void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, floa
 	my = (my + 300.361) * 0.892;
 	mz = (mz + 173.179) * 1.097;
 
-	//Compass[0] = (Compass[0] - 296.879) * 1.034;
-	//Compass[1] = (Compass[1] + 340.361) * 0.892;
-	//Compass[2] = (Compass[2] + 173.179) * 1.097;
-
-	//Compass[0] = (Compass[0] - 296.879) * 1.034;//pitch
-	//Compass[1] = (Compass[1] + 300.361) * 0.892;
-	//Compass[2] = (Compass[2] + 173.179) * 1.097;//roll
 
 	gx = Deg2Rad(gx);
 	gy = Deg2Rad(gy);
@@ -1043,9 +987,6 @@ void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, floa
 	m_Roll = -asin(2.0f * (g[1] * g[3] - g[0] * g[2]));
 	m_Pitch = atan2(2.0f * (g[0] * g[1] + g[2] * g[3]), g[0] * g[0] - g[1] * g[1] - g[2] * g[2] + g[3] * g[3]);// -(90.0 * 3.141592 / 180.0);
 
-	//pitch *= 180.0f / PI;
-	//yaw   *= 180.0f / PI;
-	//roll  *= 180.0f / PI;
 	m_imu_cntx.eulerAngle[0] = m_Yaw;
 	m_imu_cntx.eulerAngle[1] = m_Pitch;
 	m_imu_cntx.eulerAngle[2] = m_Roll;
@@ -1065,7 +1006,6 @@ void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, floa
 	}
 #endif
 }
-
 
 
 #define Kp 2.0f * 5.0f

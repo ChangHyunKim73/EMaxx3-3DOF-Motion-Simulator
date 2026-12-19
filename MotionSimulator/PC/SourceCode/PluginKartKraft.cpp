@@ -97,7 +97,6 @@ void CPluginKartKraft::OnReceive(int nErrorCode)
 			const KartKraft::Frame * frame = KartKraft::GetFrame(rcvBuffer);
 			if (frame)
 			{
-				//m_TelemetryData.Time = frame->timestamp();
 
 				const KartKraft::Motion * motion = frame->motion();
 				const KartKraft::Dashboard * dash = frame->dash();
@@ -174,7 +173,6 @@ void CPluginKartKraft::OnReceive(int nErrorCode)
 				// 점프 중에는 노면에 닿아 있지 않으므로 진동처리를 하지 않는다.
 				if (m_MotionFilter.m_bJumpEffect == false && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 					double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.Speed);
-					//double speed = m_TelemetryData.Speed;
 					if (speed > 60) {
 						m_Geometry.m_Pitch += ((rand() % 50) - 25) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing / 10.0);
 					}

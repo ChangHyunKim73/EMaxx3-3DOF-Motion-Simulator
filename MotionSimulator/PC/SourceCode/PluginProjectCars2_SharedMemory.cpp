@@ -32,7 +32,6 @@ bool CPluginProjectCars2_SharedMemory::ConnectToGame()
 	m_hMapFile = OpenFileMapping(PAGE_READONLY, FALSE, szName);
 	if (!m_hMapFile)
 	{
-		//MessageBoxA(GetActiveWindow(), "CreateFileMapping failed (Telemetry)", "pCARS2", MB_OK);
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
 		return false;
@@ -81,8 +80,6 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						m_Geometry.m_Speed = m_TelemetryData.mSpeed;
 						m_Geometry.m_EnginRPM = m_TelemetryData.mRpm;
 
-						//m_Geometry.m_Sway = (m_TelemetryData.mLocalAcceleration[0] * 0.3) + //0.2  2020/03/13
-						//	m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData.mLocalAcceleration[0] * 0.2);//0.12
 
 						//2020/03/19
 						if (fabs(m_TelemetryData.mLocalAcceleration[0]) <= 160.0)//1.6, 22.5
@@ -96,13 +93,7 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 
 						m_Geometry.m_SuspensionPitch = m_MotionFilter.Do_HighPassFilter(_DOF_SURGE,
 							(((m_TelemetryData.mSuspensionTravel[0] + m_TelemetryData.mSuspensionTravel[1]) / 2.0) - ((m_TelemetryData.mSuspensionTravel[2] + m_TelemetryData.mSuspensionTravel[3]) / 2.0)) * 10000) * 0.5;
-						//double MainPitch = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.7);
-						//double MainPitch = m_MotionFilter.Do_WashOutFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.12);//EMAXX3
-						//double MainPitch = m_TelemetryData.mLocalAcceleration[2] * 0.7;
 
-						//double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.4);
-						//m_Geometry.m_Surge = m_TelemetryData.mLocalAcceleration[2] * 0.35 + + CollisionPitch;
-						//2020/03/13
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.2);
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.4);
 
@@ -147,7 +138,6 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 								gMotion->MoveHome();
 								gMotion->WaitResponse();
 								m_nGameStep = 10;
-								//TRACE(_T("\n HOME"));
 							}
 						}
 						else {
@@ -178,7 +168,6 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						gMotion->MoveHome();
 						gMotion->WaitResponse();
 						nStep++;
-						//TRACE(_T("\n HOME"));
 					}
 					break;
 				case 1:
@@ -187,7 +176,6 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						gMotion->MoveIdle();
 						gMotion->WaitResponse();
 						nStep = 0;
-						//TRACE(_T("\n IDLE"));
 					}
 					break;
 				}

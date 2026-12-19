@@ -51,7 +51,6 @@ END_MESSAGE_MAP()
 // CTwoWiggleDlg 대화 상자
 
 
-
 CTwoWiggleDlg::CTwoWiggleDlg(CWnd* pParent /*=NULL*/)
 	: CMSDialog(IDD_TWOWIGGLE_DIALOG, pParent)
 {
@@ -75,9 +74,6 @@ void CTwoWiggleDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_FRAME_TOP, m_FrameTop);
 	DDX_Control(pDX, IDC_FRAME_LEFT, m_FrameLeft);
 	DDX_Control(pDX, IDC_FRAME_BOTTOM, m_FrameBottom);
-	//  DDX_Control(pDX, IDC_LABEL_SPEED, m_lblSpeed);
-	//  DDX_Control(pDX, IDC_LABEL_RPM, m_lblRPM);
-	//  DDX_Control(pDX, IDC_LABEL_GEAR, m_lblGear);
 	DDX_Control(pDX, IDC_TAB_MAIN, m_TabMain);
 	DDX_Control(pDX, IDC_TAB_SETUP, m_TabSetup);
 	DDX_Control(pDX, IDC_TAB_TUNING, m_TabTuning);
@@ -111,25 +107,18 @@ bool CTwoWiggleDlg::SelectTabPage(int PageNo)
 			{
 			CPanelLOG *pdlg = new CPanelLOG;
 			SetPushPanel(pdlg, IDC_PANEL_LOG, _T("LOG"));
-			//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Setup Mode"));
 			}
 			break;
 		case 2://tuning
-			//if(gProcess.m_bRunMode == true) return false;
-			//gProcess.m_bRunEnable = false;
 			{
 				CPanelTuning *pdlg = new CPanelTuning;
 				SetPushPanel(pdlg, IDC_PANEL_TUNING, _T("Tuning"));
-				//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Tuning Mode"));
 			}
 			break;
 		case 3://setup
-			//if (gProcess.m_bRunMode == true) return false;
-			//gProcess.m_bRunEnable = false;
 			{
 				CPanelSetup *pdlg = new CPanelSetup;
 				SetPushPanel(pdlg, IDC_PANEL_SETUP, _T("Setup"));
-				//gHistory.AddSystemEventLog(CMSHistory::EVENT_OPERATION, _T("Entry Setup Mode"));
 			}
 			break;
 		}
@@ -237,7 +226,6 @@ void CTwoWiggleDlg::UpdateUserLevel(int nLevel)
 		tmpstr = _T("Operator");
 		break;
 	}
-	//m_lblLevel.SetText(gLang.GetString(1045)+ " : " + tmpstr);
 	m_lblLevel.SetText(_T("Level : ") + tmpstr);
 
 	CurrentPanel()->UpdatePanel();
@@ -254,7 +242,6 @@ BOOL CTwoWiggleDlg::OnInitDialog()
 
 	CMSDialog::OnInitDialog();
 
-	//m_bPaintWindow = false;
 
 	// 시스템 메뉴에 "정보..." 메뉴 항목을 추가합니다.
 
@@ -425,7 +412,6 @@ HCURSOR CTwoWiggleDlg::OnQueryDragIcon()
 }
 
 
-
 void CTwoWiggleDlg::OnTimer(UINT_PTR nIDEvent)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
@@ -462,7 +448,6 @@ void CTwoWiggleDlg::OnTimer(UINT_PTR nIDEvent)
 void CTwoWiggleDlg::OnClose()
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
-	//gINI.Save();
 	while (SetPopPanel() > 0);
 	gGame->Stop();
 
@@ -532,7 +517,6 @@ void CTwoWiggleDlg::OnLButtonUp(UINT nFlags, CPoint point)
 		pWnd->GetWindowRect(&rect);
 		ScreenToClient(&rect);
 		if (rect.PtInRect(point)) {
-			//if (gProcess.m_bRunMode == true) return;
 			int nLevel = gINI.GetUserLevel();
 			UpdateUserLevel(nLevel);
 		}

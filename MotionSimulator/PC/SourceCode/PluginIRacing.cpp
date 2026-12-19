@@ -70,7 +70,6 @@ unsigned int CPluginIRacing::ThreadFunction()
 					m_Geometry.m_Speed = m_TelemetryData.Speed;
 					m_Geometry.m_EnginRPM = m_TelemetryData.RPM;
 
-					//m_Geometry.m_Sway = m_MotionFilter.Do_LowPassFilter(_DOF_SWAY, m_TelemetryData.LatAccel * 4) + m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData.LatAccel * 2);
 					m_Geometry.m_Sway = m_MotionFilter.Do_LowPassFilter(_DOF_SWAY, m_TelemetryData.LatAccel * 4) + m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData.LatAccel * 2);
 
 					m_Geometry.m_SuspensionPitch = (((m_TelemetryData.LFshockDefl + m_TelemetryData.LRshockDefl) / 2.0) -
@@ -274,7 +273,6 @@ bool CPluginIRacing::UpdateTelemetry()
 			m_TempTelemetryData = new char[m_TelemetryDataLength];
 
 			result = irsdk_waitForDataReady(100, m_TempTelemetryData);
-			//if (result) UpdateTelemetryIndexInfo();
 		}
 		if (result) {
 			int Offset;

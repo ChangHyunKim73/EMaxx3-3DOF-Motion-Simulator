@@ -260,8 +260,6 @@ void CPageTuningGraph::OnTimer(UINT_PTR nIDEvent)
 				_TimerReset(m_PlayTimer);
 				if (m_MotionDataIndex < m_TimeStamp.GetSize() - 1) {
 					m_PlayWaitTime = (long)((double)(m_TimeStamp[m_MotionDataIndex + 1] - m_TimeStamp[m_MotionDataIndex]) * m_PlaySpeed);
-					//TRACE(_T("%d - %lu , %lu\n"), m_MotionDataIndex, m_TimeStamp[m_MotionDataIndex + 1], m_TimeStamp[m_MotionDataIndex]);
-					//ASSERT(m_PlayWaitTime > 10);
 					m_lblSamplingTime.SetText(_T("%lu msec"), m_PlayWaitTime);
 				}
 				if (m_MotionDataIndex < m_TimeStamp.GetSize()) {
@@ -299,13 +297,9 @@ void CPageTuningGraph::OnTimer(UINT_PTR nIDEvent)
 							m_Graph1.SetScrollPos(m_MotionDataIndex - m_Graph1.GetMaxGridX() / 2);
 						}
 					}
-					//m_Graph1.SetGuideLinePosition(m_MotionDataIndex);
-					//m_Graph1.SetScrollPos(m_MotionDataIndex);
 					m_MotionDataIndex++;
 				}
 				else {
-					//KillTimer(1);
-					//OnBnClickedButtonMotionPlay();
 					OnBnClickedButtonMotionReset();
 				}
 				break;
@@ -335,7 +329,6 @@ void CPageTuningGraph::OnBnClickedButtonStart()
 
 		m_Graph1.ShowGuideLine(false);
 		m_Graph1.SetGuideLinePosition(0);
-		//SetTimer(0, 1, NULL);
 	}
 	else {
 		if (gGame->m_bGameStart == false) {
@@ -343,7 +336,6 @@ void CPageTuningGraph::OnBnClickedButtonStart()
 			gpWndTelemetryLog = NULL;
 			m_btnStart.SetWindowText(_T("Start Monitoring"));
 			m_GroupBox3.SetEnableGroupBox(true);
-			//KillTimer(0);
 		}
 		else {
 			gMsgBox.MsgBox(_T("Error"), _T("Please stop the game before."));
@@ -582,7 +574,6 @@ void CPageTuningGraph::OnBnClickedButtonMotionPlay()
 		m_btnMotionReset.EnableWindow(FALSE);
 		m_btnMotionClear.EnableWindow(FALSE);
 		m_Graph1.SetScrollBarEnable(false);
-		//SetTimer(1, 1, NULL);
 		gMotion->MoveIdle();
 		gMotion->WaitResponse();
 		Sleep(3000);
@@ -597,7 +588,6 @@ void CPageTuningGraph::OnBnClickedButtonMotionPlay()
 		m_btnMotionReset.EnableWindow(TRUE);
 		m_btnMotionClear.EnableWindow(TRUE);
 		m_Graph1.SetScrollBarEnable(true);
-		//KillTimer(1);
 		Stop();
 		long timer;
 		_TimerReset(timer);
@@ -728,8 +718,6 @@ unsigned CPageTuningGraph::ThreadFunction()
 				_TimerReset(m_PlayTimer);
 				if (m_MotionDataIndex < m_TimeStamp.GetSize() - 1) {
 					m_PlayWaitTime = (long)((double)(m_TimeStamp[m_MotionDataIndex + 1] - m_TimeStamp[m_MotionDataIndex]) * m_PlaySpeed);
-					//TRACE(_T("%d - %lu , %lu\n"), m_MotionDataIndex, m_TimeStamp[m_MotionDataIndex + 1], m_TimeStamp[m_MotionDataIndex]);
-					//ASSERT(m_PlayWaitTime > 10);
 					m_lblSamplingTime.SetText(_T("%lu msec"), m_PlayWaitTime);
 				}
 				if (m_MotionDataIndex < m_TimeStamp.GetSize()) {
@@ -767,13 +755,9 @@ unsigned CPageTuningGraph::ThreadFunction()
 							m_Graph1.SetScrollPos(m_MotionDataIndex - m_Graph1.GetMaxGridX() / 2);
 						}
 					}
-					//m_Graph1.SetGuideLinePosition(m_MotionDataIndex);
-					//m_Graph1.SetScrollPos(m_MotionDataIndex);
 					m_MotionDataIndex++;
 				}
 				else {
-					//Stop();
-					//OnBnClickedButtonMotionPlay();
 					m_MotionStep = 0;
 					m_MotionDataIndex = 0;
 					m_Graph1.SetScrollPos(1);
@@ -784,7 +768,6 @@ unsigned CPageTuningGraph::ThreadFunction()
 				}
 				break;
 			default:
-				//TRACE(_T("De\n"));
 				m_MotionStep = 1;
 				break;
 		}

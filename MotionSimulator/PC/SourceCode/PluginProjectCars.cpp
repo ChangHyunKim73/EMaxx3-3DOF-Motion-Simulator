@@ -14,8 +14,6 @@ CPluginProjectCars::CPluginProjectCars()
 
 	m_GameStatus = 1;
 
-	//for (int Index = 0; Index < 6; Index++)
-	//	m_MotionFilter.m_HighPassFilterLimit[Index] = 15;
 
 	m_MotionFilter.m_TractionLossHomingSpeed = 0.8;
 
@@ -90,11 +88,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 	u8 rcvBuffer[_RECEIVE_BUFFER_MAX];
 	int recvMsgSize;
 
-	//CString strSendersIp;
 
-	//UINT uSendersPort;
-
-	//recvMsgSize = ReceiveFromEx(rcvBuffer, _RECEIVE_BUFFER_MAX, strSendersIp, uSendersPort);
 	recvMsgSize = Receive(rcvBuffer, _RECEIVE_BUFFER_MAX);
 
 	switch (recvMsgSize)
@@ -113,10 +107,8 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 			rcvBuffer[recvMsgSize] = 0; //terminate the string (assuming a string for this example)
 			switch (recvMsgSize) {
 				case sParticipantInfoStrings::sPacketSize://1347
-														  //TRACE("1347 received..\n");
 					break;
 				case sParticipantInfoStringsAdditional::sPacketSize://1028
-																	//TRACE("1028 received..\n");
 					break;
 				case sTelemetryData::sPacketSize://1367
 					m_TelemetryData = (sTelemetryData *)rcvBuffer;
@@ -143,8 +135,6 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 								m_Geometry.m_Speed = m_TelemetryData->sSpeed;
 								m_Geometry.m_EnginRPM = m_TelemetryData->sRpm;
 							
-								//m_Geometry.m_Sway = (m_TelemetryData->sLocalAcceleration[0] * 0.3) +
-								//	m_MotionFilter.Do_CollisionFilter(_DOF_SWAY, m_TelemetryData->sLocalAcceleration[0] * 0.2);
 								
 								//2020/03/19
 								if (fabs(m_TelemetryData->sLocalAcceleration[0]) <= 160.0)
@@ -159,9 +149,6 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 								m_Geometry.m_SuspensionPitch = m_MotionFilter.Do_HighPassFilter(_DOF_SURGE,(((m_TelemetryData->sSuspensionTravel[0] + m_TelemetryData->sSuspensionTravel[1]) / 2.0) -
 									((m_TelemetryData->sSuspensionTravel[2] + m_TelemetryData->sSuspensionTravel[3]) / 2.0)) * 10000) * 0.5;
 								
-								//double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.4);
-								//m_Geometry.m_Surge = m_TelemetryData->sLocalAcceleration[2] * 0.35 + CollisionPitch;
-								//2020/03/13
 								double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.2);
 								m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.4);
 
@@ -171,16 +158,12 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 								m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
 								m_Geometry.m_Yaw = m_TelemetryData->sAngularVelocity[1] * 1.0;
 
-								//m_Geometry.m_Heave = m_MotionFilter.Do_HighPassFilter(_DOF_HEAVE, (((m_TelemetryData->sSuspensionTravel[0] + m_TelemetryData->sSuspensionTravel[2]
-								//	+ m_TelemetryData->sSuspensionTravel[1] + m_TelemetryData->sSuspensionTravel[3]) / 4.0) * 10000) * -1) * 0.5 +
-								//	m_TelemetryData->sLocalAcceleration[1] * 0.2 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->sLocalAcceleration[1] * 0.6);
 
 								//2020/03/13
 								m_Geometry.m_Heave =
 									m_MotionFilter.Do_HighPassFilter(_DOF_HEAVE, (((m_TelemetryData->sSuspensionTravel[0] + m_TelemetryData->sSuspensionTravel[2] 
 										+ m_TelemetryData->sSuspensionTravel[1] + m_TelemetryData->sSuspensionTravel[3]) / 4.0) * 10000) * -1) * 0.5 +
 										m_TelemetryData->sLocalAcceleration[1] * 0.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->sLocalAcceleration[1] * 0.2);
-
 
 
 								// tacking loss 처리
@@ -223,7 +206,6 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 										_TimerReset(m_Timer);
 										m_PreviousTime = m_CurrentTime;
 										if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
-											//m_Geometry.m_Roll = 128 + (m_TelemetryData->sRpm - 1000.0) / 2000.0;
 											if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 												if (m_TelemetryData->sRpm > 0)
 													m_Geometry.m_Pitch = (((rand() % 20000) / m_TelemetryData->sRpm * 2.5) - 16) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / 5.0);
@@ -323,7 +305,6 @@ double CPluginProjectCars::Do_CollisionFilter(int DOF, double Value)
 	if (sumDelta[DOF] > 128) sumDelta[DOF] = 128;
 	else if (sumDelta[DOF] < -128) sumDelta[DOF] = -128;
 
-	//TRACE(_T("%0.3f\n"), sumDelta);
 
 	prevValue[DOF] = Value;
 

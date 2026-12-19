@@ -94,9 +94,6 @@ double CMotionFilter::Do_CollisionFilter(int DOF, double Value)
 
 	m_prevValue_Collision[DOF] = Value;
 
-	//if (DOF == _DOF_HEAVE) {
-	//	TRACE(_T("\n%d, %f"), m_bCollisionEffect[DOF] ? 1 : 0, m_SumDelta_Collision[DOF]);
-	//}
 
 	if (m_bCollisionEffect[DOF] == false) {
 		if (m_SumDelta_Collision[DOF] >= m_CollisionLevel[DOF] || m_SumDelta_Collision[DOF] <= -m_CollisionLevel[DOF]) {
@@ -108,7 +105,6 @@ double CMotionFilter::Do_CollisionFilter(int DOF, double Value)
 			m_SumDelta_Collision[DOF] = 0;
 			m_bCollisionEffect[DOF] = true;
 			_TimerReset(m_CollisionEffectTimer[DOF]);
-			//TRACE(_T("Collision effect begin %d\n"),DOF);
 			return m_SumDelta_Collision[DOF] > 0 ? EffectForce : -EffectForce;
 		}
 	}
@@ -116,7 +112,6 @@ double CMotionFilter::Do_CollisionFilter(int DOF, double Value)
 		if (_GetTimer(m_CollisionEffectTimer[DOF]) > m_CollisionEffectDuration[DOF]) {
 			m_SumDelta_Collision[DOF] = 0;
 			m_bCollisionEffect[DOF] = false;
-			//TRACE(_T("Collision effect end\n"));
 			return 0;
 		}
 		return m_SumDelta_Collision[DOF] > 0 ? EffectForce : -EffectForce;
@@ -133,7 +128,6 @@ double CMotionFilter::Do_TractionLossFilterSway(double GForceLateral, double GFo
 {
 	double VectorAccel = sqrt(pow(GForceLateral, 2) + pow(GForceLongitudinal, 2));
 
-	//TRACE(_T("\n%3.3f , %d"), VectorAccel, Sway);
 
 	if (fabs(GForceLateral) > fabs(GForceLongitudinal / 1.5) && // 직선미끄럼보다 회전미끄럼이 커야  traction loss 로 본다
 		VectorAccel > 2.5 && VectorAccel < 6 && m_bCollisionEffect[0] == false && m_bCollisionEffect[1] == false && m_bCollisionEffect[2] == false && fabs(Sway) > 20) {
@@ -181,7 +175,6 @@ double CMotionFilter::Do_TractionLossFilterYaw(double YawAcceleration)
 double CMotionFilter::Do_TractionLossFilterTireGrip(double GripAverage,double Sway)
 {
 	GripAverage = (255.0 - fabs(GripAverage)) / 255.0 * 100.0;
-	//TRACE(_T("\n %0.3f , %0.3f"), GripAverage,Sway);
 
 	if (GripAverage > 80 && m_bCollisionEffect[0] == false && m_bCollisionEffect[1] == false && m_bCollisionEffect[2] == false && fabs(Sway) > 20) {
 		m_bTractionLossEffect = true;
@@ -203,7 +196,6 @@ double CMotionFilter::Do_TractionLossFilterTireGrip(double GripAverage,double Sw
 
 double CMotionFilter::Do_TractionLossFilterTireSlipSpeed(double SlipAverage, double Sway)
 {
-	//TRACE(_T("Slip %0.3f , Sway %d\n"), SlipAverage, Sway);
 	if (SlipAverage > 5 && m_bCollisionEffect[0] == false && m_bCollisionEffect[1] == false && m_bCollisionEffect[2] == false && fabs(Sway) > 20) {
 		m_bTractionLossEffect = true;
 		m_TractionLossDirection = Sway > 0 ? _TRACTION_LOSS_DIR_RIGHT : _TRACTION_LOSS_DIR_LEFT;
@@ -224,7 +216,6 @@ double CMotionFilter::Do_TractionLossFilterTireSlipSpeed(double SlipAverage, dou
 
 double CMotionFilter::Do_JumpFilter(double SuspensionPosition, double CurrentCarPositionZ,double CurrentCarPositionRoll,double CurrentCarPositionPitch)
 {
-	//TRACE(_T("\n%d , %0.3f [%0.3f %0.3f %0.3f] "), m_bJumpEffect ? 1 : 0,SuspensionPosition, CurrentCarPositionZ, CurrentCarPositionRoll, CurrentCarPositionPitch);
 	if (m_bJumpEffect == false) {
 		if (SuspensionPosition <= m_JumpeffectSuspensionReference && fabs(SuspensionPosition - m_JumpPrevSuspensionPosition) < 5){
 			m_JumpPrevSuspensionPosition = SuspensionPosition;
@@ -249,7 +240,6 @@ double CMotionFilter::Do_JumpFilter(double SuspensionPosition, double CurrentCar
 		else {
 			m_JumpPrevSuspensionPosition = SuspensionPosition;
 			double height = CurrentCarPositionZ - m_JumpCarPositionZReference;
-			//TRACE(_T("\n Jump %0.3f , %0.3f "), height * (height > 0 ? 100 : 50), CurrentCarPositionZ);
 			return height * (height > 0 ? 100 : 50);
 		}
 	}
@@ -296,11 +286,9 @@ extfunc:;
 		m_WashoutDiff[DOF] = Value - m_Washout_PrevValue[DOF];
 		if (m_WashoutDiff[DOF] >= 0) {
 			m_WashoutSum[DOF] += m_WashoutDiff[DOF];
-			//TRACE(_T("\nTimer:%lu - %f"), _GetTimer(m_WashoutTimer[DOF]), m_WashoutSum[DOF]);
 			goto extfunc;
 		}
 		if (_GetTimer(m_WashoutTimer[DOF]) > 30 || m_WashoutSum[DOF] < 50) {
-			//TRACE(_T("\nTimer:%lu - %f"), _GetTimer(m_WashoutTimer[DOF]),m_WashoutSum[DOF]);
 			m_WashoutSum[DOF] = 0;
 			m_WashoutStep[DOF] = 0;
 			goto extfunc;
@@ -325,17 +313,14 @@ extfunc:;
 		m_Washout_PrevValue[DOF] = Value;
 		_TimerReset(m_WashoutTimer[DOF]);
 		m_WashoutStep[DOF]++;
-		//TRACE(_T("\n%d-Washout!!!!"),rand());
 		return m_WashoutTargetValue[DOF];
 	case 3:
 		m_Washout_PrevValue[DOF] = Value;
-		//if (_GetTimer(m_WashoutTimer[DOF]) < (m_WashoutSum[DOF] * 1.5)) return m_WashoutTargetValue[DOF];
 		switch(gINI.m_MotionSimulator.SimulatorType){
 		case CMotionBase::_MOTIONBASE_VMAXX3:
 			if (_GetTimer(m_WashoutTimer[DOF]) < 50) return m_WashoutTargetValue[DOF];//VMAXX:0.1sec, EMAxx3:0.06sec
 			break;
 		default:
-		//case CMotionBase::_MOTIONBASE_EMAXX3:
 			if (_GetTimer(m_WashoutTimer[DOF]) < 60) return m_WashoutTargetValue[DOF];//VMAXX:0.1sec, EMAxx3:0.06sec
 			break;
 		}
@@ -366,7 +351,6 @@ void CMotionFilter::ConvertQuaternion(double yaw, double pitch, double roll,doub
 	y = sy * cp * sr + cy * sp * cr;
 	z = sy * cp * cr - cy * sp * sr;
 }
-
 
 
 void CMotionFilter::ConvertEulerAngle(double w,double x,double y,double z, double& roll, double& pitch, double& yaw)

@@ -122,7 +122,6 @@ void CPageTuningAxis::ListupParameter()
 		SetGridCellData(Col, 5, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].D[0]);
 		SetGridCellData(Col, 6, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].D[1]);
 		SetGridCellData(Col, 7, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].PowerLimit);
-		//SetGridCellData(Col, 8, gINI.m_GameData[m_nCurrentUserMode].Lo);
 		SetGridCellData(Col, 9, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].NegativeLimit);
 		SetGridCellData(Col, 10, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].PositiveLimit);
 		SetGridCellData(Col, 11, gINI.m_GameData[m_nCurrentUserMode].Axis[Index].OriginOffset);
@@ -238,7 +237,6 @@ void CPageTuningAxis::OnMouseUpGrid()
 	}
 	else {
 		if (Row == 12) {
-			//m_Grid.SetTextMatrix(Col, Row ,m_Grid.GetTextMatrix(Col, Row) == _T("Normal") ? _T("Reverse") : _T("Normal"));
 			return;
 		}
 		CMSTenKey tkey;
@@ -412,8 +410,6 @@ int CPageTuningAxis::GridHookFunction(CMSVirtualGrid *pControl, CMSVirtualGrid::
 				case 32:
 					pParent->OnDblClickGrid();
 					return TRUE;
-				//case 67:pParent->OnCopyParameter(); break;//COPY
-				//case 86:pParent->OnPasteParameter(); break;//COPY
 			}
 			break;
 

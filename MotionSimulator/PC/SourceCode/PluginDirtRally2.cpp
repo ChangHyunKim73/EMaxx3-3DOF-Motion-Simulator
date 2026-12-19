@@ -11,13 +11,10 @@ CPluginDirtRally2::CPluginDirtRally2()
 	m_bPitchEffect = false;
 	m_PreviousPitch = 128;
 
-	//for (int Index = 0; Index < 6; Index++) {
 		m_MotionFilter.m_CollisionLevel[_DOF_SURGE] = 100;
 		m_MotionFilter.m_CollisionLevel[_DOF_SWAY] = 100;
 		m_MotionFilter.m_CollisionLevel[_DOF_HEAVE] = 100;
-	//}
 	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//저속 서스펜션 조절 필터
-	//m_MotionFilter.m_JumpeffectSuspensionReference = -90;
 }
 
 
@@ -116,7 +113,6 @@ void CPluginDirtRally2::OnReceive(int nErrorCode)
 			switch (m_nGameStep) {
 			case 0:
 				if ((m_PreviousTime = m_TelemetryData->Time) == 0 && m_PreviousTime == m_CurrentTime) return;// Game start
-				//m_MotionFilter.m_CollisionEffectDuration[0] = m_MotionFilter.m_CollisionEffectDuration[1] = m_MotionFilter.m_CollisionEffectDuration[2] = 500;
 				DoEvent(this, PM_GAMESTART, NULL, NULL);
 				gMotion->MoveIdle();
 				gMotion->WaitResponse();
@@ -174,17 +170,13 @@ void CPluginDirtRally2::OnReceive(int nErrorCode)
 						((m_TelemetryData->PositionofSuspensionRearLeft + m_TelemetryData->PositionofSuspensionRearRight) / 2.0)) * 5.0);
 					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch *= (m_TelemetryData->Speed / 60);//저속일 때 너무 달가닥 거려 속도가 느릴수록 서스펜션 적용안함
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -20);
-					//m_Geometry.m_Surge = m_Geometry.m_SuspensionPitch + m_TelemetryData->GForceLongitudinal * -40 + CollisionPitch;
 					m_Geometry.m_Surge =m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -60) + CollisionPitch;
 					
 					// 경사 또는 비탈길의 느낌처리   - (m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH)
-					//TRACE(_T("\n %f %f %f "), m_TelemetryData->RollVector[0] * _CONVERT_RAD_ROLL, m_TelemetryData->RollVector[1] * _CONVERT_RAD_ROLL, m_TelemetryData->RollVector[2] * _CONVERT_RAD_ROLL);
 					m_Geometry.m_Roll = -(m_TelemetryData->RollVector[1] * _CONVERT_RAD_ROLL_HALF);
 					m_Geometry.m_Pitch = -(m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
 					m_Geometry.m_Yaw = 0;// -((m_TelemetryData->PitchVector[2] - m_YawReference) * 360 / _PI);
-					//m_Geometry.m_Yaw = m_TelemetryData->Velocity[1] * 50.0;
-					//m_Geometry.m_Yaw = atan2(m_TelemetryData->PitchVector[0] , m_TelemetryData->PitchVector[1]) * 50.0;
 
 					m_Geometry.m_Heave = ((m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionRearLeft
 						+ m_TelemetryData->PositionofSuspensionFrontRight + m_TelemetryData->PositionofSuspensionRearRight) + 160.0) / 4.0 * -1 - m_HeaveReference;
@@ -213,12 +205,9 @@ void CPluginDirtRally2::OnReceive(int nErrorCode)
 						(m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionRearLeft
 							+ m_TelemetryData->PositionofSuspensionFrontRight + m_TelemetryData->PositionofSuspensionRearRight) / 4, m_TelemetryData->Position[1], m_TelemetryData->RollVector[1], m_TelemetryData->PitchVector[1]);
 					m_Geometry.m_Heave += jumpvector;
-					//m_Geometry.m_Pitch -= (jumpvector < 0 ? (jumpvector / 1.5) : 0);//앞으로 꺽이는것만처리
 					if (m_MotionFilter.m_bJumpEffect == true) {
-						//TRACE(_T("\n %lu %f %f "), clock(), m_Geometry.m_Pitch, (m_MotionFilter.m_JumpCarPositionPitchReference - m_TelemetryData->PitchVector[1]) * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Roll += (m_MotionFilter.m_JumpCarPositionRollReference - m_TelemetryData->RollVector[1]) * _CONVERT_RAD_ROLL_HALF;
 						// 경사 또는 비탈길의 느낌처리를 이미 했으므로 삭제
-						//m_Geometry.m_Pitch += (m_MotionFilter.m_JumpCarPositionPitchReference - m_TelemetryData->PitchVector[1]) * 300;
 						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//착지 중에 아래까지 완전히 내려가 있으면 땅에 닿을 때의 충격표현이 안될 수 있어 제한해야한다. 
 					}
 

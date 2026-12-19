@@ -152,7 +152,6 @@ void CHMDInterface::Process()
 				}
 			}
 			if (m_bResponseOK == false) return;
-			//MessageBox(NULL, _T("OK"), _T("VR"), MB_OK);
 			if (m_ErrorNo != _ERR_OK) {
 				//
 			}
@@ -166,13 +165,9 @@ void CHMDInterface::Process()
 void CHMDInterface::Parser()
 {
 	DWORD dwNoOfRead;
-	//bool bExit = false;
 	BYTE *pBuffer;
 	//do {
 		ReadFile(m_hComm, m_pCommBuffer, COMM_BUFFER_LENGTH, &dwNoOfRead, NULL);
-		//if (dwNoOfRead == 0) return;
-		//TRACE(_T("Receive %lu  - %ld \n"), dwNoOfRead, clock());
-		//dwNoOfRead++;
 		pBuffer = m_pCommBuffer;
 		while (dwNoOfRead > 0) {
 			m_ReceiveBuffer[m_ReceiveBufferLength++] = *pBuffer;
@@ -188,13 +183,11 @@ void CHMDInterface::Parser()
 					m_ReceiveBufferLength = 0;
 					goto nextframe;
 				}
-				//MessageBox(NULL, _T("Step1"), _T("VR"), MB_OK);
 				m_ReceiveBufferLength = 1;
 				m_ReceiveBuffer[0] = COMM_STX;
 				m_parserStep++;
 				break;
 			case 1://COMMAND
-				//MessageBox(NULL, _T("Step2"), _T("VR"), MB_OK);
 				m_ResponseCommand = (_COMMAND) *pBuffer;
 				if (*pBuffer < 0x10 || *pBuffer > 0x70) {
 					TRACE(_T("Error %ld\n"),clock());
@@ -217,7 +210,6 @@ void CHMDInterface::Parser()
 						else m_SensorDataRaw[Index] |= (*pBuffer << 8);
 						m_parserCount++;
 						if (m_parserCount > 17) {
-							//m_SensorData[0] = m_SensorData[0] / 32768.0 * 250.0 * 3.1415926535 / 180.0;
 							m_SensorData[0] = (double)m_SensorDataRaw[0] / 32768.0 * 250.0;// *3.1415926535 / 180.0;//16bit +/-250 dgree
 							m_SensorData[1] = (double)m_SensorDataRaw[1] / 32768.0 * 250.0;// *3.1415926535 / 180.0;
 							m_SensorData[2] = (double)m_SensorDataRaw[2] / 32768.0 * 250.0;// *3.1415926535 / 180.0;
@@ -230,13 +222,8 @@ void CHMDInterface::Parser()
 							m_SensorData[7] = (double)m_SensorDataRaw[7] / 8192.0 * 48.0;//
 							m_SensorData[8] = (double)m_SensorDataRaw[8] / 8192.0 * 48.0;//
 
-							//DoCalibrationSampling();
 
-							//if (m_bCalibrated == true) {
 								m_IMUDevice.UpdateGyroSensor9DOF(&m_SensorData[0], &m_SensorData[3], &m_SensorData[6]);
-								//m_IMUDevice.MadgwickQuaternionUpdate(0.002, m_SensorData[3], m_SensorData[4], m_SensorData[5], m_SensorData[0], m_SensorData[1], m_SensorData[2], m_SensorData[6], m_SensorData[7], m_SensorData[8]);
-								//m_IMUDevice.UpdateGyroSensor6DOF(&m_SensorData[0], &m_SensorData[3]);
-							//}
 							m_parserCount = 0;
 							m_parserStep++;
 						}
@@ -282,7 +269,6 @@ void CHMDInterface::Parser()
 				break;
 			case 4://ETX
 				if (*pBuffer != COMM_ETX) {
-					//SendError(_ERR_ETX);
 				}
 
 				if (m_hLogWnd != NULL) {
@@ -294,19 +280,16 @@ void CHMDInterface::Parser()
 					}
 					SendMessage(m_hLogWnd, WM_UPDATE_LOG_DATA, 0, (LPARAM)(LPWSTR)(LPCWSTR)tmpstring);
 				}
-				//TRACE(_T("Receive %lu \n"),clock());
 				m_parserStep = 0;
 				m_ReceiveBufferLength = 0;
 				
 				if(m_SendCommand == m_ResponseCommand) m_bResponseOK = true;
-				//MessageBox(NULL, _T("OK"), _T("VR"), MB_OK);
 				break;
 			}
 		nextframe:;
 			pBuffer++;
 			dwNoOfRead--;
 		}
-	//} while (dwNoOfRead > 0 && bExit == false);
 }
 
 void CHMDInterface::Send(_COMMAND Command, BYTE *FrameData)
@@ -336,7 +319,6 @@ void CHMDInterface::Send(_COMMAND Command, BYTE *FrameData)
 		m_SendCommand = Command;
 		m_bIsProcessing = true;
 	}
-	//MessageBox(NULL, _T("Send"), _T("VR"), MB_OK);
 }
 
 void CHMDInterface::SendError(int ErrorNo)

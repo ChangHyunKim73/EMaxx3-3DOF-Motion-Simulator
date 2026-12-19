@@ -34,7 +34,6 @@ GetGravity      (&gravity, &q);
 GetLinearAccel  (&accelReal, &accelSensor, &gravity);
 GetLinearAccelInWorld(&accelWorld, &accelReal, &q);
 */
-//LARGE_INTEGER freq2, start2, start3, end2;
 
 CIMU::CIMU()
 {
@@ -82,7 +81,6 @@ int CIMU::matInverse3x3(double a[3][3], double invA[3][3])
 		- a[0][0] * a[2][1] * a[1][2] - a[2][0] * a[1][1] * a[0][2] - a[1][0] * a[0][1] * a[2][2];
 
 	if (det == 0) {
-		//DPRINT("det is zero. inverse failed\n");
 		return 0;
 	}
 	det = 1 / det;
@@ -120,14 +118,11 @@ void CIMU::matPrint3x3(char *str, double in[3][3])
 {
 	int i, j;
 
-	//DPRINT("%s\n", str);
 	for (i = 0; i < 3; i++)
 	{
 		for (j = 0; j < 3; j++)
 		{
-			//DPRINT("%.3f ", in[i][j]);
 		}
-		//DPRINT("\n");
 	}
 }
 
@@ -164,7 +159,6 @@ double CIMU::getCalValue(int type, double x)
 void CIMU::setCalValue(int type, double *x, double *y, int n)
 {
 	curveFitting(x, y, n, &m_cal_info.a[type], &m_cal_info.b[type]);
-	//DPRINT("cal type%d, a=%f, b=%f\n", type, m_cal_info.a[type], m_cal_info.b[type]);
 }
 
 /*
@@ -187,7 +181,6 @@ void CIMU::setCrossTalk(double in[3][3], double out[3][3])
 
 	if (!matInverse3x3(out, invOut))
 	{
-		//DPRINT("Cannot create inverse matrix !\n");
 		return;
 	}
 
@@ -397,7 +390,6 @@ double CIMU::DoLPF(UINT8 idx, double val)
 		preVal[idx] = curVal;
 		return val;
 	}
-	//curVal = (preVal[idx] * (10 - 1) + curVal * 1) / 10;
 	curVal = preVal[idx] * (1.0 - 0.001) + curVal * 0.001;
 	preVal[idx] = curVal;
 	return curVal;
@@ -432,23 +424,9 @@ void CIMU::GetVelocityAndPositionInWorldCoord(double sampleTime)
 	double abs_accel;
 	UINT8 i;
 
-#if 0
-#define FA0    m_imu_cntx.accelWorld_hpf[0]
-#define FA1    m_imu_cntx.accelWorld_hpf[1]
-#define FA2    m_imu_cntx.accelWorld_hpf[2]   
-
-	for (i = 0; i < 3; i++)
-	{
-		//CIMU::DoLPF (i, m_imu_cntx.accelWorld[i]);
-		m_imu_cntx.accelWorld_hpf[i] = CIMU::HPF(m_imu_cntx.accelWorld_hpf[i], m_imu_cntx.accelWorld[i], m_imu_cntx.preAccelWorld[i], 0.995);
-		m_imu_cntx.preAccelWorld[i] = m_imu_cntx.accelWorld[i];
-	}
-
-#else
 #define FA0    m_imu_cntx.accelWorld[0]
 #define FA1    m_imu_cntx.accelWorld[1]
 #define FA2    m_imu_cntx.accelWorld[2]   
-#endif
 
 	abs_accel = (double)sqrt(FA0*FA0 + FA1*FA1 + FA2*FA2);
 
@@ -470,15 +448,9 @@ void CIMU::GetVelocityAndPositionInWorldCoord(double sampleTime)
 		m_imu_cntx.velWorld_hpf[i] = CIMU::HPF(m_imu_cntx.velWorld_hpf[i], m_imu_cntx.velWorld[i], m_imu_cntx.preVelWorld[i], 0.2f);
 	}
 
-#if 0
-#define FV0    m_imu_cntx.velWorld_hpf[0]
-#define FV1    m_imu_cntx.velWorld_hpf[1]
-#define FV2    m_imu_cntx.velWorld_hpf[2]   
-#else
 #define FV0    m_imu_cntx.velWorld[0]
 #define FV1    m_imu_cntx.velWorld[1]
 #define FV2    m_imu_cntx.velWorld[2]   
-#endif
 
 	m_imu_cntx.posWorld[0] += FV0 * sampleTime;
 	m_imu_cntx.posWorld[1] += FV1 * sampleTime;
@@ -487,10 +459,6 @@ void CIMU::GetVelocityAndPositionInWorldCoord(double sampleTime)
 
 void CIMU::Init(void)
 {
-	//QueryPerformanceFrequency(&m_tmr_freq);
-	//QueryPerformanceCounter(&m_tmr_start);
-	//QueryPerformanceFrequency(&freq2);
-	//QueryPerformanceCounter(&start2);
 
 	memset(&m_imu_cntx, 0x00, sizeof(m_imu_cntx));
 	q0 = 1.0f;
@@ -528,13 +496,6 @@ void CIMU::UpdateGyroSensor6DOF(double *Gyro,double *Accel)
 
 void CIMU::UpdateGyroSensor9DOF(double *Gyro, double *Accel, double *Compass)
 {
-	//QueryPerformanceCounter(&m_tmr_end);
-	//TRACE(_T("sTime:%lu nsec\n"),((m_tmr_end.QuadPart - m_tmr_start.QuadPart) * 1000000L / m_tmr_freq.QuadPart));
-	//QueryPerformanceCounter(&m_tmr_start);
-	//QueryPerformanceCounter(&end2);
-	//start3 = start2;
-	//QueryPerformanceCounter(&start2);
-	//TRACE(_T("%lu usec\n"), (end2.QuadPart - start3.QuadPart) * 1000000L / freq2.QuadPart);
 
 	Gyro[0] = DoLPF(0, Gyro[0]);
 	Gyro[1] = DoLPF(1, Gyro[1]);
@@ -571,25 +532,13 @@ void CIMU::Update6DOF(double sampleTime)
 	double s0, s1, s2, s3;
 	double qDot1, qDot2, qDot3, qDot4;
 	double ax, ay, az, gx, gy, gz;
-	//double sampleTime = ((double)timerCnt) / TIMER_CNT_PER_SECf;
 
-#if 0
-	double temp[6];
-	getHistoryDataAndFilter(temp);
-	gx = temp[3];
-	gy = temp[4];
-	gz = temp[5];
-	ax = temp[0];
-	ay = temp[1];
-	az = temp[2];
-#else
 	gx = m_fdata[GYRO][0];
 	gy = m_fdata[GYRO][1];
 	gz = m_fdata[GYRO][2];
 	ax = m_fdata[ACCEL_S][0];
 	ay = m_fdata[ACCEL_S][1];
 	az = m_fdata[ACCEL_S][2];
-#endif
 
 	/* Rate of change of quaternion from gyroscope */
 	qDot1 = 0.5f * (-q1 * gx - q2 * gy - q3 * gz);
@@ -669,7 +618,6 @@ void CIMU::Update9DOF(double sampleTime)
 	double qDot1, qDot2, qDot3, qDot4;
 	double hx, hy;
 	double ax, ay, az, gx, gy, gz, mx, my, mz;
-	//double sampleTime = ((double)timerCnt) / TIMER_CNT_PER_SECf;
 
 	gx = m_fdata[GYRO][0];
 	gy = m_fdata[GYRO][1];
@@ -897,7 +845,4 @@ void CIMU::MadgwickQuaternionUpdate(double samplingTime, double ax, double ay, d
 	m_Pitch = -asin(2.0f * (g[1] * g[3] - g[0] * g[2]));
 	m_Roll = atan2(2.0f * (g[0] * g[1] + g[2] * g[3]), g[0] * g[0] - g[1] * g[1] - g[2] * g[2] + g[3] * g[3]);// -(90.0 * 3.141592 / 180.0);;
 
-	//pitch *= 180.0f / PI;
-	//yaw   *= 180.0f / PI;
-	//roll  *= 180.0f / PI;
 }
