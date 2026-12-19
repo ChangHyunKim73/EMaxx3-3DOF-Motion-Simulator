@@ -87,6 +87,19 @@ Forza Horizon 4, GTA V, GRID Autosport, iRacing, KartKraft, NoLimits 2, Project 
 
 게임별 텔레메트리 설정 방법은 각 플러그인 헤더 파일(예: `PluginDirtRally.h`) 주석에 적혀 있습니다.
 
+## 저장소 받기
+
+```powershell
+git clone https://github.com/ChangHyunKim73/EMaxx3-3DOF-Motion-Simulator.git
+```
+
+도면 폴더에 경로가 긴 파일(최대 183자)이 있습니다. Windows에서 경로가 긴 폴더에 받으면 일부 파일이 `Filename too long` 오류로 받아지지 않을 수 있으니,
+`C:\src`처럼 짧은 경로에 받거나 받기 전에 아래 설정을 켜 주세요. GitHub의 Download ZIP으로 받을 때도 짧은 경로에 압축을 푸세요.
+
+```powershell
+git config --global core.longpaths true
+```
+
 ## 바로 실행하기
 
 1. `MotionSimulator/PC/Bin/` 폴더를 통째로 복사합니다.
