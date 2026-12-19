@@ -3,8 +3,8 @@
 #include "PluginProjectCars.h"
 #include "ArduinoMotionBase.h"
 #include "afxcmn.h"
-#include "D:\Data\TwoWiggle\SourceCode\MSControl\MSLabel.h"
-#include "D:\Data\TwoWiggle\SourceCode\MSControl\MSButton8.h"
+#include "MSControl/MSLabel.h"
+#include "MSControl/MSButton8.h"
 
 
 // CPanelMonitor 대화 상자입니다.

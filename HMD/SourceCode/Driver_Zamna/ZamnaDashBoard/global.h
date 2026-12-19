@@ -8,11 +8,7 @@
 
 //#pragma comment( lib , "Script/Lua/lib/lua5.1.lib")
 
-#ifdef _WIN64
-#pragma comment( lib , "../x64/Debug/Driver_Zamna.lib")
-#else
-#pragma comment( lib , "../Debug/Driver_Zamna.lib")
-#endif
+// Driver_Zamna.lib is linked through the project reference in ZamnaDashBoard.vcxproj.
 
 #include "define.h"
 //#include "Script/Script.h"

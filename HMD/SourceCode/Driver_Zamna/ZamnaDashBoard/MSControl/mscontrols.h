@@ -93,6 +93,10 @@
 #define IDI_ICONTOWER                   3054
 #define IDI_ICONUSER                    3055
 
+#ifdef _WIN64
 #pragma comment( lib , "mscontrol/mscontrols.lib")
+#else
+#pragma comment( lib , "mscontrol/mscontrols_win32.lib")
+#endif
 
 #endif

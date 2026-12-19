@@ -1,5 +1,5 @@
 #pragma once
-#include "D:\Data\TwoWiggle\SourceCode\MSControl\MSButton8.h"
+#include "MSControl/MSButton8.h"
 
 // CPageTunningMotion 대화 상자입니다.
 

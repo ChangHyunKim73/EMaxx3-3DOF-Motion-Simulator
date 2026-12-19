@@ -105,8 +105,8 @@ case 1:
   break;
 */
 
-#include "motion.h"
-#include "io.h"
+#include "Motion.h"
+#include "IO.h"
 
 extern MotionControl  gMotion;
 extern IO             gIO;

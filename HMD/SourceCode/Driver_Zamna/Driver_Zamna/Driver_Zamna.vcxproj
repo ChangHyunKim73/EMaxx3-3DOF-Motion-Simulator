@@ -96,7 +96,6 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <ModuleDefinitionFile>.\Driver_Zamna.def</ModuleDefinitionFile>
-      <OutputFile>C:\Program Files (x86)\Steam\steamapps\common\SteamVR\drivers\zamna\bin\win32\driver_zamna.dll</OutputFile>
     </Link>
     <Midl>
       <MkTypLibCompatible>false</MkTypLibCompatible>
@@ -119,7 +118,6 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <ModuleDefinitionFile>.\Driver_Zamna.def</ModuleDefinitionFile>
-      <OutputFile>C:\Program Files (x86)\Steam\steamapps\common\SteamVR\drivers\zamna\bin\win64\driver_zamna.dll</OutputFile>
     </Link>
     <Midl>
       <MkTypLibCompatible>false</MkTypLibCompatible>
