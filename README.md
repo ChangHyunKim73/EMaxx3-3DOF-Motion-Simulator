@@ -9,6 +9,43 @@
 
 > English summary is at the [bottom of this page](#english-summary).
 
+## 시연 영상
+
+<p align="center">
+  <a href="https://youtu.be/QZehUE5e8bk"><img src="https://img.youtube.com/vi/QZehUE5e8bk/maxresdefault.jpg" width="720" alt="E-Maxx3 (New version) Motion Simulator Test (Assetto Corsa)"></a><br>
+  <b>E-Maxx3 신형 — Assetto Corsa 주행 테스트</b><br>
+  E-Maxx3 신형 모션 시뮬레이터로 Assetto Corsa를 주행한 테스트 영상입니다.
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/Nx8G6FtmOe4"><img src="https://img.youtube.com/vi/Nx8G6FtmOe4/maxresdefault.jpg" width="100%" alt="'V-Maxx3' Motion simulator Dirt Rally Jamsa Finland, Iso Oksjarvi, VR Test"></a><br>
+      <b>V-Maxx3 — DiRT Rally VR 테스트</b><br>
+      V-Maxx3 모델로 DiRT Rally의 핀란드 Jämsä, Iso Oksjärvi 스테이지를 VR로 주행했습니다.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/lniGXDUUSXg"><img src="https://img.youtube.com/vi/lniGXDUUSXg/maxresdefault.jpg" width="100%" alt="KartKraft Motion Simulator Test (no Simtools)"></a><br>
+      <b>KartKraft — SimTools 없이 구동</b><br>
+      SimTools를 거치지 않고 PC 프로그램에 내장된 KartKraft 플러그인으로 구동한 테스트입니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/KHGemo7aKJI"><img src="https://img.youtube.com/vi/KHGemo7aKJI/maxresdefault.jpg" width="100%" alt="Forza Horizon 4 Motion Simulator"></a><br>
+      <b>Forza Horizon 4</b><br>
+      Forza Horizon 4 주행을 모션 시뮬레이터로 재현한 영상입니다.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/HMM1Cl3TWjY"><img src="https://img.youtube.com/vi/HMM1Cl3TWjY/maxresdefault.jpg" width="100%" alt="NoLimits2 Roller Coaster 3DOF Motion Simulator"></a><br>
+      <b>NoLimits 2 롤러코스터</b><br>
+      NoLimits 2의 롤러코스터 탑승을 3DOF 모션 시뮬레이터로 체험하는 영상입니다.
+    </td>
+  </tr>
+</table>
+
+영상을 누르면 YouTube(MAEUL SOFT Inc. 채널)에서 재생됩니다.
+
 ---
 
 ## 폴더 구성
@@ -39,7 +76,7 @@ MotionSimulator_3DOF/
   - 기종: `_EMAXX3`(기본, 팬 포함 4축) / `_VMAXX3`(3축)
   - CPU: `_CPU_SAMD`(기본) / `_CPU_SAM`
   - 모터드라이버: 기본 Sabertooth 2x25 패킷 시리얼, `_SABERTOOTH_2_32` 정의 시 Sabertooth 2x32
-- **HMD 드라이버 (Zamna)**: 시리얼로 연결한 IMU 기반 HMD를 SteamVR에서 쓰기 위한 OpenVR 드라이버입니다.
+- **HMD 드라이버 (Zamna)**: 시리얼로 연결한 IMU 기반 HMD를 SteamVR에서 쓰기 위한 OpenVR 드라이버입니다. 오래전에 만든 것이라 구현 참고용입니다([HMD 드라이버](#hmd-드라이버-참고용) 참고).
 
 ### 지원 게임
 
@@ -53,33 +90,52 @@ Forza Horizon 4, GTA V, GRID Autosport, iRacing, KartKraft, NoLimits 2, Project 
 ## 바로 실행하기
 
 1. `MotionSimulator/PC/Bin/` 폴더를 통째로 복사합니다.
-2. 컨트롤러에 펌웨어를 올립니다. 빌드된 펌웨어는 `PC/Bin/Firmware/*.hex`에 있고, PC 프로그램의 설정 화면에서 avrdude로 업로드할 수 있습니다.
+2. 컨트롤러(Arduino M0 계열, SAMD21)에 펌웨어를 올립니다. 빌드된 펌웨어는 `PC/Bin/Firmware/*.hex`에 있습니다.
+   PC 프로그램 설정 화면의 펌웨어 업데이트 버튼을 누르면 함께 들어 있는 avrdude로 업로드합니다(Arduino M0 부트로더의 STK500v2 방식).
 3. `TwoWiggle.exe`를 실행하고 시리얼 포트와 게임을 고릅니다. 기본 설정은 `default.ini`에 있습니다.
 
 > 실행에는 Visual C++ 2015 MFC 런타임이 필요합니다.
 
 ## 빌드하기
 
+공통 환경: Visual Studio 2015 (플랫폼 도구 집합 v140), MFC(공유 DLL), 유니코드, Windows SDK 8.1
+
+저장소를 받은 그대로 솔루션을 열어 빌드하면 됩니다. 별도의 경로 설정은 필요 없습니다.
+ADO 형식 라이브러리(`msado15.dll`)는 Windows 기본 위치(`Common Files\System\ado`)에서 찾도록 프로젝트에 설정되어 있습니다.
+아래 구성은 VS2015 MSBuild로 빌드되는 것을 확인했습니다.
+
+| 대상 | 솔루션 | 빌드 확인한 구성 |
+|---|---|---|
+| PC 프로그램 | `MotionSimulator/PC/SourceCode/TwoWiggle.sln` | Release·Debug / x86 |
+| HMD 드라이버·대시보드 | `HMD/SourceCode/Driver_Zamna/Driver_Zamna.sln` | Release·Debug / x86·x64 |
+| HMD 테스트 프로그램 | `HMD/SourceCode/ZamnaTest/ZamnaTest.sln` | Release / x86 |
+
+새 버전의 Visual Studio에서는 솔루션을 열 때 플랫폼 도구 집합을 다시 지정하면 됩니다.
+
 ### PC 프로그램
 
-- Visual Studio 2015 (플랫폼 도구 집합 v140), MFC(공유 DLL), 유니코드, Windows SDK 8.1
-- `MotionSimulator/PC/SourceCode/TwoWiggle.sln`을 열어 빌드합니다. 새 Visual Studio에서는 도구 집합을 다시 지정하면 됩니다.
-- UI는 `MSControl` 라이브러리(`MSControl/MSControls.lib`, `MSControls.dll`)를 씁니다. 이 라이브러리는 헤더와 빌드된 DLL만 들어 있습니다.
-- 빌드 결과(`TwoWiggle.exe`)는 `PC/Bin/`에 복사해서 실행합니다.
+- x86(32비트) 전용입니다. 함께 들어 있는 MSControl, SimConnect, Lua 라이브러리가 32비트이기 때문입니다.
+- UI는 `MSControl` 라이브러리(`MSControl/MSControls.lib`, `MSControls.dll`)를 씁니다. 이 라이브러리는 헤더와 빌드된 lib·DLL만 들어 있습니다.
+- Debug 빌드는 실행파일을 바로 `PC/Bin/`에 만듭니다. Release 빌드 결과(`SourceCode/Release/TwoWiggle.exe`)는 `PC/Bin/`에 복사해서 실행합니다.
 
 ### Arduino 펌웨어
 
+- 대상 보드는 Arduino M0 (SAMD21)입니다. Arduino IDE에서 Arduino SAMD Boards 코어를 설치하고 Arduino M0를 고릅니다.
 - `MotionSimulator/Arduino/Control/Control.ino`를 Arduino IDE로 엽니다.
 - Dimension Engineering의 Sabertooth Arduino 라이브러리(`Sabertooth.h`, 2x32 사용 시 `USBSabertooth.h`)를 설치해야 합니다.
 - `global.h`에서 기종·CPU·모터드라이버를 고른 뒤 업로드합니다.
 - `Arduino/Control/Library/`에는 Arduino SAMD 코어의 `Uart`, `wiring_analog`를 고친 파일이 있습니다.
 - `Arduino/Control/Test/Test.ino`는 모터드라이버 단독 시험용 스케치입니다.
 
-### HMD 드라이버
+### HMD 드라이버 (참고용)
 
-- Visual Studio 2015 (v140), `HMD/SourceCode/Driver_Zamna/Driver_Zamna.sln`
-- 빌드한 `driver_zamna.dll`을 `HMD/Drivers/bin/win32` 또는 `win64`에 넣고, `HMD/Drivers` 폴더를 SteamVR의 `drivers/zamna`로 복사합니다.
-- 저장소에는 32비트 DLL만 들어 있습니다. 64비트 SteamVR에서는 x64로 빌드해서 쓰세요.
+> 오래전에 만든 드라이버라 최신 SteamVR에서는 동작하지 않을 수 있습니다.
+> 시리얼 IMU 기반 HMD를 OpenVR 드라이버로 붙이는 내부 구현을 참고하는 용도로 보시고, 실제 사용은 각자 판단해 주세요.
+> 소스가 VS2015로 빌드되는 것은 확인했지만, 현재 SteamVR과의 연동은 확인하지 않았습니다.
+
+- `HMD/SourceCode/Driver_Zamna/Driver_Zamna.sln`을 빌드하면 드라이버(`Driver_Zamna.dll`)와 대시보드(`ZamnaDashBoard.exe`)가 함께 만들어집니다. x86은 `Release/`, x64는 `x64/Release/`에 생깁니다.
+- 빌드한 DLL을 `driver_zamna.dll`이라는 이름으로 `HMD/Drivers/bin/win32` 또는 `win64`에 넣고, `HMD/Drivers` 폴더를 SteamVR의 `drivers/zamna`로 복사합니다.
+- 저장소에는 미리 빌드한 32비트 DLL만 들어 있습니다. 64비트 SteamVR에서는 x64로 빌드해서 쓰세요.
 
 ## 도면과 회로도
 
@@ -134,8 +190,11 @@ mechanical drawings (Autodesk Inventor / AutoCAD / STEP), electrical schematics 
 the Windows control software **TwoWiggle** (Visual C++ 2015 / MFC) with telemetry plugins for 15 games plus SimTools, and an OpenVR (SteamVR) driver for an IMU-based HMD.
 
 - Developed by MAEUL SOFT Inc. — developer ChangHyun Kim
+- Demo videos (Assetto Corsa, DiRT Rally VR, KartKraft, Forza Horizon 4, NoLimits 2) are linked at the top of this page.
 - Source code: MIT. Original drawings and schematics: CC BY 4.0. Third-party components keep their own licenses (see `THIRD_PARTY_NOTICES.md`).
 - The PC software includes `rF2State.h` (GPL-3.0); binaries built with rFactor 2 support must be distributed under GPL-3.0 terms.
 - Default UI passwords: Hardware Manager `SUPER1234`, Master `MASTER`, Engineer `ENG`. Change them for real deployments.
 - Most C++ comments are Korean in CP949 encoding and may look garbled on the GitHub web view.
+- The PC software builds out of the box with Visual Studio 2015 (x86); the HMD solution builds for x86 and x64.
+- The SteamVR HMD driver is old and may not work with current SteamVR. Treat it as a reference implementation.
 - This is a ride-on motion platform. Use it at your own risk.
