@@ -29,6 +29,12 @@ import urllib.request
 API = "https://api.github.com"
 
 
+def fail(message):
+    """Stop with an error that GitHub Actions shows as an annotation on the run page."""
+    print("::error title=Traffic stats::" + message.replace("\n", " "))
+    sys.exit(1)
+
+
 def get(path, token):
     request = urllib.request.Request(API + path, headers={
         "Accept": "application/vnd.github+json",
@@ -41,7 +47,7 @@ def get(path, token):
             return json.load(response)
     except urllib.error.HTTPError as error:
         body = error.read().decode("utf-8", "replace")[:300]
-        sys.exit(f"GitHub API {path} failed: HTTP {error.code} {body}\n"
+        fail(f"GitHub API {path} failed: HTTP {error.code} {body}\n"
                  "Check that the TRAFFIC_TOKEN secret exists, has not expired, and has "
                  "'Administration: Read-only' access to this repository.")
 
@@ -160,12 +166,13 @@ def write_summary(out, repo, now, views, clones, views_api, clones_api, referrer
 
 def main(argv):
     if len(argv) != 2:
-        sys.exit("usage: collect_traffic.py <output-dir>")
+        fail("usage: collect_traffic.py <output-dir>")
     out = argv[1]
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("TRAFFIC_TOKEN", "")
     if not repo or not token:
-        sys.exit("GITHUB_REPOSITORY and TRAFFIC_TOKEN must be set. Add the TRAFFIC_TOKEN repository secret.")
+        fail("TRAFFIC_TOKEN is empty. Add the TRAFFIC_TOKEN repository secret "
+             "(Settings > Secrets and variables > Actions > New repository secret).")
     os.makedirs(out, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
     today = now[:10]
