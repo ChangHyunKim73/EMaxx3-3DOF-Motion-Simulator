@@ -43,7 +43,7 @@ CMotionBase::CMotionBase()
 		m_AxisPosition[Index].PrevScaleValue = -9999;
 	}
 
-	//초기에는 사람이 탈 수 있도록 최대한 아래로 내려가 있어야 한다.
+	//Initially it must be lowered as far as possible so a person can get on.
 	m_MotionValue_Heave->CurrentValue = 0;
 	m_AxisPosition[_MOTIONTYPE_HEAVE].CurrentValue = 0;
 

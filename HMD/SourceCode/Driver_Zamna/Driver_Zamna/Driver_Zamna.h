@@ -1,17 +1,17 @@
-﻿// Driver_Zamna.h : Driver_Zamna DLL의 기본 헤더 파일입니다.
+﻿// Driver_Zamna.h : main header file for the Driver_Zamna DLL
 //
 
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "PCH에 대해 이 파일을 포함하기 전에 'stdafx.h'를 포함합니다."
+	#error "include 'stdafx.h' before including this file for PCH"
 #endif
 
-#include "resource.h"		// 주 기호입니다.
+#include "resource.h"		// main symbols
 
 
 // CDriver_ZamnaApp
-// 이 클래스의 구현을 보려면 Driver_Zamna.cpp를 참조하십시오.
+// See Driver_Zamna.cpp for the implementation of this class
 //
 
 class CDriver_ZamnaApp : public CWinApp
@@ -19,7 +19,7 @@ class CDriver_ZamnaApp : public CWinApp
 public:
 	CDriver_ZamnaApp();
 
-// 재정의입니다.
+// Overrides
 public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();

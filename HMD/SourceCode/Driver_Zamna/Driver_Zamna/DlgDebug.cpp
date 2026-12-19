@@ -1,4 +1,4 @@
-﻿// DlgDebug.cpp : 구현 파일입니다.
+﻿// DlgDebug.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CDlgDebug 대화 상자입니다.
+// CDlgDebug dialog
 
 IMPLEMENT_DYNAMIC(CDlgDebug, CDialogEx)
 
@@ -41,23 +41,23 @@ BEGIN_MESSAGE_MAP(CDlgDebug, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CDlgDebug 메시지 처리기입니다.
+// CDlgDebug message handlers
 
 
 BOOL CDlgDebug::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO: Add extra initialization here
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CDlgDebug::PostNcDestroy()
 {
-	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
+	// TODO: Add your specialized code here and/or call the base class
 	delete this;
 	CDialogEx::PostNcDestroy();
 }
@@ -65,7 +65,7 @@ void CDlgDebug::PostNcDestroy()
 
 void CDlgDebug::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	KillTimer(0);
 	m_Serial.CommProcess();
 	if (m_Serial.isBufferEmpty() == false) {
@@ -106,53 +106,53 @@ void CDlgDebug::SendFrame(int Command)
 
 void CDlgDebug::OnBnClickedButton1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x10);
 }
 
 void CDlgDebug::OnBnClickedButton2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x11);
 }
 
 
 void CDlgDebug::OnBnClickedButton3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x12);
 }
 
 
 void CDlgDebug::OnBnClickedButton4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x13);
 }
 
 
 void CDlgDebug::OnBnClickedButton5()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x20);
 }
 
 
 void CDlgDebug::OnBnClickedButton6()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x21);
 }
 
 
 void CDlgDebug::OnBnClickedButton7()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x50);
 }
 
 void CDlgDebug::OnBnClickedButton8()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x51);
 }

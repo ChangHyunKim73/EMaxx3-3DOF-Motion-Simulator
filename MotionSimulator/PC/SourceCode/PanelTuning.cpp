@@ -1,4 +1,4 @@
-﻿// PanelTuning.cpp : 구현 파일입니다.
+﻿// PanelTuning.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPanelTuning 대화 상자입니다.
+// CPanelTuning dialog
 
 IMPLEMENT_DYNAMIC(CPanelTuning, CMSPanel)
 
@@ -51,14 +51,14 @@ BEGIN_MESSAGE_MAP(CPanelTuning, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelTuning 메시지 처리기입니다.
+// CPanelTuning message handlers
 
 
 BOOL CPanelTuning::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	m_TabList.m_OrientationSize = 0;
 	m_TabList.m_clrSelectTab = RGB(73, 78, 89);//RGB(38,43,52);
 	m_TabList.m_clrTab = RGB(21, 24, 30);
@@ -93,13 +93,13 @@ BOOL CPanelTuning::OnInitDialog()
 	ListupParameter();
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CPanelTuning::PostNcDestroy()
 {
-	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
+	// TODO: Add your specialized code here and/or call the base class
 	delete this;
 	CMSPanel::PostNcDestroy();
 }
@@ -107,7 +107,7 @@ void CPanelTuning::PostNcDestroy()
 
 void CPanelTuning::OnBnClickedButtonUpdate()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWaitCursor cur;
 	UpdateParameter();
 	gINI.Save();
@@ -117,7 +117,7 @@ void CPanelTuning::OnBnClickedButtonUpdate()
 
 void CPanelTuning::OnBnClickedOptLevel1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	UpdateParameter();
 	m_PageTuningAxis.m_nCurrentUserMode = 0;
 	m_PageTuningMotion.m_nCurrentUserMode = 0;
@@ -127,7 +127,7 @@ void CPanelTuning::OnBnClickedOptLevel1()
 
 void CPanelTuning::OnBnClickedOptLevel2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	UpdateParameter();
 	m_PageTuningAxis.m_nCurrentUserMode = 1;
 	m_PageTuningMotion.m_nCurrentUserMode = 1;
@@ -137,7 +137,7 @@ void CPanelTuning::OnBnClickedOptLevel2()
 
 void CPanelTuning::OnBnClickedOptLevel3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	UpdateParameter();
 	m_PageTuningAxis.m_nCurrentUserMode = 2;
 	m_PageTuningMotion.m_nCurrentUserMode = 2;
@@ -172,7 +172,7 @@ void CPanelTuning::UpdateParameter()
 
 void CPanelTuning::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	/*
 	UINT tPos;
 	if (pScrollBar->m_hWnd == m_Slider_VibrationIdle.m_hWnd) tPos = gVision.m_Brightness[m_CurrentCameraNo];

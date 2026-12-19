@@ -1,27 +1,27 @@
 ﻿#pragma once
 #include "MSControl/MSButton8.h"
 
-// CDlgWeightConfig 대화 상자입니다.
+// CDlgWeightConfig dialog
 
 class CDlgWeightConfig : public CMSDialog
 {
 	DECLARE_DYNAMIC(CDlgWeightConfig)
 
 public:
-	CDlgWeightConfig(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CDlgWeightConfig(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CDlgWeightConfig();
 
 	int m_DOFno;
 	double m_WeightMinusFactor;
 	double m_WeightPlusFactor;
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_WEIGHT_CONFIG };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

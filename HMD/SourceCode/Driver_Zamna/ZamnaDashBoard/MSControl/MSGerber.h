@@ -18,8 +18,8 @@ public:
 	struct _gerber_buffer{
 		BYTE	nType;	//0:line , 1:arc , 2:aperture
 		bool	bSwitch;
-		double	x,y;//ARC일 때 호의 원점을 가리킨다.
-		double	angle;// ARC의 회전각을 나타낸다.
+		double	x,y;//For ARC, points to the start point of the arc
+		double	angle;// Rotation angle of the ARC
 	};
 
 	struct _XY {

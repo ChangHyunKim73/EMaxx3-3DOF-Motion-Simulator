@@ -59,7 +59,7 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 	m_bExitGame = false;
 	int nStep = 0;
 	_TimerReset(m_Timer);
-	//(16비트 데이터를 넣을 때 상위하위바이트를 거꾸로 넣어야 한다, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(When putting 16-bit data, the high and low bytes must be put in reverse order, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendBuffer[0] = 'N';
 	//Message Type : Get Telemetry  0x5 
@@ -76,9 +76,9 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 	m_SendBuffer[9] = 'L';
 
 	while (IsStopped() == FALSE) {
-		//CAsyncSocket의 이벤트는 Thread내에서 처리가 되지 않고 메세지 기반의 Thread에서 가능한다.
-		// cbythead를 사용하고자 한다면 메세지 펌핑을 해야한다.
-		//socket message 처리
+		//CAsyncSocket events are not handled inside a Thread; they work only in a message-based Thread.
+		// To use cbythead, message pumping is required.
+		//Socket message handling
 		if (PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
 			TranslateMessage(&Msg);
 			DispatchMessage(&Msg);
@@ -86,7 +86,7 @@ unsigned int CPluginNoLimits2::ThreadFunction()
 
 		if (m_bCreateSocket == false) {
 			if (!Create()) {
-				//AfxMessageBox("Socket을 생성할 수 없으므로 통신은 할 수 없습니다.",MB_OK + MB_ICONEXCLAMATION);
+				//AfxMessageBox("Cannot create the socket, so communication is not possible.",MB_OK + MB_ICONEXCLAMATION);
 				m_bCreateSocket = false;
 				Sleep(1000);
 			}
@@ -245,9 +245,9 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 			case 1:
 				if (m_TelemetryData.CurrentRenderFrame != 0) {// Game start
 
-					// 갑자기 부호가 바뀌면
+					// If the sign suddenly changes
 					if (m_bEventSignChange == false) {
-						if (fabs(m_PreviousPitchAngle - m_TelemetryData.RotationX) > 0.2) {//0.25부터 갑자기 부호가 바뀐다
+						if (fabs(m_PreviousPitchAngle - m_TelemetryData.RotationX) > 0.2) {//The sign suddenly changes starting from 0.25
 							m_bEventSignChange = true;
 							m_AngleSign = m_TelemetryData.RotationX >= 0 ? 1 : -1;
 							m_ConvertSign = -1;
@@ -263,16 +263,16 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_Speed = m_TelemetryData.Speed;
 					m_Geometry.m_EnginRPM = 0;
 
-					//초기 시작시 쓰레기값이 들어와서 1보다 작은 값으로 필터링 함
-					// 기존방식 (쇼미더VR)
+					//Garbage values come in at initial startup, so filter out values smaller than 1
+					// Previous method (ShowMeTheVR)
 					
-					// 새로운방식
+					// New method
 
-					// ConvertEulerAngle함수는 정확히 각도를 구하지만 360회전할 때 문제가 발생되어 사용할 수 없음
+					// The ConvertEulerAngle function computes angles accurately but has a problem at 360 rotation, so it cannot be used
 					m_Geometry.m_Roll = 0;
 					m_Geometry.m_Pitch = (m_TelemetryData.RotationX) * -_CONVERT_RAD_PITCH * m_ConvertSign * 1.5;
 					
-					//속도에 따라 Pitch를 작게 작용하고 Surge가 더 강하게 느끼도록, 속도가 60Km이상일 때 Pitch는 20%만 처리
+					//Apply less Pitch depending on speed so Surge is felt more strongly; at 60 km/h or more, process only 20% of Pitch
 					if (m_TelemetryData.Speed > 0) {
 						double ratio = 0.2;
 						if (m_TelemetryData.Speed < 60) ratio = 1 - (m_TelemetryData.Speed / 60 * 0.8);
@@ -282,12 +282,12 @@ void CPluginNoLimits2::OnReceive(int nErrorCode)
 					m_Geometry.m_Sway = m_TelemetryData.GForceX * 125;
 					m_Geometry.m_Surge = (1 - m_TelemetryData.GForceY);
 					if(m_Geometry.m_Surge >= 0) m_Geometry.m_Surge *= 40;
-					if (m_Geometry.m_Surge < 0) m_Geometry.m_Surge *= 80;//가속에 대해 더 크게느끼도록
+					if (m_Geometry.m_Surge < 0) m_Geometry.m_Surge *= 80;//So that acceleration is felt more strongly
 					
 
 					m_PreviousPitchAngle = m_TelemetryData.RotationX;
 
-					//아래로 가속은 강하게 느끼게 하고 위쪽으로는 약하게 걸어 롤러코스터가 경사가 큰곳을 천천히 올라갈 때 Pitch가 잘 표현되도록
+					//Make downward acceleration felt strongly and upward weakly so that Pitch is well expressed when a roller coaster slowly climbs a steep slope
 					if(m_TelemetryData.GForceZ < 0) m_Geometry.m_Heave = m_TelemetryData.GForceZ * 100;
 					else m_Geometry.m_Heave = m_TelemetryData.GForceZ * 25;
 
@@ -365,7 +365,7 @@ void CPluginNoLimits2::ConvertTelemetry(u8 *pData)
 	m_TelemetryData.CurrentTrain = Convert8toS32(&pData[20]);
 	m_TelemetryData.CurrentCar = Convert8toS32(&pData[24]);
 	m_TelemetryData.CurrentSeat = Convert8toS32(&pData[28]);
-	m_TelemetryData.Speed = (FLOAT)fabs(_CONVERT_SPEED_MILE_KM(Convert8toF32(&pData[32])));// Shuttle rail의 경우 속도가 음수로 나오는 경우도 있다.
+	m_TelemetryData.Speed = (FLOAT)fabs(_CONVERT_SPEED_MILE_KM(Convert8toF32(&pData[32])));// On a Shuttle rail the speed can also be negative.
 	m_TelemetryData.PositionX = Convert8toF32(&pData[36]);
 	m_TelemetryData.PositionY = Convert8toF32(&pData[40]);
 	m_TelemetryData.PositionZ = Convert8toF32(&pData[44]);
@@ -414,7 +414,7 @@ bool CPluginNoLimits2::SetAttractionMode(bool bMode)
 {
 	if (m_bSendCommand) return false;
 
-	//(16비트 데이터를 넣을 때 상위하위바이트를 거꾸로 넣어야 한다, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(When putting 16-bit data, the high and low bytes must be put in reverse order, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendCommand[0] = 'N';
 	//Message Type : Get Telemetry  0x5 
@@ -443,7 +443,7 @@ bool CPluginNoLimits2::LoadPark(CString ParkName)
 	sParkName.Replace("\\", "/");
 	int Index, Length = sParkName.GetLength();
 
-	//(16비트 데이터를 넣을 때 상위하위바이트를 거꾸로 넣어야 한다, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
+	//(When putting 16-bit data, the high and low bytes must be put in reverse order, ex) 0x1234-> m_SendBuffer[0] = 0x12, m_SendBuffer[1] = 0x34;
 	//Start Code
 	m_SendCommand[0] = 'N';
 	//Message Type : Get Telemetry  0x5 

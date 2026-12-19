@@ -1,14 +1,14 @@
 ﻿#pragma once
 
 
-// CPanelSetup 대화 상자입니다.
+// CPanelSetup dialog
 
 class CPanelSetup : public CMSPanel
 {
 	DECLARE_DYNAMIC(CPanelSetup)
 
 public:
-	CPanelSetup(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CPanelSetup(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CPanelSetup();
 
 	void ListupParameter();
@@ -18,13 +18,13 @@ public:
 
 	bool m_bModify;
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PANEL_SETUP };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

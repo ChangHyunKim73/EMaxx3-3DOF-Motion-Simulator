@@ -97,7 +97,7 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.2);
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData.mLocalAcceleration[2] * 0.4);
 
-						// 경사 또는 비탈길의 느낌처리
+						// Handle the feel of slopes or hills
 						m_Geometry.m_Roll = (m_TelemetryData.mOrientation[2] * _CONVERT_RAD_ROLL);
 						m_Geometry.m_Pitch = -(m_TelemetryData.mOrientation[0] * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -113,11 +113,11 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 							m_TelemetryData.mLocalAcceleration[1] * 0.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData.mLocalAcceleration[1] * 0.2);
 
 
-						// tacking loss 처리
+						// tracking loss handling
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 6.0, m_TelemetryData.mLocalAcceleration[0] * 0.15);
 
-						// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
+						// While driving at 60 km or more, generate fine vibration to handle sections of road where no vibration occurs at all
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.mSpeed);
 							if (speed > 60) {
@@ -142,7 +142,7 @@ unsigned int CPluginProjectCars2_SharedMemory::ThreadFunction()
 						}
 						else {
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Express the car's vibration when releasing the accelerator at the starting line before the start
 																													
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.mRpm > 0)

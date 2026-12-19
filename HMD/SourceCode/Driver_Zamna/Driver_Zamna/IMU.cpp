@@ -3,7 +3,7 @@
 #include <math.h>
 #include <memory.h>
 
-// 참고사이트 http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
+// Reference site http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
 
 //#define _TEST
 
@@ -39,7 +39,7 @@ GetLinearAccelInWorld(&accelWorld, &accelReal, &q);
 */
 
 // MPU-9250
-// Direction : 전후진:Z(Roll) , 좌우:X(Pitch) , 위아래:Y(Yaw)  -> 방향을 회전축이라 생각하면 이해하기 쉽다.
+// Direction : forward/backward: Z(Roll) , left/right: X(Pitch) , up/down: Y(Yaw)  -> easier to understand if you think of each direction as a rotation axis
 
 #pragma data_seg(".sharememory")
 double CIMU::m_Bias_Accel[3] = { 0, };
@@ -328,9 +328,9 @@ void CIMU::GetGravity(float *gravity)
 
 void CIMU::GetEuler(float *data)
 {
-	//roll -> 위아래회전이동(pitch)
-	//pitch->좌우회전이동(yaw)
-	//Yaw->roll움직임(앞을 보고있고 머리를 왼쪽오른쪽 갸우뚱하는상황)
+	//roll -> up/down rotation (pitch)
+	//pitch -> left/right rotation (yaw)
+	//Yaw -> roll motion (looking straight ahead and tilting the head left/right)
 #ifdef _TEST
 	static float roll = 0, pitch = 0, yaw = 0;// 90 * 3.141592 / 180.0;
 	static clock_t timer = 0;
@@ -377,9 +377,9 @@ void CIMU::GetEuler(float *data)
 void CIMU::GetPosistion(float *data)
 {
 #ifdef _TEST
-	// x : 좌우이동
-	// y : 위아래이동
-	// z : 앞뒤이동
+	// x : left/right movement
+	// y : up/down movement
+	// z : forward/backward movement
 	static float x = 0, y = 0, z= 0;
 	static clock_t timer = 0;
 	static int step = 0;
@@ -609,7 +609,7 @@ void CIMU::UpdateGyroSensor6DOF(float *Gyro,float *Accel)
 	Gyro[2] -= 0.777;
 	Accel[0] += 0.015;
 	Accel[1] += 0.045;
-	Accel[2] -= (1.012 - 1.0);//중력 값 제거 1G=9.8mm/sec2
+	Accel[2] -= (1.012 - 1.0);//Remove gravity value 1G=9.8mm/sec2
 
 	
 	m_fdata[GYRO][0] = Deg2Rad(Gyro[0]);
@@ -629,7 +629,7 @@ void CIMU::UpdateGyroSensor9DOF(float *Gyro, float *Accel, float *Compass)
 	Gyro[2] -= 0.777;
 	Accel[0] += 0.015;
 	Accel[1] += 0.045;
-	Accel[2] -= (1.012 - 1.0);//중력 값 제거 1G=9.8mm/sec2
+	Accel[2] -= (1.012 - 1.0);//Remove gravity value 1G=9.8mm/sec2
 
 
 	Compass[0] = (Compass[0] - 296.879) * 1.034;//pitch
@@ -877,7 +877,7 @@ void CIMU::Update9DOF(float sampleTime)
 
 // ax,ay,az : Acceleration [G]
 // gx,gy,gz : Gyro [degree/sec] -> conert to Radian
-// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Tesla값에 100을 나누면 Gauss 단위로 바뀐다.
+// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), dividing the Tesla value by 100 converts it to Gauss
 void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, float az, float gx, float gy, float gz, float mx, float my, float mz)
 {
 	float g1 = g[0], g2 = g[1], g3 = g[2], g4 = g[3];   // short name local variable for readability
@@ -915,7 +915,7 @@ void CIMU::MadgwickQuaternionUpdate(float samplingTime, float ax, float ay, floa
 	gz -= 0.777;
 	ax += 0.015;
 	ay += 0.045;
-	az -= (1.012 - 1.0);//중력 값 제거 1G=9.8mm/sec2
+	az -= (1.012 - 1.0);//Remove gravity value 1G=9.8mm/sec2
 	mx = (mx - 296.879) * 1.034;
 	my = (my + 300.361) * 0.892;
 	mz = (mz + 173.179) * 1.097;
@@ -1038,7 +1038,7 @@ void CIMU::MahonyQuaternionUpdate(float samplingTime, float ax, float ay, float 
 	gz -= 0.777;
 	ax += 0.015;
 	ay += 0.045;
-	az -= (1.012 - 1.0);//중력 값 제거 1G=9.8mm/sec2
+	az -= (1.012 - 1.0);//Remove gravity value 1G=9.8mm/sec2
 	mx = (mx - 296.879) * 1.034;
 	my = (my + 300.361) * 0.892;
 	mz = (mz + 173.179) * 1.097;

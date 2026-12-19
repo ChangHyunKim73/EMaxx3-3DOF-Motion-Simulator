@@ -26,7 +26,7 @@ public:
 
 	CString m_strValue;
 private:
-	bool m_bFirstKeyIn;//키보드를 처음 누르는건지
+	bool m_bFirstKeyIn;//Whether this is the first key press
 	
 
 // Dialog Data

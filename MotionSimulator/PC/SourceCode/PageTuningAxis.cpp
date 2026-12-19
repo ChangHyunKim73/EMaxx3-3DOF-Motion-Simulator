@@ -1,4 +1,4 @@
-﻿// PageTuningAxis.cpp : 구현 파일입니다.
+﻿// PageTuningAxis.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPageTuningAxis 대화 상자입니다.
+// CPageTuningAxis dialog
 
 IMPLEMENT_DYNAMIC(CPageTuningAxis, CMSTabPage)
 
@@ -49,14 +49,14 @@ BEGIN_MESSAGE_MAP(CPageTuningAxis, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTuningAxis 메시지 처리기입니다.
+// CPageTuningAxis message handlers
 
 
 BOOL CPageTuningAxis::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	m_edtPowerLimit.SetRange(1, 128);
 	m_edtGainP_Up.SetRange(0.0, 9.99);
 	m_edtGainP_Down.SetRange(0.0, 9.99);
@@ -67,7 +67,7 @@ BOOL CPageTuningAxis::OnInitDialog()
 
 	ListupParameter();
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 

@@ -45,12 +45,12 @@ void CMotionFilter::InitializeFilter()
 	m_bTractionLossEffect = false;
 	m_TractionLossDirection = _TRACTION_LOSS_DIR_CENTER;
 	m_TractionLossPosition = 0;
-	m_TractionLossHomingSpeed = 0.4;//3초안에 원점이동 128(총 이동거리) / (3000msec (이동시간) / 10msec (sampling time))
+	m_TractionLossHomingSpeed = 0.4;//Return to the home position within 3 sec: 128 (total travel) / (3000msec (travel time) / 10msec (sampling time))
 
 	m_bJumpEffect = false;
 	m_JumpCheckCount = 0;
 	m_JumpPrevSuspensionPosition = -9999;
-	m_JumpeffectSuspensionReference = -80;// -140;// dirt rally 기준
+	m_JumpeffectSuspensionReference = -80;// -140;// dirt rally basis
 	m_JumpCarPositionZReference = 0;
 	m_JumpCarPositionRollReference = 0;
 	m_JumpCarPositionPitchReference = 0;
@@ -97,7 +97,7 @@ double CMotionFilter::Do_CollisionFilter(int DOF, double Value)
 
 	if (m_bCollisionEffect[DOF] == false) {
 		if (m_SumDelta_Collision[DOF] >= m_CollisionLevel[DOF] || m_SumDelta_Collision[DOF] <= -m_CollisionLevel[DOF]) {
-			// Heave의 경우 점핑 후 착지시에만 충돌처리함
+			// For Heave, handle collision only when landing after a jump
 			if (DOF == _DOF_HEAVE && m_SumDelta_Collision[DOF] >= m_CollisionLevel[DOF]) {
 				m_SumDelta_Collision[DOF] = 0;
 				return 0;
@@ -129,7 +129,7 @@ double CMotionFilter::Do_TractionLossFilterSway(double GForceLateral, double GFo
 	double VectorAccel = sqrt(pow(GForceLateral, 2) + pow(GForceLongitudinal, 2));
 
 
-	if (fabs(GForceLateral) > fabs(GForceLongitudinal / 1.5) && // 직선미끄럼보다 회전미끄럼이 커야  traction loss 로 본다
+	if (fabs(GForceLateral) > fabs(GForceLongitudinal / 1.5) && // Traction loss is detected when rotational slip is larger than straight-line slip
 		VectorAccel > 2.5 && VectorAccel < 6 && m_bCollisionEffect[0] == false && m_bCollisionEffect[1] == false && m_bCollisionEffect[2] == false && fabs(Sway) > 20) {
 		m_bTractionLossEffect = true;
 		m_TractionLossDirection = Sway > 0 ? _TRACTION_LOSS_DIR_RIGHT : _TRACTION_LOSS_DIR_LEFT;
@@ -170,8 +170,8 @@ double CMotionFilter::Do_TractionLossFilterYaw(double YawAcceleration)
 	return m_TractionLossPosition * (m_TractionLossDirection == _TRACTION_LOSS_DIR_LEFT ? -1 : 1);
 }
 
-// GripAverage 0 : 완전 미끄러짐
-// GripAverage 255 : 온전히 마찰됨
+// GripAverage 0 : fully slipping
+// GripAverage 255 : fully gripping
 double CMotionFilter::Do_TractionLossFilterTireGrip(double GripAverage,double Sway)
 {
 	GripAverage = (255.0 - fabs(GripAverage)) / 255.0 * 100.0;

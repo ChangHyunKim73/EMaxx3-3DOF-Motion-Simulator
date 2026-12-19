@@ -1,31 +1,31 @@
 ﻿
-// ZamnaDashBoardDlg.h : 헤더 파일
+// ZamnaDashBoardDlg.h : header file
 //
 
 #pragma once
 
 
-// CZamnaDashBoardDlg 대화 상자
+// CZamnaDashBoardDlg dialog
 class CZamnaDashBoardDlg : public CMSPanel
 {
-// 생성입니다.
+// Construction
 public:
-	CZamnaDashBoardDlg(CWnd* pParent = NULL);	// 표준 생성자입니다.
+	CZamnaDashBoardDlg(CWnd* pParent = NULL);	// Standard constructor
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_ZAMNADASHBOARD_DIALOG };
 #endif
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV support
 
 
-// 구현입니다.
+// Implementation
 protected:
 	HICON m_hIcon;
 
-	// 생성된 메시지 맵 함수
+	// Generated message map functions
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnPaint();

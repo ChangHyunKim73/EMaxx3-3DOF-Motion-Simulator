@@ -1,4 +1,4 @@
-﻿// PageTuningMotion.cpp : 구현 파일입니다.
+﻿// PageTuningMotion.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 #include "DlgWeightConfig.h"
 
-// CPageTuningMotion 대화 상자입니다.
+// CPageTuningMotion dialog
 
 IMPLEMENT_DYNAMIC(CPageTuningMotion, CMSTabPage)
 
@@ -110,14 +110,14 @@ BEGIN_MESSAGE_MAP(CPageTuningMotion, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTuningMotion 메시지 처리기입니다.
+// CPageTuningMotion message handlers
 
 
 BOOL CPageTuningMotion::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 
 	int Index;
 
@@ -199,7 +199,7 @@ BOOL CPageTuningMotion::OnInitDialog()
 	}
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
@@ -287,7 +287,7 @@ void CPageTuningMotion::UpdateParameter()
 
 void CPageTuningMotion::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	for (int Index = 0; Index < 6; Index++) {
 		if (m_pSliderScale[Index]->m_hWnd == pScrollBar->m_hWnd) {
 			m_plblScale[Index]->SetText(_T("%d"), m_pSliderScale[Index]->GetPos());
@@ -314,7 +314,7 @@ void CPageTuningMotion::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBa
 
 void CPageTuningMotion::OnBnClickedButtonReset()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
 		for (int Index = 0; Index < 6; Index++) {
 			m_pSliderScale[Index]->SetPos(100);
@@ -329,7 +329,7 @@ void CPageTuningMotion::OnBnClickedButtonReset()
 
 void CPageTuningMotion::OnBnClickedButtonReset2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
 		for (int Index = 0; Index < 4; Index++) {
 			m_pSliderMotionFilter[Index]->SetPos(100);
@@ -341,7 +341,7 @@ void CPageTuningMotion::OnBnClickedButtonReset2()
 
 void CPageTuningMotion::OnBnClickedButtonReset3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (gMsgBox.MsgBox(_T("Reset"), _T("Are you sure?\nParameter will set default value."), MB_YESNO) == IDYES) {
 		m_Slider_Wind_MaxPower.SetPos(255);
 		m_Slider_Wind_MinPower.SetPos(0);
@@ -358,7 +358,7 @@ void CPageTuningMotion::OnBnClickedButtonReset3()
 
 void CPageTuningMotion::OnBnClickedBtnWeight()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWnd *pWnd = GetFocus();
 	if (pWnd && pWnd->GetSafeHwnd()) {
 		int Index = -1;

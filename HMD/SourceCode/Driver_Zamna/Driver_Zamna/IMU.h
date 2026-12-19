@@ -16,7 +16,7 @@ REVISION HISTORY
 2019-07-30  : Porting to C++ class by KIM CHANG HYUN
 ------------------------------------------------------------------------------*/
 
-// 참고사이트 http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
+// Reference site http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/  
 
 typedef unsigned char   UINT8;
 typedef unsigned short  UINT16;

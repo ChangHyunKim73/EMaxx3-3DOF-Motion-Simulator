@@ -115,7 +115,7 @@ int CSerialComm::PortOpen(int port, int brate)
 		MessageBox(NULL,msgStr,_T("Error"),MB_OK); 
 		return 0;
 	} 
-	SetCommPort(brate,1);//time out을 반드시 1이상으로 해야함.
+	SetCommPort(brate,1);//The timeout must be 1 or greater
 	SetupComm(m_hComm, COMM_BUFFER_LENGTH, COMM_BUFFER_LENGTH);
 	PurgeComm(m_hComm,PURGE_TXABORT|PURGE_TXCLEAR|PURGE_RXABORT|PURGE_RXCLEAR);
 	ClearBuffer();

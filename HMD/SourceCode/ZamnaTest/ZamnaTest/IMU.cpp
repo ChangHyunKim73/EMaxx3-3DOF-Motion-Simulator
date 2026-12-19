@@ -746,7 +746,7 @@ void CIMU::Update9DOF(double sampleTime)
 
 // ax,ay,az : Acceleration [G]
 // gx,gy,gz : Gyro [degree/sec] -> conert to Radian
-// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), Tesla값에 100을 나누면 Gauss 단위로 바뀐다.
+// mx,my,mz : Magnetometer [Gauss]  0.1uT(Tesla)->1mG(Gauss), dividing the Tesla value by 100 converts it to Gauss
 void CIMU::MadgwickQuaternionUpdate(double samplingTime, double ax, double ay, double az, double gx, double gy, double gz, double mx, double my, double mz)
 {
 	double g1 = g[0], g2 = g[1], g3 = g[2], g4 = g[3];   // short name local variable for readability

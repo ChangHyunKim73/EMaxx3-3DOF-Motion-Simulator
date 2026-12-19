@@ -57,7 +57,7 @@ public:
 	vector <_dxf_buffer *> m_dxfbuffer;
 	_block	m_dxfBlocks[_MAX_BLOCK_COUNT];
 	int		m_nBlockCount;
-	bool	m_bProcessingInBlock;//Block처리 중인가?
+	bool	m_bProcessingInBlock;//Is a block being processed?
 	double	m_offsetX,m_offsetY;
 
 	void	ClearDXFBuffer();

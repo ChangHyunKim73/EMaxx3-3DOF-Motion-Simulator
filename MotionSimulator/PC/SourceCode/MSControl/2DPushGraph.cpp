@@ -747,7 +747,7 @@ void C2DPushGraph::internal_DrawLines(CDC &dc, CRect& rect,long Offset)
 
 
 		/* Now prepare to draw the line or bar */
-		penLine.CreatePen(PS_SOLID, 1, m_aLines[n]->crLine);	// 펜 굵기
+		penLine.CreatePen(PS_SOLID, 1, m_aLines[n]->crLine);	// Pen thickness
 
 
 		pOldPen = dc.SelectObject(&penLine);
@@ -964,7 +964,7 @@ bool C2DPushGraph::RedrawGraph()
 
 void C2DPushGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (nSBCode >= SB_LINELEFT && SB_LINELEFT <= SB_PAGERIGHT) {
 		m_ScrollOffset = m_ScrollBar.GetScrollPos();
 	}
@@ -1015,12 +1015,12 @@ void C2DPushGraph::UpdateScrollBar()
 	if (MaxPos < 1) MaxPos = 1;
 	m_ScrollBar.SetScrollRange(1, MaxPos);
 
-	//마지막위치로 설정하고자 할 때 아래코드 사용
+	//Use the code below to set to the last position
 	//m_ScrollBar.SetScrollPos(MaxPos);
 	//m_ScrollOffset = MaxPos / m_ScrollScale;
 	//if (m_ScrollOffset < 0) m_ScrollOffset = 0;
 
-	//처음위치로 설정하고자 할 때
+	//To set to the first position
 	m_ScrollBar.SetScrollPos(1);
 	m_ScrollOffset = 0;
 }

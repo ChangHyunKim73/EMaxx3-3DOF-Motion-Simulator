@@ -50,18 +50,18 @@ public:
 	double	m_LowPassFilterRatio[_MAX_DOF];
 	double	m_LowPassFilterScale[_MAX_DOF];
 
-	bool m_bTractionLossEffect;				// Traction loss가 발생했나?
-	int m_TractionLossDirection;			// 발생방향 
-	double m_TractionLossPosition;			// Traction loss 모터축 이동위치
-	double m_TractionLossHomingSpeed;		// Traction loss 해제로 인해 원점으로 돌아갈 때 속도
+	bool m_bTractionLossEffect;				// Has traction loss occurred?
+	int m_TractionLossDirection;			// Direction of occurrence 
+	double m_TractionLossPosition;			// Motor axis position during traction loss
+	double m_TractionLossHomingSpeed;		// Speed when returning to home position after traction loss is released
 
 	bool m_bJumpEffect;
-	double m_JumpPrevSuspensionPosition;	// 4개의 서스펜션 평균위치 이전값
+	double m_JumpPrevSuspensionPosition;	// Previous average position of the 4 suspensions
 	int	m_JumpCheckCount;
-	double m_JumpeffectSuspensionReference;	// 점프 시 4개의 Suspension이 최대로 길어진 상태의 평균값	
-	double m_JumpCarPositionZReference;		// 점프 시작 시 차의 높이값
-	double m_JumpCarPositionRollReference;	// 점프 시작 시 롤각도
-	double m_JumpCarPositionPitchReference;	// 점프 시작 시 피치각도
+	double m_JumpeffectSuspensionReference;	// Average value when all 4 suspensions are at maximum extension during a jump	
+	double m_JumpCarPositionZReference;		// Vehicle height at jump start
+	double m_JumpCarPositionRollReference;	// Roll angle at jump start
+	double m_JumpCarPositionPitchReference;	// Pitch angle at jump start
 
 	//Washout filter
 	int m_WashoutStep[_MAX_DOF];

@@ -14,7 +14,7 @@ CPluginDirt2::CPluginDirt2()
 	m_MotionFilter.m_CollisionLevel[_DOF_SURGE] = 70;
 	m_MotionFilter.m_CollisionLevel[_DOF_SWAY] = 70;
 	m_MotionFilter.m_CollisionLevel[_DOF_HEAVE] = 70;
-	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//저속 서스펜션 조절 필터
+	m_MotionFilter.m_LowPassFilterRatio[7] = 0.1;//Low-speed suspension adjustment filter
 }
 
 
@@ -127,11 +127,11 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 				break;
 			case 2:
 				if (m_TelemetryData->Time != 0) {// Game start
-												 //차체중심을 기준으로 처리하면 사람이 느끼는 체감과 다르게 느껴진다. 사용하면 안됨
+												 //Processing relative to the vehicle body center feels different from what a person perceives. Do not use
 												 /*
 												 m_Geometry.m_Yaw = m_TelemetryData->Yaw * 100.0 + 128;
-												 m_Geometry.m_Roll = (fabs(m_TelemetryData->Roll) * 180.0 / _PI - 90) / 16.46 * 128.0 + 128;//최대각 16.46
-												 m_Geometry.m_Pitch = -(m_TelemetryData->Pitch * 180.0 / _PI) / 7.69 * 128.0 * 2 + 128;//최대각 7.69
+												 m_Geometry.m_Roll = (fabs(m_TelemetryData->Roll) * 180.0 / _PI - 90) / 16.46 * 128.0 + 128;//max angle 16.46
+												 m_Geometry.m_Pitch = -(m_TelemetryData->Pitch * 180.0 / _PI) / 7.69 * 128.0 * 2 + 128;//max angle 7.69
 												 m_Geometry.m_Heave = cos(m_TelemetryData->Roll) * m_TelemetryData->Acceleration[1] * 100.0 + 128;
 												 */
 					
@@ -146,11 +146,11 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 
 					m_Geometry.m_SuspensionPitch = m_MotionFilter.Do_HighPassFilter(_DOF_SURGE, (((m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionFrontRight) / 2.0) -
 						((m_TelemetryData->PositionofSuspensionRearLeft + m_TelemetryData->PositionofSuspensionRearRight) / 2.0)) * 5.0);
-					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch *= (m_TelemetryData->Speed / 60);//저속일 때 너무 달가닥 거려 속도가 느릴수록 서스펜션 적용안함
+					if (m_TelemetryData->Speed < 60) m_Geometry.m_SuspensionPitch *= (m_TelemetryData->Speed / 60);//Suspension rattles too much at low speed, so apply less suspension the slower the speed
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -20);
 					m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->GForceLongitudinal * -60) + CollisionPitch;
 
-					// 경사 또는 비탈길의 느낌처리   - (m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH)
+					// Handle the feel of slopes or hills   - (m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH)
 					m_Geometry.m_Roll = -(m_TelemetryData->RollVector[1] * _CONVERT_RAD_ROLL_HALF);
 					m_Geometry.m_Pitch = -(m_TelemetryData->PitchVector[1] * _CONVERT_RAD_PITCH);
 					m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -176,21 +176,21 @@ void CPluginDirt2::OnReceive(int nErrorCode)
 						}
 					}
 
-					// tacking loss 처리
+					// Tracking loss handling
 					m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterSway(m_TelemetryData->GForceLateral, m_TelemetryData->GForceLongitudinal, m_TelemetryData->GForceLateral * 6);
-					// jump시 Heave에 대한 차량 높이 처리
+					// Handle vehicle height for Heave when jumping
 					double jumpvector = m_MotionFilter.Do_JumpFilter(
 						(m_TelemetryData->PositionofSuspensionFrontLeft + m_TelemetryData->PositionofSuspensionRearLeft
 							+ m_TelemetryData->PositionofSuspensionFrontRight + m_TelemetryData->PositionofSuspensionRearRight) / 4, m_TelemetryData->Position[1], m_TelemetryData->RollVector[1], m_TelemetryData->PitchVector[1]);
 					m_Geometry.m_Heave += jumpvector;
 					if (m_MotionFilter.m_bJumpEffect == true) {
 						m_Geometry.m_Roll += (m_MotionFilter.m_JumpCarPositionRollReference - m_TelemetryData->RollVector[1]) * _CONVERT_RAD_ROLL_HALF;
-						// 경사 또는 비탈길의 느낌처리를 이미 했으므로 삭제
-						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//착지 중에 아래까지 완전히 내려가 있으면 땅에 닿을 때의 충격표현이 안될 수 있어 제한해야한다. 
+						// Removed because the feel of slopes or hills is already handled
+						if (m_Geometry.m_Heave < (50 - 127)) m_Geometry.m_Heave = (50 - 127);//If it is fully lowered during landing, the impact when touching the ground may not be expressed, so it must be limited. 
 					}
 
-					// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
-					// 점프 중에는 노면에 닿아 있지 않으므로 진동처리를 하지 않는다.
+					// When driving at 60 km/h or more, generate fine vibration to handle road sections that would otherwise have no vibration at all.
+					// Do not apply vibration while jumping because the car is not touching the road surface.
 					if (m_MotionFilter.m_bJumpEffect == false && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 						double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData->Speed);
 						if (speed > 60) {
@@ -222,8 +222,8 @@ extfunc:;
 
 
 /*
-// Simtools Dirt2 Plugin에서 발췌
-// extdata='0' 조건
+// Excerpted from the Simtools Dirt2 Plugin
+// extdata='0' condition
 
 Private MyOutsim_Internal As New OutSim
 Private Structure OutSim

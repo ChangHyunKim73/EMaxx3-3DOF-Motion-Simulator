@@ -93,11 +93,11 @@ unsigned int CPluginFSX::ThreadFunction()
 					}
 					{
 						m_Geometry.m_Roll = m_MotionFilter.Do_LowPassFilter(0, -m_TelemetryData.PlaneRoll) + 128;//
-						if(m_TelemetryData.PlaneOnGround == 1.0) //이륙전일 떄
-							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-						else //이륙후
-							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
+						if(m_TelemetryData.PlaneOnGround == 1.0) //before takeoff
+							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
+						else //after takeoff
+							m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
 						m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 
 						//engin vibration
@@ -237,11 +237,11 @@ unsigned int CPluginFSX::ThreadFunction()
 					m_Geometry.m_EnginRPM = m_TelemetryData.EnginRPM;
 
 					m_Geometry.m_Roll = m_MotionFilter.Do_LowPassFilter(0, -m_TelemetryData.PlaneRoll) + 128;//
-					if (m_TelemetryData.PlaneOnGround == 1.0) //이륙전일 떄
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-					else //이륙후
-						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
-					m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//90도 일때 최대각도가 되도록 90 * 1.4 = 128
+					if (m_TelemetryData.PlaneOnGround == 1.0) //Before takeoff
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 - m_TelemetryData.AccelerationBody[2] * 5) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
+					else //After takeoff
+						m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.PlanePitch * 1.4 + m_TelemetryData.AccelerationBody[2] * 5) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
+					m_Geometry.m_Pitch = m_MotionFilter.Do_LowPassFilter(1, m_TelemetryData.AccelerationBody[1]) + 128;//With 90 degrees as the maximum angle: 90 * 1.4 = 128
 					m_Geometry.m_Heave = m_MotionFilter.Do_LowPassFilter(2, -m_TelemetryData.AccelerationBody[2] * 5) + 128;
 
 					//engin vibration

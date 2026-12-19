@@ -3,14 +3,14 @@
 
 #include "SerialComm.h"
 
-// CDlgDebug 대화 상자입니다.
+// CDlgDebug dialog
 
 class CDlgDebug : public CDialogEx
 {
 	DECLARE_DYNAMIC(CDlgDebug)
 
 public:
-	CDlgDebug(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CDlgDebug(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CDlgDebug();
 
 	void SendFrame(int Command);
@@ -18,13 +18,13 @@ public:
 	CSerialComm m_Serial;
 	BYTE m_Buffer[65536];
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DEBUG };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

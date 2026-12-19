@@ -1,5 +1,5 @@
 ﻿
-// ZamnaTestDlg.cpp : 구현 파일
+// ZamnaTestDlg.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -12,22 +12,22 @@
 #endif
 
 
-// 응용 프로그램 정보에 사용되는 CAboutDlg 대화 상자입니다.
+// CAboutDlg dialog used for App About
 
 class CAboutDlg : public CDialogEx
 {
 public:
 	CAboutDlg();
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_ABOUTBOX };
 #endif
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
-// 구현입니다.
+// Implementation
 protected:
 	DECLARE_MESSAGE_MAP()
 
@@ -47,7 +47,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CZamnaTestDlg 대화 상자
+// CZamnaTestDlg dialog
 
 
 CZamnaTestDlg::CZamnaTestDlg(CWnd* pParent /*=NULL*/)
@@ -103,15 +103,15 @@ BEGIN_MESSAGE_MAP(CZamnaTestDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CZamnaTestDlg 메시지 처리기
+// CZamnaTestDlg message handlers
 
 BOOL CZamnaTestDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// 시스템 메뉴에 "정보..." 메뉴 항목을 추가합니다.
+	// Add "About..." menu item to system menu.
 
-	// IDM_ABOUTBOX는 시스템 명령 범위에 있어야 합니다.
+	// IDM_ABOUTBOX must be in the system command range.
 	ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
 	ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -129,12 +129,12 @@ BOOL CZamnaTestDlg::OnInitDialog()
 		}
 	}
 
-	// 이 대화 상자의 아이콘을 설정합니다.  응용 프로그램의 주 창이 대화 상자가 아닐 경우에는
-	//  프레임워크가 이 작업을 자동으로 수행합니다.
-	SetIcon(m_hIcon, TRUE);			// 큰 아이콘을 설정합니다.
-	SetIcon(m_hIcon, FALSE);		// 작은 아이콘을 설정합니다.
+	// Set the icon for this dialog.  If the application's main window is not a dialog,
+	//  the framework does this automatically
+	SetIcon(m_hIcon, TRUE);			// Set big icon
+	SetIcon(m_hIcon, FALSE);		// Set small icon
 
-	// TODO: 여기에 추가 초기화 작업을 추가합니다.
+	// TODO: Add extra initialization here
 	m_pgs_GyroX.SetRange(0, 5000);
 	m_pgs_GyroY.SetRange(0, 5000);
 	m_pgs_GyroZ.SetRange(0, 5000);
@@ -151,7 +151,7 @@ BOOL CZamnaTestDlg::OnInitDialog()
 	m_chkOnlyCurrentData.SetCheck(1);
 	m_chkEnableLog.SetCheck(1);
 	m_Interface.Start();
-	return TRUE;  // 포커스를 컨트롤에 설정하지 않으면 TRUE를 반환합니다.
+	return TRUE;  // return TRUE  unless you set the focus to a control
 }
 
 void CZamnaTestDlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -167,19 +167,19 @@ void CZamnaTestDlg::OnSysCommand(UINT nID, LPARAM lParam)
 	}
 }
 
-// 대화 상자에 최소화 단추를 추가할 경우 아이콘을 그리려면
-//  아래 코드가 필요합니다.  문서/뷰 모델을 사용하는 MFC 응용 프로그램의 경우에는
-//  프레임워크에서 이 작업을 자동으로 수행합니다.
+// If you add a minimize button to your dialog, you will need the code below
+//  to draw the icon.  For MFC applications using the document/view model,
+//  this is automatically done for you by the framework.
 
 void CZamnaTestDlg::OnPaint()
 {
 	if (IsIconic())
 	{
-		CPaintDC dc(this); // 그리기를 위한 디바이스 컨텍스트입니다.
+		CPaintDC dc(this); // device context for painting
 
 		SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-		// 클라이언트 사각형에서 아이콘을 가운데에 맞춥니다.
+		// Center icon in client rectangle
 		int cxIcon = GetSystemMetrics(SM_CXICON);
 		int cyIcon = GetSystemMetrics(SM_CYICON);
 		CRect rect;
@@ -187,7 +187,7 @@ void CZamnaTestDlg::OnPaint()
 		int x = (rect.Width() - cxIcon + 1) / 2;
 		int y = (rect.Height() - cyIcon + 1) / 2;
 
-		// 아이콘을 그립니다.
+		// Draw the icon
 		dc.DrawIcon(x, y, m_hIcon);
 	}
 	else
@@ -196,8 +196,8 @@ void CZamnaTestDlg::OnPaint()
 	}
 }
 
-// 사용자가 최소화된 창을 끄는 동안에 커서가 표시되도록 시스템에서
-//  이 함수를 호출합니다.
+// The system calls this function to obtain the cursor to display while the user drags
+//  the minimized window.
 HCURSOR CZamnaTestDlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
@@ -206,63 +206,63 @@ HCURSOR CZamnaTestDlg::OnQueryDragIcon()
 
 void CZamnaTestDlg::OnBnClickedButton1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Interface.QuerySensorData();
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x11);
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x12);
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x13);
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton5()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Interface.StartBulkMode();
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton6()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Interface.StopBulkMode();
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton7()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x50);
 }
 
 
 void CZamnaTestDlg::OnBnClickedButton8()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	SendFrame(0x51);
 }
 
 
 void CZamnaTestDlg::PostNcDestroy()
 {
-	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
+	// TODO: Add your specialized code here and/or call the base class
 	m_Interface.Stop();
 
 	m_Serial.PortClose();
@@ -272,7 +272,7 @@ void CZamnaTestDlg::PostNcDestroy()
 
 void CZamnaTestDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (nIDEvent == 0) {
 		KillTimer(0);
 		m_Serial.CommProcess();
@@ -387,7 +387,7 @@ LRESULT CZamnaTestDlg::OnUpdateLog(WPARAM wParam, LPARAM lParam)
 
 void CZamnaTestDlg::OnBnClickedCheck3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_chkEnableLog.GetCheck()) SetTimer(0, 1, NULL);
 	KillTimer(0);
 }
@@ -395,6 +395,6 @@ void CZamnaTestDlg::OnBnClickedCheck3()
 
 void CZamnaTestDlg::OnBnClickedCheck4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Interface.m_hLogWnd = m_chkShowReceiveLog.GetCheck() ? m_hWnd : NULL;
 }

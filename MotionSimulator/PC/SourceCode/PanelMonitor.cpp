@@ -1,4 +1,4 @@
-﻿// PanelMonitor.cpp : 구현 파일입니다.
+﻿// PanelMonitor.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 #include "TwoWiggleDlg.h"
 
-// CPanelMonitor 대화 상자입니다.
+// CPanelMonitor dialog
 
 IMPLEMENT_DYNAMIC(CPanelMonitor, CMSPanel)
 
@@ -261,14 +261,14 @@ BEGIN_MESSAGE_MAP(CPanelMonitor, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelMonitor 메시지 처리기입니다.
+// CPanelMonitor message handlers
 
 
 BOOL CPanelMonitor::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO: Add extra initialization here
 
 	m_Label1.SetFontSize(26);
 	m_Label1.SetFontBold(TRUE);
@@ -424,7 +424,7 @@ BOOL CPanelMonitor::OnInitDialog()
 	}
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
@@ -631,7 +631,7 @@ LRESULT CPanelMonitor::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 
 void CPanelMonitor::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	CSliderCtrl *pSlideCtlr = NULL;
 	CMotionBase::_MOTION_VALUE *pMotionValue = NULL;
 	if (pScrollBar->m_hWnd == m_Slide_Roll.m_hWnd) {
@@ -702,7 +702,7 @@ void CPanelMonitor::OnDestroy()
 {
 	CMSPanel::OnDestroy();
 
-	// TODO: 여기에 메시지 처리기 코드를 추가합니다.
+	// TODO: Add your message handler code here
 	gGame->SetParent(NULL);
 	gMotion->Close();
 }
@@ -710,7 +710,7 @@ void CPanelMonitor::OnDestroy()
 
 void CPanelMonitor::OnBnClickedButtonSetPid()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	double UP[3], DOWN[3];
 	m_edtGainP_UP.GetData(UP[0]);
 	m_edtGainI_UP.GetData(UP[1]);
@@ -743,7 +743,7 @@ err:;
 
 void CPanelMonitor::OnBnClickedButtonSetJogspeed()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWaitCursor cur;
 	double Speed;
 	m_edtJogSpeed.GetData(Speed);
@@ -755,7 +755,7 @@ void CPanelMonitor::OnBnClickedButtonSetJogspeed()
 
 void CPanelMonitor::OnBnClickedButtonSetPowerlimit()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWaitCursor cur;
 	double Limit;
 	m_edtPowerLimit.GetData(Limit);
@@ -771,7 +771,7 @@ void CPanelMonitor::OnBnClickedButtonSetPowerlimit()
 
 void CPanelMonitor::OnBnClickedButtonGetSamplingrate()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWaitCursor cur;
 	gMotion->GetSamplingTime();
 	while (gMotion->m_bProcessingCommand && gMotion->m_nError == 0) Sleep(10);
@@ -782,7 +782,7 @@ void CPanelMonitor::OnBnClickedButtonGetSamplingrate()
 
 void CPanelMonitor::OnBnClickedOptLevel1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gINI.m_PlayMode = 0;
 	ListupData(true);
 	gINI.Save(false);
@@ -792,7 +792,7 @@ void CPanelMonitor::OnBnClickedOptLevel1()
 
 void CPanelMonitor::OnBnClickedOptLevel2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gINI.m_PlayMode = 1;
 	ListupData(true);
 	gINI.Save(false);
@@ -802,7 +802,7 @@ void CPanelMonitor::OnBnClickedOptLevel2()
 
 void CPanelMonitor::OnBnClickedOptLevel3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gINI.m_PlayMode = 2;
 	ListupData(true);
 	gINI.Save(false);
@@ -812,7 +812,7 @@ void CPanelMonitor::OnBnClickedOptLevel3()
 
 void CPanelMonitor::OnCbnSelchangeComboGamename()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 
 	CWaitCursor cur;
 	gGame->Stop();
@@ -919,7 +919,7 @@ void CPanelMonitor::OnCbnSelchangeComboGamename()
 
 void CPanelMonitor::OnBnClickedCheckIndividual()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	BOOL bEnable = m_chkIndividualSetting.GetCheck() ? TRUE : FALSE;
 
 	m_edtI1GainP_UP.EnableWindow(bEnable);
@@ -946,7 +946,7 @@ void CPanelMonitor::OnBnClickedCheckIndividual()
 
 void CPanelMonitor::OnBnClickedButtonLoad()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CFileDialog dlg(TRUE, _T("mot"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,_T("Motion Profile (*.mot)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionProfile");
 	dlg.m_ofn.lpstrInitialDir = sPath;
@@ -966,7 +966,7 @@ void CPanelMonitor::OnBnClickedButtonLoad()
 
 void CPanelMonitor::OnBnClickedButtonSaveas()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CFileDialog dlg(FALSE, _T("mot"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Motion Profile (*.mot)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionProfile");
 	dlg.m_ofn.lpstrInitialDir = sPath;
@@ -981,7 +981,7 @@ void CPanelMonitor::OnBnClickedButtonSaveas()
 
 void CPanelMonitor::OnBnClickedButtonEdit()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CTwoWiggleDlg *pWnd = (CTwoWiggleDlg *)GetParent();
 	if (pWnd) {
 		pWnd->SelectTabPage(1);
@@ -1001,7 +1001,7 @@ void CPanelMonitor::CheckConditionMultiPlay()
 
 bool CPanelMonitor::FindCurrentGame(int nGameIndex)
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	int cGameIndex = gGame->m_GameName;
 	if (nGameIndex >= CPluginGame::_GAMENAME_BEGIN) cGameIndex = nGameIndex;;
 	CString sGameClassName;
@@ -1076,7 +1076,7 @@ bool CPanelMonitor::FindCurrentGame(int nGameIndex)
 
 bool CPanelMonitor::StartGame()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_pWndCurrentGame && m_pWndCurrentGame->GetSafeHwnd()) {
 		CRect rect;
 		CString tmp,tmp2;
@@ -1088,7 +1088,7 @@ bool CPanelMonitor::StartGame()
 		case CPluginGame::_GAMENAME_NOLIMITS2:
 			m_pWndCurrentGame->GetWindowText(tmp);
 			tmp2 = _T("NoLimits 2");
-			if (tmp == tmp2) {//파일명이 열려 있지 않기 때문에 Slave에 신호를 보내지 않는다.
+			if (tmp == tmp2) {//The file name is not open, so no signal is sent to the Slave.
 				gMsgBox.MsgBox(_T("Error"), _T("Rollercoaster file is not loading!!!\nSTEP1: Select Roller Coast Circuit\nSTEP2: Pause the Game and back to VMaxx\nSTEP3: Click [Start Racing] button"));
 				bError = true;
 				goto clickplay;
@@ -1166,7 +1166,7 @@ bool CPanelMonitor::StartGame()
 
 void CPanelMonitor::OnBnClickedButtonStartRacing()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CheckConditionMultiPlay();
 	switch (gGame->m_GameName) {
 	case CPluginGame::_GAMENAME_NOLIMITS2:
@@ -1184,7 +1184,7 @@ void CPanelMonitor::OnBnClickedButtonStartRacing()
 
 void CPanelMonitor::OnBnClickedButtonLoadCircuit()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CFileDialog dlg(TRUE, _T("nl2park"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("No Limits 2 Roller Coaster (*.nl2park)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionProfile");
 	dlg.m_ofn.lpstrInitialDir = _T("d:\\Game\\steamapps\\common\\NoLimits 2\\parks");
@@ -1198,7 +1198,7 @@ void CPanelMonitor::OnBnClickedButtonLoadCircuit()
 
 void CPanelMonitor::OnBnClickedButtonReadyRacing()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (FindCurrentGame() == false) {
 		gMsgBox.MsgBox(_T("Error"), _T("Game is not running...!!!"));
 	}
@@ -1207,7 +1207,7 @@ void CPanelMonitor::OnBnClickedButtonReadyRacing()
 
 void CPanelMonitor::OnBnClickedCheckMultimode()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	// send enable / disable signal to slave pc
 	if (m_chkMultiMode.GetCheck()) {
 		gSyncSimulator.m_bEnableSyncSimulator = true;
@@ -1245,21 +1245,21 @@ void CPanelMonitor::OnBnClickedCheckMultimode()
 
 void CPanelMonitor::OnBnClickedCheckVrmode()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_chkVRMode.GetCheck() && m_chkMotionSync.GetCheck()) m_chkMotionSync.SetCheck(false);
 }
 
 
 void CPanelMonitor::OnBnClickedCheckMotionSync()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_chkVRMode.GetCheck() && m_chkMotionSync.GetCheck()) m_chkVRMode.SetCheck(false);
 }
 
 
 void CPanelMonitor::OnBnClickedButtonPatch()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CString GameName;
 	switch (m_cboGameName.GetCurSel() + CPluginGame::_GAMENAME_BEGIN)
 	{
@@ -1335,7 +1335,7 @@ void CPanelMonitor::OnBnClickedButtonPatch()
 
 void CPanelMonitor::OnBnClickedButtonCountReset()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gINI.m_GameCount = 0;
 	gINI.Save(false);
 	m_lblGameCount.SetText(_T("%ld"), gINI.m_GameCount);

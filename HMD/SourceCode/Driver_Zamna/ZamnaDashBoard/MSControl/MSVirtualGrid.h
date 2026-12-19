@@ -153,13 +153,13 @@ private:
 	vector<FixedCellInfo*>  m_FixedCellInfo;
 	vector<CellInfo*>		m_CellInfo;
 	bool m_bVirtualMode;
-	bool m_bRowAutoLabeling;//col 첫번째 쎌에 자동으로 숫자를 매긴다.
+	bool m_bRowAutoLabeling;//Automatically number the first cell of each column
 	long m_Col,m_Row,m_ColSel,m_RowSel,m_Cols,m_Rows;
 	long m_prevCol,m_prevRow;
 	long m_LeftCol,m_TopRow;
 	long m_EndCol,m_EndRow;
-	int	m_GridVisibleRowCount;//화면에 보여지는 Grid에서 Row Cell이 몇 개가 있는지
-	int m_GridVisibleColCount;//화면에 보여지는 Grid에서 Col Cell이 몇 개가 있는지
+	int	m_GridVisibleRowCount;//Number of Row cells in the displayed Grid
+	int m_GridVisibleColCount;//Number of Col cells in the displayed Grid
 	bool m_bColSelectAll;
 	bool m_bRowSelectAll;
 

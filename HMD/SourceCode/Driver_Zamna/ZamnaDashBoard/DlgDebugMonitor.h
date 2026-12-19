@@ -1,23 +1,23 @@
 ﻿#pragma once
 
 
-// CDlgDebugMonitor 대화 상자입니다.
+// CDlgDebugMonitor dialog
 
 class CDlgDebugMonitor : public CMSDialog
 {
 	DECLARE_DYNAMIC(CDlgDebugMonitor)
 
 public:
-	CDlgDebugMonitor(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CDlgDebugMonitor(CWnd* pParent = NULL);   // Standard constructor
 	virtual ~CDlgDebugMonitor();
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DEBUG };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

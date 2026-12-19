@@ -61,14 +61,14 @@ public:
 	};
 
 	struct _MOTION_VALUE {
-		double Min;//UI상의 모션위치 최소값
-		double Max;//UI상의 모션위치 최대값
-		double ScaleMin;//하드웨어상의 모션위치 최소값
-		double ScaleMax;//하드웨어상의 모션위치 최대값
-		double InitialValue;//UI상의 모션 초기위치
-		double CurrentValue;//UI상의 모션 현재위치
-		double ScaleValue;//하드웨어상의 모션 현재위치
-		double PrevScaleValue;// 하드웨어상의 모션 이전위치
+		double Min;//Minimum motion position on UI
+		double Max;//Maximum motion position on UI
+		double ScaleMin;//Minimum motion position on hardware
+		double ScaleMax;//Maximum motion position on hardware
+		double InitialValue;//Initial motion position on UI
+		double CurrentValue;//Current motion position on UI
+		double ScaleValue;//Current motion position on hardware
+		double PrevScaleValue;// Previous motion position on hardware
 		bool bEnable;
 	};
 

@@ -1,4 +1,4 @@
-﻿// PageTuningGraph.cpp : 구현 파일입니다.
+﻿// PageTuningGraph.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CPageTuningGraph 대화 상자입니다.
+// CPageTuningGraph dialog
 
 IMPLEMENT_DYNAMIC(CPageTuningGraph, CMSTabPage)
 
@@ -112,14 +112,14 @@ BEGIN_MESSAGE_MAP(CPageTuningGraph, CMSTabPage)
 END_MESSAGE_MAP()
 
 
-// CPageTuningGraph 메시지 처리기입니다.
+// CPageTuningGraph message handlers
 
 
 BOOL CPageTuningGraph::OnInitDialog()
 {
 	CMSTabPage::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	int Index;
 	CRect rect,rect2;
 
@@ -213,13 +213,13 @@ BOOL CPageTuningGraph::OnInitDialog()
 	m_Graph1.AddLine(_GRAPH_LINE_DOF6, _GRAPH_LINE_COLOR_DOF6);
 	m_Graph1.AddLine(_GRAPH_LINE_DOF7, _GRAPH_LINE_COLOR_DOF7); 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CPageTuningGraph::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (nIDEvent == 0) {
 		LPARAM lParam = (int)(sin((rand() % 360) * _PI / 180.0) * 100 + 128);
 		lParam |= ((int)(cos((rand() % 360) * _PI / 180.0) * 50 + 128)) << 8;
@@ -244,15 +244,15 @@ void CPageTuningGraph::OnTimer(UINT_PTR nIDEvent)
 				m_MotionStep++;
 				break;
 			case 1:
-				// 절대시각으로 시간을 체크하므로 누적되어 모션동기가 게임과 맞지 않을 가능성이 없다.
-				// 단, 재생배속을 1로 밖에 할 수 없다.
+				// Time is checked against absolute time, so errors do not accumulate and the motion cannot drift out of sync with the game.
+				// However, the playback speed can only be 1.
 				if (m_PlaySpeed == 1.0) {
 					if (m_MotionDataIndex > 0) {
 						if (clock() < (m_TimeStamp[m_MotionDataIndex] + m_TimeStampOffset)) goto extTimer;
 					}
 				}
 				else {
-					// 매 샘플링시간을 비교하므로 재생배속비율에 따라 누적오차가 발생된다.
+					// Each sampling time is compared, so cumulative error occurs depending on the playback speed ratio.
 					if (m_MotionDataIndex > 0) {
 						if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) goto extTimer;
 					}
@@ -312,7 +312,7 @@ extTimer:;
 
 void CPageTuningGraph::OnBnClickedButtonStart()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bStartMonitor = !m_bStartMonitor;
 
 	if (m_bStartMonitor == true) {
@@ -383,55 +383,55 @@ LRESULT CPageTuningGraph::OnTelemetryData(WPARAM wParam, LPARAM lParam)
 
 void CPageTuningGraph::OnBnClickedCheckLegend1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[0] = m_chkLegend1.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[1] = m_chkLegend2.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[2] = m_chkLegend3.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[3] = m_chkLegend4.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend5()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[4] = m_chkLegend5.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend6()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[5] = m_chkLegend6.GetCheck();
 }
 
 
 void CPageTuningGraph::OnBnClickedCheckLegend7()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bCheckLegends[6] = m_chkLegend7.GetCheck();
 }
 
 void CPageTuningGraph::OnBnClickedButtonZoomin()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_dGraphScale >= 1) {
 		if (m_dGraphScale < 1.999) m_dGraphScale += 0.2;
 	}
@@ -443,7 +443,7 @@ void CPageTuningGraph::OnBnClickedButtonZoomin()
 
 void CPageTuningGraph::OnBnClickedButtonZoomout()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	if (m_dGraphScale > 1)  m_dGraphScale -= 0.2;
 	else {
 		if (m_dGraphScale > 0.599) m_dGraphScale -= 0.1;
@@ -454,7 +454,7 @@ void CPageTuningGraph::OnBnClickedButtonZoomout()
 
 void CPageTuningGraph::OnBnClickedButtonZoomall()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_dGraphScale = 1.0;
 	UpdateGraphPropertys();
 }
@@ -484,13 +484,13 @@ void CPageTuningGraph::UpdateGraphPropertys()
 
 void CPageTuningGraph::OnBnClickedCheckLog()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Graph1.SetDataLog(m_chkEnableMotionLog.GetCheck());
 }
 
 void CPageTuningGraph::OnBnClickedButtonLoadMotion()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	// load motion data
 	CFileDialog dlg(TRUE, _T("mld"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Motion Log Data (*.mld)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionLogData");
@@ -536,7 +536,7 @@ void CPageTuningGraph::OnBnClickedButtonLoadMotion()
 
 void CPageTuningGraph::OnBnClickedButtonClearMotion()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	// clear motion data
 	m_Graph1.DeleteGraphData(_GRAPH_LINE_DOF1);
 	m_Graph1.DeleteGraphData(_GRAPH_LINE_DOF2);
@@ -555,7 +555,7 @@ void CPageTuningGraph::OnBnClickedButtonClearMotion()
 
 void CPageTuningGraph::OnBnClickedButtonMotionPlay()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	// motion play
 	if (m_bMotionPlay == false) {
 		if (gGame->m_bGameStart == true) {
@@ -601,7 +601,7 @@ void CPageTuningGraph::OnBnClickedButtonMotionPlay()
 
 void CPageTuningGraph::OnBnClickedButtonSaveMotion()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	// save motion data
 	CFileDialog dlg(FALSE, _T("mld"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Motion Log Data (*.mld)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\MotionLogData");
@@ -652,7 +652,7 @@ void CPageTuningGraph::OnBnClickedButtonSaveMotion()
 
 void CPageTuningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (pScrollBar->m_hWnd == m_Slider_PlaySpeed.m_hWnd) {
 		int nPos = m_Slider_PlaySpeed.GetPos() - 5;
 		m_PlaySpeed = (double)nPos * 0.2;
@@ -665,7 +665,7 @@ void CPageTuningGraph::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar
 
 void CPageTuningGraph::OnBnClickedButtonMotionReset()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_MotionStep = 0;
 	m_MotionDataIndex = 0;
 	m_Graph1.SetScrollPos(1);
@@ -697,21 +697,21 @@ unsigned CPageTuningGraph::ThreadFunction()
 				m_MotionStep++;
 				break;
 			case 1:
-				// 절대시각으로 시간을 체크하므로 누적되어 모션동기가 게임과 맞지 않을 가능성이 없다.
-				// 단, 재생배속을 1로 밖에 할 수 없다.
+				// Time is checked against absolute time, so errors do not accumulate and the motion cannot drift out of sync with the game.
+				// However, the playback speed can only be 1.
 				/*if (m_PlaySpeed == 1.0) {
 					if (m_MotionDataIndex > 0) {
 						if (clock() < (m_TimeStamp[m_MotionDataIndex] + m_TimeStampOffset)) continue;
 					}
 				}
 				else {
-					// 매 샘플링시간을 비교하므로 재생배속비율에 따라 누적오차가 발생된다.
+					// Each sampling time is compared, so cumulative error occurs depending on the playback speed ratio.
 					if (m_MotionDataIndex > 0) {
 						if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) continue;
 					}
 				}*/
 
-				// 매 샘플링시간을 비교하므로 재생배속비율에 따라 누적오차가 발생된다.
+				// Each sampling time is compared, so cumulative error occurs depending on the playback speed ratio.
 				if (m_MotionDataIndex > 0) {
 					if (_GetTimer(m_PlayTimer) < m_PlayWaitTime) continue;
 				}

@@ -1,4 +1,4 @@
-﻿// DlgDebugMonitor.cpp : 구현 파일입니다.
+﻿// DlgDebugMonitor.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CDlgDebugMonitor 대화 상자입니다.
+// CDlgDebugMonitor dialog
 
 IMPLEMENT_DYNAMIC(CDlgDebugMonitor, CMSDialog)
 
@@ -56,25 +56,25 @@ BEGIN_MESSAGE_MAP(CDlgDebugMonitor, CMSDialog)
 END_MESSAGE_MAP()
 
 
-// CDlgDebugMonitor 메시지 처리기입니다.
+// CDlgDebugMonitor message handlers
 
 
 BOOL CDlgDebugMonitor::OnInitDialog()
 {
 	CMSDialog::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	
 	m_chkOnlyCurrentData.SetCheck(1);
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CDlgDebugMonitor::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	/*
 	if (nIDEvent == 0) {
 		KillTimer(0);
@@ -127,14 +127,14 @@ void CDlgDebugMonitor::OnTimer(UINT_PTR nIDEvent)
 
 void CDlgDebugMonitor::OnBnClickedButton1()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x10);
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton2()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x100);
 
 }
@@ -142,40 +142,40 @@ void CDlgDebugMonitor::OnBnClickedButton2()
 
 void CDlgDebugMonitor::OnBnClickedButton3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x100);
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton5()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x20);
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton6()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x21);
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton7()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 }
 
 
 void CDlgDebugMonitor::OnBnClickedButton8()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 }
 
 LRESULT CDlgDebugMonitor::OnUpdateLog(WPARAM wParam, LPARAM lParam)
@@ -213,21 +213,21 @@ LRESULT CDlgDebugMonitor::OnUpdateLog(WPARAM wParam, LPARAM lParam)
 
 void CDlgDebugMonitor::OnBnClickedCheck3()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.SetDebugWindow(m_chkEnableLog.GetCheck() ? this->m_hWnd : NULL);
 }
 
 
 void CDlgDebugMonitor::OnBnClickedCheck4()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	gDriver_Zamna.DoInterface(0x100);
 }
 
 
 BOOL CDlgDebugMonitor::OnCopyData(CWnd* pWnd, COPYDATASTRUCT* pCopyDataStruct)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (pCopyDataStruct->dwData = 0x1000) {
 		WCHAR *Data = (WCHAR *)pCopyDataStruct->lpData;
 		CString strText;

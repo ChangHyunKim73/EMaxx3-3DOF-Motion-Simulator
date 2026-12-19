@@ -1,4 +1,4 @@
-﻿// DlgWeightConfig.cpp : 구현 파일입니다.
+﻿// DlgWeightConfig.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CDlgWeightConfig 대화 상자입니다.
+// CDlgWeightConfig dialog
 
 IMPLEMENT_DYNAMIC(CDlgWeightConfig, CMSDialog)
 
@@ -45,7 +45,7 @@ BEGIN_MESSAGE_MAP(CDlgWeightConfig, CMSDialog)
 END_MESSAGE_MAP()
 
 
-// CDlgWeightConfig 메시지 처리기입니다.
+// CDlgWeightConfig message handlers
 
 
 BOOL CDlgWeightConfig::OnInitDialog()
@@ -62,7 +62,7 @@ BOOL CDlgWeightConfig::OnInitDialog()
 
 	CMSDialog::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	m_lblWeightMinusFactor.SetTextColor(RGB(0, 255, 0));
 	m_lblWeightPlusFactor.SetTextColor(RGB(0, 255, 0));
 
@@ -75,13 +75,13 @@ BOOL CDlgWeightConfig::OnInitDialog()
 	m_lblWeightPlusFactor.SetText(_T("%d"), m_Slider_WeightPlus.GetPos());
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CDlgWeightConfig::OnBnClickedOk()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_WeightMinusFactor = (double)m_Slider_WeightMinus.GetPos() / 100.0;
 	m_WeightPlusFactor = (double)m_Slider_WeightPlus.GetPos() / 100.0;
 
@@ -91,7 +91,7 @@ void CDlgWeightConfig::OnBnClickedOk()
 
 void CDlgWeightConfig::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	// TODO: Add your message handler code here and/or call default
 	if (m_Slider_WeightMinus.m_hWnd == pScrollBar->m_hWnd) {
 		m_lblWeightMinusFactor.SetText(_T("%d"), m_Slider_WeightMinus.GetPos());
 	}
@@ -104,7 +104,7 @@ void CDlgWeightConfig::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar
 
 void CDlgWeightConfig::OnBnClickedButtonReset()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_Slider_WeightMinus.SetPos(100);
 	m_lblWeightMinusFactor.SetText(_T("100"));
 	m_Slider_WeightPlus.SetPos(100);

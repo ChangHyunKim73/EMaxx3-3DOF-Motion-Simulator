@@ -37,14 +37,14 @@ public:
 	bool GetVisibleGroupBox();
 	void SetMoveGroupBox(int x,int y);
 	void SetMoveGroupBox(CPoint point);
-	void SetStyle(enumGroupBoxStyle StyleNo); // 2005/05/03 추가
+	void SetStyle(enumGroupBoxStyle StyleNo); // Added 2005/05/03
 	
 // Attributes
 public:
 	COLORREF	m_clrBackColor;
 	COLORREF	m_clrForeColor;
 	COLORREF	m_clrBorderColor;
-	COLORREF	m_clrTitleColor; // 2005/05/03 추가
+	COLORREF	m_clrTitleColor; // Added 2005/05/03
 	int			m_nBackgroundMode;//OPAQUE , TRANSPARENT
 	enumGroupBoxStyle	m_GroupBoxStyle;
 	int			m_TitleHeight;

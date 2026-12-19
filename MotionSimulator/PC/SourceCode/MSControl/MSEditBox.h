@@ -51,12 +51,12 @@ public:
 	void	SetRange(double nMinValue,double nMaxValue);
 	bool	CheckRange();
 	bool	isChangeData();
-	void	OnEditor();		//2005/04/21 추가
+	void	OnEditor();		//Added 2005/04/21
 // Attributes
 public:
 	enumEditBoxStyle m_Style;
-	bool	m_bOnEdit;//Edit중인가?
-	bool	m_bReadonly;	//2005/04/21 추가
+	bool	m_bOnEdit;//Is it being edited?
+	bool	m_bReadonly;	//Added 2005/04/21
 
 // Operations
 public:

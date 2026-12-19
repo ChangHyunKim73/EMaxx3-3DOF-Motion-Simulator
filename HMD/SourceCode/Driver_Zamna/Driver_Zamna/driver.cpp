@@ -1,6 +1,6 @@
-﻿// 디버깅->명령 : $(TargetPath)
-// 디버깅->작업디렉토리 : $(ProjectDir)
-// 링커->출력파일 : $(OutDir)$(TargetName)$(TargetExt)
+﻿// Debugging->Command : $(TargetPath)
+// Debugging->Working Directory : $(ProjectDir)
+// Linker->Output File : $(OutDir)$(TargetName)$(TargetExt)
 #include "stdafx.h"
 #include "openvr/openvr_driver.h"
 #include "driverlog.h"
@@ -549,9 +549,9 @@ public:
 			MyHMD.X = 0.0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[2];
 			MyHMD.Y = 0;; //gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[1];
 			MyHMD.Z = 0;// gHMDInterface.m_IMUDevice.m_imu_cntx.posWorld[0];
-			//[0]:좌우 [1]:갸유뚱, [2]:위아래
-			//OpenVR 좌표방향 X축:좌우 , Y축:위아래 , Z:앞뒤
-			//                X축이 좌우르므로 Pitch, Y축이 위아래이므로 Yaw, Z축이 앞뒤이므로 Roll
+			//[0]: left/right, [1]: head tilt, [2]: up/down
+			//OpenVR coordinate directions: X axis: left/right, Y axis: up/down, Z axis: front/back
+			//                X axis is left/right so Pitch, Y axis is up/down so Yaw, Z axis is front/back so Roll
 
 
 			MyHMD.Yaw = -gHMDInterface.m_IMUDevice.m_Roll;// -gHMDInterface.m_IMUDevice.m_Roll_Ref;// roll

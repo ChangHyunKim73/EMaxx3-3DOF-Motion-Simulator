@@ -23,7 +23,7 @@ public:
 	void SetDimmingWindow(bool bEnable);
 // Operations
 public:
-	bool		m_bEnableMove;	//true일 경우 Caption bar로 움직일 수 있다
+	bool		m_bEnableMove;	//If true, it can be moved by the caption bar
 	bool		m_bVisibleCaptionBar;
 	bool		m_bDimmingBackground;
 	CString		m_strTitle;

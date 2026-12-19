@@ -33,7 +33,7 @@ public:
 	CSize m_csIconSize;
 	CPoint	m_IconOffset;
 
-	//2005/04/22 추사
+	//2005/04/22 added
 	bool		m_bVisibleLamp;
 	bool		m_bLampON;
 	CPoint		m_LampPosition;
@@ -41,7 +41,7 @@ public:
 	COLORREF	m_LampColor_Active;
 	COLORREF	m_LampColor_InActive;
 
-	bool		m_bAutoAlign;//아이콘과 글자의 위치를 자동으로 배치한다.
+	bool		m_bAutoAlign;//Automatically lay out the icon and text positions
 	CPoint		m_IconPosition;
 	CPoint		m_TextPosition;
 	
@@ -85,7 +85,7 @@ public:
 	void SetTextColor(COLORREF Color);
 	void SetFontSize(int Size);
 
-	//2005/04/22 추가
+	//2005/04/22 added
 	void SetLampEnable(bool bVisible);
 	void SetLampDimension(CPoint Position = CPoint(5,5),CSize LampSize = CSize(5,5),COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));
 	void SetLampDimension(int X = 5,int Y = 5,int CX = 5,int CY = 5,COLORREF ActiveColor = RGB(0,255,0),COLORREF InActiveColor = RGB(0,100,0));

@@ -215,8 +215,8 @@ public:
 	struct irsdk_header
 	{
 		int ver;				// api version 1 for now
-		int status;				// bitfield using irsdk_StatusField	, iRacing의 연결상태 등
-		int tickRate;			// ticks per second (60 or 360 etc) ,초당 Update되는 회수
+		int status;				// bitfield using irsdk_StatusField	, iRacing connection status, etc.
+		int tickRate;			// ticks per second (60 or 360 etc) ,number of updates per second
 
 								// session information, updated periodicaly
 		int sessionInfoUpdate;	// Incremented when session info changes
@@ -225,13 +225,13 @@ public:
 
 								// State data, output at tickRate
 
-		int numVars;			// length of arra pointed to by varHeaderOffset		// Telemetry Data의 총 개수
-		int varHeaderOffset;	// offset to irsdk_varHeader[numVars] array, Describes the variables recieved in varBuf  , 데이터에서 Offset만큼 떨어진 곳이 Telemetry Data가 있는 첫번째 위치다.
+		int numVars;			// length of arra pointed to by varHeaderOffset		// Total number of Telemetry Data entries
+		int varHeaderOffset;	// offset to irsdk_varHeader[numVars] array, Describes the variables recieved in varBuf  , the first Telemetry Data entry is located at this offset from the start of the data.
 
-		int numBuf;				// <= IRSDK_MAX_BUFS (3 for now)  , varBuf변수에 저장되는 배열을 총 수
+		int numBuf;				// <= IRSDK_MAX_BUFS (3 for now)  , total number of arrays stored in the varBuf variable
 		int bufLen;				// length in bytes for one line
 		int pad1[2];			// (16 byte align)
-		irsdk_varBuf varBuf[IRSDK_MAX_BUFS]; // buffers of data being written to	, iRacing은 실시간 Telemetry Data를 배열형태의 배열에 더블버퍼 처럼 저장한다.
+		irsdk_varBuf varBuf[IRSDK_MAX_BUFS]; // buffers of data being written to	, iRacing stores real-time Telemetry Data in arrays like a double buffer.
 	};
 
 	// sub header used when writing telemetry to disk
@@ -357,7 +357,7 @@ public:
 		bool OnPitRoad;
 	};
 
-	int m_TelemetryDataIndexInfo[110];//106개
+	int m_TelemetryDataIndexInfo[110];//106 entries
 
 
 	CPluginIRacing();

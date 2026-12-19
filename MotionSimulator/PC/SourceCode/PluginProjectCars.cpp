@@ -3,7 +3,7 @@
 
 //
 // Patch
-// ProjectCars 실행 후 설정에서 UDP옵션을 '1'로 설정
+// After running ProjectCars, set the UDP option to '1' in the settings
 //
 
 CPluginProjectCars::CPluginProjectCars()
@@ -152,7 +152,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 								double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.2);
 								m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->sLocalAcceleration[2] * 0.4);
 
-								// 경사 또는 비탈길의 느낌처리
+								// Handle the feel of slopes or hills
 								m_Geometry.m_Roll = (m_TelemetryData->sOrientation[2] * _CONVERT_RAD_ROLL);
 								m_Geometry.m_Pitch = -(m_TelemetryData->sOrientation[0] * _CONVERT_RAD_PITCH);
 								m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -166,11 +166,11 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 										m_TelemetryData->sLocalAcceleration[1] * 0.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->sLocalAcceleration[1] * 0.2);
 
 
-								// tacking loss 처리
+								// tracking loss handling
 								m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireGrip(
 									(double)(m_TelemetryData->sTyreGrip[0] + m_TelemetryData->sTyreGrip[1] + m_TelemetryData->sTyreGrip[2] + m_TelemetryData->sTyreGrip[3]) / 4.0, m_Geometry.m_Roll);
 
-								// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
+								// While driving at 60 km or more, generate fine vibration to handle sections of road where no vibration occurs at all
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 									double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData->sSpeed);
 									if (speed > 60) {
@@ -183,7 +183,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 
 								DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)m_TelemetryData, NULL);
 								//m_TelemetryData->sGameSessionState  >= 80 : Competition game
-								//m_TelemetryData->sGameSessionState  >= 90 : Time trial game, lap time은 항상 -1
+								//m_TelemetryData->sGameSessionState  >= 90 : Time trial game, lap time is always -1
 								if (m_TelemetryData->sGameSessionState < 90) {
 									if (m_CurrentTime > 0 && m_PreviousTime == m_CurrentTime) {
 										if (_GetTimer(m_Timer) > gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) {
@@ -205,7 +205,7 @@ void CPluginProjectCars::OnReceive(int nErrorCode)
 									else {
 										_TimerReset(m_Timer);
 										m_PreviousTime = m_CurrentTime;
-										if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
+										if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Express the car's vibration when releasing the accelerator at the starting line before the start
 											if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 												if (m_TelemetryData->sRpm > 0)
 													m_Geometry.m_Pitch = (((rand() % 20000) / m_TelemetryData->sRpm * 2.5) - 16) * (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle / 5.0);

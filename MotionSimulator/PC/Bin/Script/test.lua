@@ -1,6 +1,6 @@
--- Proc_GetStep(n), Proc_SetStep(n) 함수를 사용하여 시퀜스제어 시 스텝 순서값을 가지며
--- C++ 상위에서 공유된다. 반드시 본 함수를 사용 할 필요 없으며 변수를 사용하여 프로그램 할 수있지만
--- C++ 상위에서는 그 값을 알수없다. 디버깅 시 스텝값을 알기 위해서는 전용함수를 사용 해야한다
+-- Proc_GetStep(n) and Proc_SetStep(n) hold the step number of each sequence and
+-- share it with the C++ host. Plain variables also work, but then
+-- the host cannot see the value. Use these functions to see the step while debugging
 snDispenser = 0	-- Dispenser Process step number
 snGripper = 1	-- Gripper Process step number
 snPurge = 2		-- Purge vacuum delay step number
@@ -23,7 +23,7 @@ elseif Proc_GetStep(snDispenser) == 1 then
 	end
 end
 
--- 퍼지지 진공이이 OFF된 후 퍼지노즐에에 뭍은 용액이 충분히 떨어질 수 있도록 5초의 시간을 더 준다
+-- After the purge vacuum turns OFF, wait 5 more seconds so the fluid on the purge nozzle can drip off
 
 if Proc_GetStep(snPurge) == 0 then
 	if IO_GetOutputStatus(OUT_PURGE_VACUUM_ON) == 1 then
@@ -74,14 +74,14 @@ function SMEMA_GetMachineReady()
 end
 
 function Dispenser_IsRequestBoard()
-	-- C++에서서 제공해줘야야 하는 함수
-	-- 디스펜서부에서 새 보드를 요청한다
+	-- Must be provided by the C++ host
+	-- The dispenser requests a new board
 	return 0
 end
 
 function Dispenser_IsReadyBoard()
-	-- C++에서서 제공해줘야야 하는 함수
-	-- 디스펜서부에서 작업을 완료하여 보낼 보드가 있다.
+	-- Must be provided by the C++ host
+	-- The dispenser has a finished board to send
 	return 0
 end
 
@@ -90,20 +90,20 @@ if Proc_GetStep(snSMEMAU) == 0 then
 	SMEMA_SetMachineReady(0)
 	Proc_SetStep(snSMEMAU,1)
 elseif Proc_GetStep(snSMEMAU) == 1 then
-	if Dispenser_IsRequestBoard() == 1 then	-- Dispenser 에서 보드요청을 하였는가?
-		if SMEMA_GetBoardAvailable() == 1 or IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 1 then	--상위 장비에서 보드가 준비되었거나 제품이 이미 진입 중 이다
-			SMEMA_SetMachineReady(1)	-- Board를 보내라
-			Proc_SetTimer(3,5000)		-- 5초의 시간동안 보드가 오기를 기다린다.
+	if Dispenser_IsRequestBoard() == 1 then	-- Has the dispenser requested a board?
+		if SMEMA_GetBoardAvailable() == 1 or IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 1 then	-- Upstream machine has a board ready, or a board is already entering
+			SMEMA_SetMachineReady(1)	-- Request the board
+			Proc_SetTimer(3,5000)		-- Wait up to 5 s for the board to arrive
 			Proc_SetStep(snSMEMAU,2)
 		end
 	end
 elseif Proc_GetStep(snSMEMAU) == 2 then
-	if Proc_IsTimeOver(3) == 1 then	-- 5초내에 보드가 들어오지 않으면 보드요청을 해제 하고 처음으로 돌아간다
+	if Proc_IsTimeOver(3) == 1 then	-- No board within 5 s: cancel the request and start over
 		SMEMA_SetMachineReady(0)
 		Proc_SetStep(snSMEMAU,0)
-	elseif IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 1 then --제품진입이 확인 되면 보드요청을 해제하고 제품 진입 성공을 알린 후 처음으로 돌아간다
+	elseif IO_GetInputStatus(INP_BOARD_CHECK_INRAIL) == 1 then -- Board entry detected: cancel the request, report success and start over
 		SMEMA_SetMachineReady(0)
-		-- 제품진입성공
+		-- Board entered successfully
 		Proc_SetStep(snSMEMAU,0)
 	end
 end
@@ -115,22 +115,22 @@ if Proc_GetStep(snSMEMAD) == 0 then
 	SMEMA_SetBoardAvailable(0)
 	Proc_SetStep(snSMEMAD,1)
 elseif Proc_GetStep(snSMEMAD) == 1 then
-	if Dispenser_IsReadyBoard() == 1 then	-- Dispenser 작업을 완료한 보드가 있는가?
-		SMEMA_SetBoardAvailable(1)	-- Board가 준비되었다
+	if Dispenser_IsReadyBoard() == 1 then	-- Does the dispenser have a finished board?
+		SMEMA_SetBoardAvailable(1)	-- Board is available
 		Proc_SetStep(snSMEMAD,2)
 	end
 elseif Proc_GetStep(snSMEMAD) == 2 then
 	if SMEMA_GetMachineReady() == 1 then
-		--보드를 보내라
+		-- Send the board
 		Proc_SetTimer(4,5000)
 		Proc_SetStep(snSMEMAD,3)
 	end
 elseif Proc_GetStep(snSMEMAD) == 3 then
-	if Proc_IsTimeOver(4) == 1 then	-- 5초동안 하위장비에서 보드를 받지 못하면
+	if Proc_IsTimeOver(4) == 1 then	-- Downstream machine did not take the board within 5 s
 		SMEMA_SetBoardAvailable(0)
 		Proc_SetStep(snSMEMAD,0)
-		--Proc_SetMessage(10)	--에러메세지 발생
-	elseif SMEMA_GetMachineReady() == 0 then --하위장비에서보트를받았나?
+		--Proc_SetMessage(10)	-- raise an error message
+	elseif SMEMA_GetMachineReady() == 0 then -- Did the downstream machine take the board?
 		SMEMA_SetBoardAvailable(0)
 		Proc_SetStep(snSMEMAD,0)
 	end
@@ -141,7 +141,7 @@ end
 
 
 ----------------------------------------
--- 스테이션블록에 보드 진입 후 조건설정
+-- Set conditions after a board enters the station block
 ----------------------------------------
 INP_UNIT_EXIST1 = 8
 INP_UNIT_EXIST2 = 9
@@ -178,7 +178,7 @@ elseif Proc_GetStep(snBoardC) == 3 then
 end
 
 
--- 출력 Y011부터 Y021까지 순차적으로 왔다 갔다 하면서 점멸한다 
+-- Blink outputs Y011 to Y021 one after another, back and forth
 snLED = 6
 if Proc_GetStep(snLED) == 0 then
 	Proc_SetTimer(6,500)
@@ -209,10 +209,10 @@ elseif Proc_GetStep(snLED) == 2 then
 	end
 end
 
--- 디스펜서에 보드를 넘기기 전단계에서 보드를 받는 시퀜스
--- 본 함수는 별도의 파일로 스크립트를 처리하고 한번 로드된 후 필요 할 때마다 함수를 C++로 부터 호출된다.
--- C++ 상위에서 EVENT_ReceiveDevice 함수 존재 여부를 확인 하고 존재 한다면 호출한다.
--- return 0:대기중,처리중  1:보드를 받아 디스펜서부에 보냈음
+-- Sequence that receives a board before it is handed to the dispenser
+-- This function lives in its own script file; once loaded, the C++ host calls it whenever needed.
+-- The C++ host checks whether EVENT_ReceiveDevice exists and calls it if it does.
+-- return 0: waiting or in progress, 1: board received and passed to the dispenser
 INP_BOARD_CHECK_STATION = 11
 OUT_CONVEYOR_MOTOR = 10
 
@@ -225,7 +225,7 @@ function EVENT_ReceiveDevice()
 			Proc_SetStep(snStepConv,1)
 		end
 	elseif Proc_GetStep(snStepConv) == 1 then
-		if Proc_IsTimeOver(7) == 1 then	-- 5초 동안 보드가 도착하지 않으면
+		if Proc_IsTimeOver(7) == 1 then	-- Board did not arrive within 5 s
 			IO_SetOutput(OUT_CONVEYOR_MOTOR,0)
 			Proc_SetMessage(10)	-- Conveyor feeding error
 			Proc_SetStep(snStepConv,0)
@@ -245,5 +245,5 @@ function EVENT_ReceiveDevice()
 	return 0
 end
 
--- 무한루프로 동작하지 않도록 하려면 아래 명령호출
+-- Call the command below to stop the script from running in an endless loop
 --endscript()

@@ -28,7 +28,7 @@ bool CPluginrFactor2::ConnectToGame()
 	m_hMapFile = OpenFileMapping(PAGE_READONLY, FALSE, szName);
 	if (!m_hMapFile)
 	{
-		//게임 실행 중이 아니면 계속 에러메세지가 뜨므로 
+		//Error messages keep appearing when the game is not running, so 
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
 		return false;
@@ -37,7 +37,7 @@ bool CPluginrFactor2::ConnectToGame()
 	if (!m_pBuffer)
 	{
 		CloseHandle(m_hMapFile);
-		//게임 실행 중이 아니면 계속 에러메세지가 뜨므로 
+		//Error messages keep appearing when the game is not running, so 
 		m_bBeginSharedMemory = false;
 		m_bConnectGameServer = false;
 		return false;
@@ -98,12 +98,12 @@ unsigned int CPluginrFactor2::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2);
 
 						m_Geometry.m_Surge = CollisionPitch;
-						if (m_Geometry.m_Speed < 60) // 게임자체에서 거의 멈추는 시점에서 너무 덜러거림이 심해지는 문제를 보완
+						if (m_Geometry.m_Speed < 60) // Fix the problem where the car shakes too much at the point where the game itself almost stops
 							m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2.5) * (m_Geometry.m_Speed / 60.0);
 						else
 							m_Geometry.m_Surge = m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, m_TelemetryData->mLocalAccel.z * 2.5);
 
-						// 경사 또는 비탈길의 느낌처리   - (m_TelemetryData->pitch * 300)
+						// Handle the feel of slopes and hills   - (m_TelemetryData->pitch * 300)
 
 						m_Geometry.m_Roll = -(roll * _CONVERT_RAD_ROLL_HALF);
 						m_Geometry.m_Pitch = -(pitch * _CONVERT_RAD_PITCH);
@@ -114,11 +114,11 @@ unsigned int CPluginrFactor2::ThreadFunction()
 							+ m_TelemetryData->mWheels[1].mRideHeight + m_TelemetryData->mWheels[3].mRideHeight)) * -10.0 +
 							m_TelemetryData->mLocalAccel.y * 2.5 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->mLocalAccel.y * 1);
 
-						// tacking loss 처리
+						// Traction loss handling
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData->mWheels[0].mGripFract + m_TelemetryData->mWheels[1].mGripFract + m_TelemetryData->mWheels[2].mGripFract + m_TelemetryData->mWheels[3].mGripFract) / 4.0, (int)(m_TelemetryData->mLocalAccel.x * 8));
 
-						// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
+						// When driving at 60 km/h or more, generate fine vibration so that road sections with no vibration at all are handled
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = _CONVERT_SPEED_MILE_KM(sqrt((m_TelemetryData->mLocalVel.x * m_TelemetryData->mLocalVel.x)
 								+ (m_TelemetryData->mLocalVel.y * m_TelemetryData->mLocalVel.y)

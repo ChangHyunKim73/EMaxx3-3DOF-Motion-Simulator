@@ -26,7 +26,7 @@
 //#define _SABERTOOTH_2_32    //if not define, Sabertooth2X25 packet mode
 //#define _SERIAL_DEBUG
 #ifdef _EMAXX3
-  #define _MAX_AXES  4  // FAN추가로 4축
+  #define _MAX_AXES  4  // 4 axes with FAN added
 #else
   #define _MAX_AXES  3
 #endif
@@ -96,7 +96,7 @@ enum _IO_LIST{
 #define _TimerReset_us(ReferenceTime)  ReferenceTime = micros()
 #define _GetTimer_us(ReferenceTime)  (unsigned long)(micros() - (unsigned long)ReferenceTime)
 /*
-// 사용방법
+// How to use
 case 0:
   _TimerReset(ReferenceTime);
   break;
@@ -121,4 +121,4 @@ int _gHexToIntegerWithLength(byte *String,int Length);
 #endif
 
 // Update History
-// 2020/03/06  Rev100, 05 ; Encoder에러처리를 0~3축만하도록 수정 (EMAXX3의 경우 4축이므로 4축엔코더를 체크하여 노이즈로 인하 에러발생
+// 2020/03/06  Rev100, 05 ; Changed encoder error handling to cover axes 0-3 only (EMAXX3 has 4 axes, so checking the 4th-axis encoder caused errors due to noise

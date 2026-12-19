@@ -39,7 +39,7 @@ void MotionControl::Initialize()
   Serial1.begin(115200); // This is the baud rate you chose with the DIP switches.
 #endif
 
-  m_PID_DT    = 0.01;//0.01  제어주기
+  m_PID_DT    = 0.01;//0.01  control period
 
   m_bManualMode = false;
   m_bEnablePIDControl = false;
@@ -52,12 +52,12 @@ void MotionControl::Initialize()
   
 	for(Index = 0;Index < _MAX_AXES;Index++){
     m_PID_UP_P[Index] = _PID_UP_P;
-    m_PID_UP_I[Index] = _PID_UP_I;// 위치결정시간
-    m_PID_UP_D[Index] = _PID_UP_D;// 응답성
+    m_PID_UP_I[Index] = _PID_UP_I;// Positioning time
+    m_PID_UP_D[Index] = _PID_UP_D;// Responsiveness
   
     m_PID_DOWN_P[Index] = _PID_DOWN_P;
-    m_PID_DOWN_I[Index] = _PID_DOWN_I;// 위치결정시간
-    m_PID_DOWN_D[Index] = _PID_DOWN_D;// 응답성
+    m_PID_DOWN_I[Index] = _PID_DOWN_I;// Positioning time
+    m_PID_DOWN_D[Index] = _PID_DOWN_D;// Responsiveness
 
     m_MaxPowerLimit[Index] = _MAX_POWER_LIMIT;
     
@@ -74,7 +74,7 @@ void MotionControl::Initialize()
 	}
 
  for(Index = 0;Index < _MAX_AXES;Index++){
-    m_PID[Index].Initial = 94;//모터대기위치  각도기준:60도-10도~145도, 모터제저기준:94-0~255
+    m_PID[Index].Initial = 94;//Motor standby position  angle basis: 60 deg (-10 to 145 deg), motor control basis: 94 (0 to 255)
     SetTargetPosition(Index,94);
     m_PID[Index].P = _PID_UP_P;
     m_PID[Index].I = _PID_UP_I;
@@ -97,23 +97,23 @@ void MotionControl::Initialize()
 
 #ifdef _VMAXX3
   #ifdef _PROTOTYPE_VERSION
-    // 가변저항 초기 장착 시 5V기준으로 축은 90도로 맞춘 후 가변저항의 위치는 정방향은 1.25V , 역방향은 3.75V로 맞춘다.
+    // When the potentiometer is first installed, set the axis to 90 degrees at a 5V reference, then adjust the potentiometer position to 1.25V for the forward direction and 3.75V for the reverse direction.
     m_AxesConfig[Index].LimitMin = 70;
-    m_AxesConfig[Index].LimitMax = 604;//같은 값일 때 신형보다 좀더 많이 올라가서 높이제한을 더 건다.
+    m_AxesConfig[Index].LimitMax = 604;//At the same value it rises somewhat higher than the new model, so apply a stricter height limit.
   #else
-    // 가변저항 초기 장착 시 5V기준으로 축은 90도로 맞춘 후 가변저항의 위치는 정방향은 1.25V , 역방향은 3.75V로 맞춘다.
-    m_AxesConfig[Index].LimitMin = 70;//28.44;//  도:360도 = x : 1024 , x = 28.44, 가변저항은 최대 360도 회전하므로
-    m_AxesConfig[Index].LimitMax = 701;//412,444;//145도:360도 = x : 1024 , x = 412.444
+    // When the potentiometer is first installed, set the axis to 90 degrees at a 5V reference, then adjust the potentiometer position to 1.25V for the forward direction and 3.75V for the reverse direction.
+    m_AxesConfig[Index].LimitMin = 70;//28.44;//  deg:360 deg = x : 1024 , x = 28.44, since the potentiometer rotates up to 360 degrees
+    m_AxesConfig[Index].LimitMax = 701;//412,444;//145 deg:360 deg = x : 1024 , x = 412.444
   #endif
 #else
-    //움직임 각도영역 50도 ~ 130도  ->(1024영역으로 변환) 284 ~ 739
+    //Motion angle range 50 deg to 130 deg  ->(converted to 1024 range) 284 to 739
     m_AxesConfig[Index].LimitMin = 284;
     m_AxesConfig[Index].LimitMax = 1000;
     
 #endif
 
-    m_AxesConfig[Index].EncoderDirection = 1;//정방향
-    m_AxesConfig[Index].MotorDirection = 1;//정방향
+    m_AxesConfig[Index].EncoderDirection = 1;//Forward direction
+    m_AxesConfig[Index].MotorDirection = 1;//Forward direction
     
     m_bMotorInitializeDone[Index] = false;
 
@@ -123,26 +123,26 @@ void MotionControl::Initialize()
 #ifdef _VMAXX3
 
 #ifdef _PROTOTYPE_VERSION  
-  m_AxesConfig[0].EncoderDirection = 0;//역방향
-  m_AxesConfig[2].EncoderDirection = 0;//역방향
-  m_AxesConfig[2].MotorDirection = 0;//역방향
+  m_AxesConfig[0].EncoderDirection = 0;//Reverse direction
+  m_AxesConfig[2].EncoderDirection = 0;//Reverse direction
+  m_AxesConfig[2].MotorDirection = 0;//Reverse direction
 #else
-  m_AxesConfig[0].EncoderDirection = 0;//역방향
-  m_AxesConfig[2].EncoderDirection = 0;//역방향
-  m_AxesConfig[0].MotorDirection = 0;//역방향
-  m_AxesConfig[1].MotorDirection = 0;//역방향
-  m_AxesConfig[2].MotorDirection = 0;//역방향
+  m_AxesConfig[0].EncoderDirection = 0;//Reverse direction
+  m_AxesConfig[2].EncoderDirection = 0;//Reverse direction
+  m_AxesConfig[0].MotorDirection = 0;//Reverse direction
+  m_AxesConfig[1].MotorDirection = 0;//Reverse direction
+  m_AxesConfig[2].MotorDirection = 0;//Reverse direction
 #endif
   m_pST->setRamping(4);
   m_pST2->setRamping(4);
   
 #else //_EMAXX3
-  m_AxesConfig[0].MotorDirection = 0;//역방향
-  m_AxesConfig[1].MotorDirection = 0;//역방향
-  m_AxesConfig[2].MotorDirection = 0;//역방향
+  m_AxesConfig[0].MotorDirection = 0;//Reverse direction
+  m_AxesConfig[1].MotorDirection = 0;//Reverse direction
+  m_AxesConfig[2].MotorDirection = 0;//Reverse direction
 
-  m_PID[0].DeadZone  = 12;//128의 10%;
-  m_PID[1].DeadZone  = 12;//128의 10%
+  m_PID[0].DeadZone  = 12;//10% of 128;
+  m_PID[1].DeadZone  = 12;//10% of 128
   m_PID[2].DeadZone  = 12;
 
   m_PID[0].DeadZoneScale = 90;//90%
@@ -163,7 +163,7 @@ void MotionControl::Initialize()
 
 void MotionControl::ADCBooster()
 {
-  //analogRead함수의 속도가 느려 향상시키는 루틴
+  //Routine to speed up analogRead, which is slow
   /*
   // Initialize Analog Controller
   // Setting clock
@@ -248,7 +248,7 @@ void MotionControl::EnablePIDControl(bool bEnable)
     m_PID[Index].TrackingTime = 0;
     m_PID[Index].Output = 0;
   }
-  m_PID[3].bRun = false;//FAN은 PID제어하지 않는다.
+  m_PID[3].bRun = false;//The FAN is not PID controlled
   m_TimerPowerSave = 0;
 }
 
@@ -335,13 +335,13 @@ void MotionControl::MotionProcess()
         }
         SetTargetPosition(Index,m_PID[Index].Current + m_AxesMove[Index].MovingFactor);
         m_AxesMove[Index].MovingFactor += m_AxesMove[Index].Accel;
-        //최대 속도에 도달하였거나 이동거리의 반을 지나고 있다면
+        //If the maximum speed has been reached or half of the travel distance has been passed
         if(m_AxesMove[Index].Speed < m_AxesMove[Index].MovingFactor){
           m_AxesMove[Index].DecelPosition = m_AxesMove[Index].TargetPosition - (m_PID[Index].Current - (m_AxesMove[Index].TargetPosition - m_AxesMove[Index].Distance)); 
           m_AxesMove[Index].nStep++;
         }else{
           if((m_AxesMove[Index].TargetPosition - m_AxesMove[Index].Distance / 2) < m_PID[Index].Current){
-            //현재의 가속상태에서 감속하여야한다.
+            //it must decelerate from the current acceleration state
             m_AxesMove[Index].nStep = 3;
             continue;
           }
@@ -368,7 +368,7 @@ void MotionControl::MotionProcess()
         }
         SetTargetPosition(Index,m_PID[Index].Current + m_AxesMove[Index].MovingFactor);
         m_AxesMove[Index].MovingFactor -= m_AxesMove[Index].Accel;
-        //목표위치까지 도착하였거나 속도가 0면
+        //If the target position has been reached or the speed is 0
         if(m_AxesMove[Index].MovingFactor < 0 
           ||  m_AxesMove[Index].TargetPosition < m_PID[Index].Current){
           SetTargetPosition(Index,m_AxesMove[Index].TargetPosition);
@@ -389,12 +389,12 @@ void MotionControl::MotionProcess()
         
         {
           int Error = m_AxesMove[Index].TargetPosition - m_PID[Index].Encoder;
-          if(abs(Error) < _INPOSITION_RANGE){//목표위치에 접근하면
+          if(abs(Error) < _INPOSITION_RANGE){//When approaching the target position
             m_AxesMove[Index].bRun = false;
             m_AxesMove[Index].nStep = 0;
           }else{
             /*Error = m_PID[Index].Error;
-            if(abs(Error) > 200){//현재위치와 제어위치의 차이가 100이상 벌어져 PID제어가 되고 있지 않다면
+            if(abs(Error) > 200){//if the difference between the current position and the control position is 100 or more and PID control is not working
               m_AxesMove[Index].bError = true;
               m_AxesMove[Index].bRun = false;
               m_AxesMove[Index].nStep = 0;
@@ -411,13 +411,13 @@ void MotionControl::MotionProcess()
         }
         SetTargetPosition(Index,m_PID[Index].Current + m_AxesMove[Index].MovingFactor);
         m_AxesMove[Index].MovingFactor += m_AxesMove[Index].Accel;
-        //최대 속도에 도달하였거나 이동거리의 반을 지나고 있다면 
+        //If the maximum speed has been reached or half of the travel distance has been passed 
         if(m_AxesMove[Index].Speed > m_AxesMove[Index].MovingFactor){
           m_AxesMove[Index].DecelPosition = m_AxesMove[Index].TargetPosition + ((m_AxesMove[Index].TargetPosition - m_AxesMove[Index].Distance) - m_PID[Index].Current); 
           m_AxesMove[Index].nStep++;
         }else{
           if((m_AxesMove[Index].TargetPosition - m_AxesMove[Index].Distance / 2) > m_PID[Index].Current){
-            //현재의 가속상태에서 감속하여야한다.
+            //it must decelerate from the current acceleration state
             m_AxesMove[Index].nStep = 7;
             continue;
           }
@@ -444,7 +444,7 @@ void MotionControl::MotionProcess()
         }
         SetTargetPosition(Index,m_PID[Index].Current + m_AxesMove[Index].MovingFactor);
         m_AxesMove[Index].MovingFactor -= m_AxesMove[Index].Accel;
-        //목표위치까지 도착하였거나 속도가 0면
+        //If the target position has been reached or the speed is 0
         if(m_AxesMove[Index].MovingFactor > 0 
           ||  m_AxesMove[Index].TargetPosition > m_PID[Index].Current){
           SetTargetPosition(Index,m_AxesMove[Index].TargetPosition);
@@ -464,12 +464,12 @@ void MotionControl::MotionProcess()
         }
         {
           int Error = m_AxesMove[Index].TargetPosition - m_PID[Index].Encoder;
-          if(abs(Error) < _INPOSITION_RANGE){//목표위치에 접근하면
+          if(abs(Error) < _INPOSITION_RANGE){//When approaching the target position
             m_AxesMove[Index].bRun = false;
             m_AxesMove[Index].nStep = 0;
           }else{
             /*Error = m_PID[Index].Error;
-            if(abs(Error) > 200){//현재위치와 제어위치의 차이가 100이상 벌어져 PID제어가 되고 있지 않다면
+            if(abs(Error) > 200){//if the difference between the current position and the control position is 100 or more and PID control is not working
               m_AxesMove[Index].bError = true;
               m_AxesMove[Index].bRun = false;
               m_AxesMove[Index].nStep = 0;
@@ -521,10 +521,10 @@ void MotionControl::EncoderProcess()
   */
 
   if(_ENCODER_RESOULTION > 2048) {
-    for(Index = 0;Index < 3;Index++){//_MAX_AXES가 4인 경우 FAN에 대한 Encoder는 없으므로 노이즈로 인하여 에러가 발생할 가능성이 있다.
-      if(m_AnalogValue[Index] < 40 || m_AnalogValue[Index] > 4055){ // Encoder의 연결이 끊어졌으면.
+    for(Index = 0;Index < 3;Index++){//If _MAX_AXES is 4, there is no encoder for the FAN, so errors may occur due to noise.
+      if(m_AnalogValue[Index] < 40 || m_AnalogValue[Index] > 4055){ // If the encoder connection is lost.
         m_PID[Index].Output = 0;
-        if(++m_EncoderErrorCount[Index] > 100){//5msec이상 끊어졌으면
+        if(++m_EncoderErrorCount[Index] > 100){//If lost for 5 msec or more
           if(m_bEnablePIDControl) SetError(200 + Index);
           else m_EncoderErrorCount[Index] = 0;
           return;
@@ -538,10 +538,10 @@ void MotionControl::EncoderProcess()
         m_PID[Index].Encoder = ScaleMap(m_AnalogValue[Index],m_AxesConfig[Index].LimitMin,m_AxesConfig[Index].LimitMax,0,255);
     }
   }else{
-    for(Index = 0;Index < 3;Index++){ //_MAX_AXES가 4인 경우 FAN에 대한 Encoder는 없으므로 노이즈로 인하여 에러가 발생할 가능성이 있다.
-      if(m_AnalogValue[Index] < 10 || m_AnalogValue[Index] > 1010){ // Encoder의 연결이 끊어졌으면.
+    for(Index = 0;Index < 3;Index++){ //If _MAX_AXES is 4, there is no encoder for the FAN, so errors may occur due to noise.
+      if(m_AnalogValue[Index] < 10 || m_AnalogValue[Index] > 1010){ // If the encoder connection is lost.
         m_PID[Index].Output = 0;
-        if(++m_EncoderErrorCount[Index] > 100){//5msec이상 끊어졌으면
+        if(++m_EncoderErrorCount[Index] > 100){//If lost for 5 msec or more
           if(m_bEnablePIDControl) SetError(200 + Index);
           else m_EncoderErrorCount[Index] = 0;
           return;
@@ -587,15 +587,15 @@ void MotionControl::PIDControlProcess()
           m_PID[Index].D = m_PID_UP_D[Index];
         }
 
-        // 로봇의 목표위치오차가 발생한 상황에서 엔코더의 변화가 2초동안 없을 경우 모든 축 정지 후 에러처리
+        // If the encoder does not change for 2 seconds while a robot target position error exists, stop all axes and handle the error
 #ifndef _DO_OPERATION
-        if(++m_EncoderCheckTimer >= 20){//0.5msec(tick) * 100 = 50msec 주기
+        if(++m_EncoderCheckTimer >= 20){//0.5msec(tick) * 100 = 50msec period
           m_EncoderCheckTimer = 0;
           if(fabs(m_PID[Index].Encoder - m_PID[Index].prevEncoder) < 3){
             /*
             if((m_PID[Index].bOverloadCheck && fabs(m_PID[Index].Error) > 10) || fabs(m_PID[Index].Error) > 15){
               m_PID[Index].bOverloadCheck = true;
-              if(++m_PID[Index].TrackingTime > 100){//50에서 100으로 수정
+              if(++m_PID[Index].TrackingTime > 100){//changed from 50 to 100
                 SetError(100 + Index);
                 return;
               }
@@ -615,7 +615,7 @@ void MotionControl::PIDControlProcess()
           }*/
 
             if(fabs(m_PID[Index].Error) > 40){
-              if(++m_PID[Index].TrackingTime > 30){//50에서 100으로 수정
+              if(++m_PID[Index].TrackingTime > 30){//Changed from 50 to 100
                 return;
               }
             }else{
@@ -642,10 +642,10 @@ void MotionControl::PIDControlProcess()
       }
     }
   }
-  // DT에 대해 샘플링타임이 변할 때 보정하여 처리한다.
-  // 튀는 문제를 잡기위해 이전위치와 현재위치의 변화량에 따른 가속도가 지정값 이상 일 때 제한을 걸어 튀는 문제를 해결한다.
-  //  - 가속도를 계산하기 위해 3포인트를 사용하여 계산하므로 첫 2포인트는 지연될 수 있다.
-  // 원의 회전은 직선운동 시 위치에 따라 이동거리가 다르므로 보정이 필요한다.
+  // Compensate when the sampling time varies for DT.
+  // To fix the jumping problem, limit the output when the acceleration derived from the change between the previous and current position exceeds a specified value.
+  //  - Acceleration is calculated from 3 points, so the first 2 points may be delayed.
+  // Compensation is needed because circular rotation produces different travel distances depending on position in linear motion.
 }
 
 // 0~1023
@@ -668,9 +668,9 @@ int MotionControl::NormalizeMotorPower(int AxisNo)
   if(AxisNo < 0 || AxisNo >= _MAX_AXES) return 0;
   int Output =  (int)(m_PID[AxisNo].Output * m_OutputRatio);
 
-  //아래로 내려갈 때 무게하중에 의해 힘을 약하게 해야함,
+  //Going down, the force must be weakened because of the weight load,
   // Motor DeadZone cutting
-  // DEADZONE처리를 하지 않을 경우 모터가 저속이동 시 꿀럭꿀럭거리는 문제발생
+  // Without DEADZONE handling, the motor jerks at low-speed movement
 #ifdef _EMAXX3
 #endif
   
@@ -679,7 +679,7 @@ int MotionControl::NormalizeMotorPower(int AxisNo)
   if(Output > _OUTPUT_MIN_VALUE) Output = _OUTPUT_MIN_VALUE;
   else if(Output < -_OUTPUT_MIN_VALUE) Output = -_OUTPUT_MIN_VALUE;
 
-  // 기구물의 하중에 따라 출력제한을 건다. 출력이 너무 높을 경우 드라이버가 다운
+  // Limit the output according to the mechanism load. If the output is too high, the driver shuts down
   if(Output >= 0){
     if(Output > m_MaxPowerLimit[AxisNo]) Output = m_MaxPowerLimit[AxisNo];
   }else{
@@ -728,7 +728,7 @@ void MotionControl::MotorOutput()
     }
   }
   */
-  //통신송신데이터가 쌓이면 실시간 모터의 PID제어가 안되므로 같은 모터출력의값이 이전데이터와 같은 경우 통신 송신버퍼에 쌓이지 않도록 보내지 말아야한다.
+  //If serial transmit data piles up, real-time motor PID control fails, so when the motor output value equals the previous data it must not be sent, to avoid filling the transmit buffer.
    if(counter == 0 && Serial1.availableForWrite() > 5){//Serial1.GetTxBufferLength() > 5){ //Serial1.availableForWrite() > 5){// 
     CurOutput = m_AxesMove[0].bError ? 0 : NormalizeMotorPower(0);
     if(prevOutput[0] != CurOutput){
@@ -829,7 +829,7 @@ float MotionControl::lowpassfilter2(int MotorNo,float Value)
 
 bool MotionControl::PowerSaveProcess()
 {
-  if(m_bPowerSaveMove == false && ++m_TimerPowerSave > 600){ // 1sec동안 3000cycle이므로 3000/10 = 300(1초) * 4초 = 300
+  if(m_bPowerSaveMove == false && ++m_TimerPowerSave > 600){ // 3000 cycles per 1 sec, so 3000/10 = 300 (1 sec) * 4 sec = 300
       m_bPowerSaveMove = true;
       EnablePIDControl(false);
       return true;

@@ -8,7 +8,7 @@
 
 /*
 1. Message Format
-(중괄호 [ , ]는 각 항목을 구분하기한 용도이니 실제 전송 시에는 메세지에 포함되지 않습니다.)
+(The braces [ , ] are only used to separate the items and are not included in the message actually sent.)
 
 [STX][COMMAND][DATA][CRC][ETX]
 [STX] : Start Flag , Ascii code 0x02
@@ -58,10 +58,10 @@ GX    GY    GZ    AX    AY    AZ    MX  MY    MZ
 -> Send Message [STX][21][XXXX][ETX]
 -> Receive Message [STX][21][XXXX][ETX]
 
-4) 나머지 명령들은 추후에 사용할 용도로 예약되었습니다.
+4) The remaining commands are reserved for future use
 
-Bulk Send명령으로 실시간 센서 데이터를 PC로 보내주실 때 반드시 HMD내에서 1msec의 Sampling 주기를 지켜 측정된 값을 보내주시기 바랍니다.
-PC로 보낼때도 마찬가지로 1msec의 주기로 보내지만 약간의 오차는 상관없습니다.
+When sending real-time sensor data to the PC with the Bulk Send command, be sure to keep a 1 msec sampling period inside the HMD for the measured values
+Data is likewise sent to the PC at a 1 msec period, but a slight error is acceptable
 
 5) Request Roll/Pitch/Yaw
 ->Send Message [STX][15][XXXX][ETX]

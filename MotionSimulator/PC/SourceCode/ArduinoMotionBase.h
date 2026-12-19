@@ -32,8 +32,8 @@ public:
 	unsigned int ThreadFunction(void);
 	void Process();
 
-	bool	m_bFrontTwoAxes;//앞쪽에 축 두개가 배치된 구조
-	bool	m_bRollInverse;//두축의 동작을 반저시킬지..
+	bool	m_bFrontTwoAxes;//Structure with two axes placed at the front
+	bool	m_bRollInverse;//Whether to invert the motion of the two axes..
 	double m_CorrectionTable[256];
 
 	bool m_bMovingCommand;

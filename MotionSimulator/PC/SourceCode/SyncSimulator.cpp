@@ -128,7 +128,7 @@ unsigned int CSyncSimulator::ThreadFunction()
 	int nStep = 0;
 	MSG Msg;
 	while (IsStopped() == FALSE) {
-		//socket message 처리
+		//Socket message handling
 		if (PeekMessage(&Msg, 0, 0, 0, PM_REMOVE)) {
 			TranslateMessage(&Msg);
 			DispatchMessage(&Msg);

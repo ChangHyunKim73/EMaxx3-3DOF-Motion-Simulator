@@ -39,7 +39,7 @@ bool CArduinoMotionBase::InitialMotion()
 		SetScaleRange(m_MotionValue_Heave, 0, 255);
 		SetScaleRange(m_MotionValue_WindPower, 0, 255);
 
-		SetScaleRange(&m_AxisPosition[0], 0, 255);//220 //#1호기의 +리미트가 255가 되었을 때 너무 많이 올라가는 문제로 220으로 제약을 걸어 놓음
+		SetScaleRange(&m_AxisPosition[0], 0, 255);//220 //Limited to 220 because Unit #1 rose too high when its +limit reached 255
 		SetScaleRange(&m_AxisPosition[1], 0, 255);
 		SetScaleRange(&m_AxisPosition[2], 0, 255);
 		SetScaleRange(&m_AxisPosition[3], 0, 127);
@@ -210,7 +210,7 @@ bool CArduinoMotionBase::SetPIDControlFactorAxis(int AxisNo, int UpDown, double 
 		m_nError = 99;
 		return false;
 	}
-	// 각 축별 PID값을 설정한다. (기본적으론 한개의 PID로 3축을 모두 제어하지만 각축별 설정하면 개별제어모드로 전환된다.)
+	// Set the PID values for each axis. (By default one PID controls all 3 axes; setting them per axis switches to individual control mode.)
 	// {AxisNo-UP/DOWN 0~5} {0000} {0000} {0000}
 	// AxisNo : 0 ~ 2
 	// Up/Down: 0-UP, 1:DOWN
@@ -357,7 +357,7 @@ bool CArduinoMotionBase::SetMotionInitialPosition(double Roll, double Pitch, dou
 
 bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Heave, double WindPower)
 {
-	// idle위치로 이동 후 처음 데이터가 Idle위치로부터 멀 경우 모션의 충격이 크므로 천천히 그 위치까지 위동하도록 처리한다.
+	// After moving to the idle position, if the first data is far from the idle position the motion shock is large, so move slowly to that position.
 	if (m_bMoveIdleDone) {
 		switch (m_FadeInStep) {
 		case 0:
@@ -370,7 +370,7 @@ bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Hea
 			break;
 		case 1:
 			if (_GetTimer(m_FadeInTimer) < 1500) return true;
-			if (fabs(Roll - 128) <= 10 && fabs(Pitch - 128) <= 10) {// 급격한 변화가 없으면 부드러운처리를 하지 않고 바로 처리한다.
+			if (fabs(Roll - 128) <= 10 && fabs(Pitch - 128) <= 10) {// If there is no sudden change, process directly without smoothing.
 				m_bMoveIdleDone = false;
 				m_FadeInStep = 0;
 			}
@@ -408,7 +408,7 @@ bool CArduinoMotionBase::SetMotionPosition(double Roll, double Pitch, double Hea
 bool CArduinoMotionBase::ConvertRealPosition()
 {
 #define _MOVING_SCALE	1
-	//Dead zone 문제로 
+	//Because of the dead zone issue 
 
 	if (m_bFrontTwoAxes) {
 		Scale((m_MotionValue_Pitch->ScaleValue * 1.0 + (m_MotionValue_Heave->ScaleValue - 128) * 1.0), &m_AxisPosition[2]);//Back
@@ -460,8 +460,8 @@ void CArduinoMotionBase::Process()
 		case 0:
 			if(m_bProcessingCommand == false){
 				if (m_bMovingCommand == false){
-					// Target위치가 바뀌었을 경우에만 위치데이터를 보내도록 한다.
-					// 게임을 하지 않고 있을 경우 파워세이브모드로 빠지기위해
+					// Send position data only when the target position has changed.
+					// to enter power save mode when no game is being played
 					double sum = 0;
 					for (int Index = 0; Index < 3; Index++) {
 						if(m_AxisPosition[Index].PrevScaleValue != -9999) sum += fabs(m_AxisPosition[Index].ScaleValue - m_AxisPosition[Index].PrevScaleValue);

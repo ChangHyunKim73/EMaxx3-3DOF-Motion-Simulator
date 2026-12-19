@@ -59,9 +59,9 @@ enum _IO_LIST{
 #define GetESCSwitch()     (digitalRead(_IO_ESC_SW) == LOW ? true : false)
 
 double _PID_RUN_P = 2;//5
-double _PID_RUN_I = 0.1;//0.9   위치결정시간
-double _PID_RUN_D = 0.4;//0.6 , 응답성
-double _PID_DT    = 0.01;//0.01  제어주기
+double _PID_RUN_I = 0.1;//0.9   positioning time
+double _PID_RUN_D = 0.4;//0.6 , responsiveness
+double _PID_DT    = 0.01;//0.01  control period
 
 class Machine{
   public:
@@ -72,13 +72,13 @@ class Machine{
 double _PID_RUN_P = 0.5;
 double _PID_RUN_I = 0.01;
 double _PID_RUN_D = 0.01;
-double _PID_DT    = 0.01;//0.01  제어주기
+double _PID_DT    = 0.01;//0.01  control period
 */
 
 #define _TimerReset(ReferenceTime)  ReferenceTime = millis()
 #define _GetTimer(ReferenceTime)  (unsigned long)(millis() - (unsigned long)ReferenceTime)
 /*
-// 사용방법
+// Usage
 case 0:
   _TimerReset(ReferenceTime);
   break;
@@ -98,28 +98,28 @@ case 1:
   Sabertooth ST3(130);
 #endif
 
-// MODE버튼을 누른채 전원이 ON되면 SETUP MODE로 전환된다.
-// 정산적인 전원 ON시 MANUAL MODE로 진입한다.
-// MODE버튼을 계속 누르면 MANUAL MODE <-> AUTO-MODE로 전환된다. 단 AUTO-MODE에서 RUN중일 때 MODE전환이 안된다.
+// If power is turned ON while holding the MODE button, it switches to SETUP MODE.
+// On normal power ON, it enters MANUAL MODE.
+// Holding the MODE button switches between MANUAL MODE <-> AUTO-MODE. However, MODE cannot be switched while RUN in AUTO-MODE.
 // -- MANUAL MODE --
-// 1. RUN램프가 현재 선택된 축을 지시한다. 모든축:램프 ON, #1축:주기적으로 램프 1번점멸, #2축:주기적으로 램프2번 점멸, #3축:주기적으로 램프3번 점멸
-// 2. 축의 선택은 ENTER키를 누를 때 마다 모든축->#1->#2->#3->모든축 으로 순환된다.
-// 3. Up/Down키는 현재 선택된 축을 올리거나 내린다.
-// 4. START+STOP버튼을 2초간 계속 누르면 모든축이 대기위치로 이동한다.
+// 1. The RUN lamp indicates the currently selected axis. All axes: lamp ON, axis #1: lamp blinks once periodically, axis #2: lamp blinks twice periodically, axis #3: lamp blinks three times periodically
+// 2. Each press of the ENTER key cycles the axis selection: all axes -> #1 -> #2 -> #3 -> all axes
+// 3. The Up/Down keys raise or lower the currently selected axis.
+// 4. Holding the START+STOP buttons for 2 seconds moves all axes to the standby position.
 // -- AUTO MODE --
-// 1. AUTO-LAMP가 켜진다.
-// 2. START버튼을 누르면 RUN램프가 ON되어 RUN상태가 되며 대기위치로 이동하고 게임PC로 부터 데이터를 받아 모션처리를 수행한다.
-// 3. STOP버튼을 누르면 모션처리를 정지하고 대기위치로 이동한다.
+// 1. The AUTO-LAMP turns on.
+// 2. Pressing the START button turns the RUN lamp ON to enter the RUN state, moves to the standby position, receives data from the game PC and performs motion processing.
+// 3. Pressing the STOP button stops motion processing and moves to the standby position.
 // -- SETUP-MODE --
-// 1. AUTO LAMP가 0.5초간격으로 점멸하여 SETUP MODE임을 알린다.
-// 2. RUN램프가 현재 선택된 축을 지시한다. #1축:주기적으로 램프 1번점멸, #2축:주기적으로 램프2번 점멸, #3축:주기적으로 램프3번 점멸
-// 2. 축의 선택은 ENTER키를 누를 때 마다 모든축->#1->#2->#3->모든축 으로 순환된다.
-// 3. Up/Down키는 현재 선택된 축을 올리거나 내린다.
-// 4. SETUP MODE로 진입하면 각 축의 이동영역을 설정한다. 
-// 5. -LIMIT -> +LIMIT -> 대기위치의 순서로 설정하며 각 단계의 상태는 ERROR램프로 확인할 수 있다. -LIMIT:1번점멸, +LIMIT:2번점멸 , 대기위치:3번점멸
-// 6. 각 단계의 전환을 위해 ESC버튼을 사용한다.
-// 7. SETUP모드에서 영역설정할 때 엔코더를 사용한 PID제어는 하지 않고 조그버튼 누르는 동안만 모터를 천천히 동작시킨다.
-//    이동이 멈췄을 때 엔코더값을 읽어 위치설정을 한다.
+// 1. The AUTO LAMP blinks at 0.5 second intervals to indicate SETUP MODE.
+// 2. The RUN lamp indicates the currently selected axis. Axis #1: lamp blinks once periodically, axis #2: lamp blinks twice periodically, axis #3: lamp blinks three times periodically
+// 2. Each press of the ENTER key cycles the axis selection: all axes -> #1 -> #2 -> #3 -> all axes
+// 3. The Up/Down keys raise or lower the currently selected axis.
+// 4. Entering SETUP MODE sets the movement range of each axis. 
+// 5. Set in the order -LIMIT -> +LIMIT -> standby position; the state of each step can be checked on the ERROR lamp. -LIMIT: 1 blink, +LIMIT: 2 blinks, standby position: 3 blinks
+// 6. The ESC button is used to switch between steps.
+// 7. When setting the range in SETUP mode, PID control using the encoder is not performed; the motor runs slowly only while the jog button is pressed.
+//    When movement stops, the encoder value is read to set the position.
 
 
 int nStep,nStepKP,nStepSW,nStepLP,nStepLP2,nStepBZ;  //Sequence control Step number
@@ -130,7 +130,7 @@ int nErrorNumber,nProcessMode;//0:Manual Mode , 1:Auto-Stop, 2:Auto-Run , 10:Set
 bool bError;
 int nCurrentSelectAxis,nAxisCount;
 int nCurrentTeachingIndex,nTeachingCount;//0:-LIMIT, 1:+LIMIT , 2:IDLE POSITION
-bool bEnablePIDControl;// PID제어 여부
+bool bEnablePIDControl;// Whether PID control is enabled
 bool bBuzzerOn;
 unsigned long BuzzerDuration;
 
@@ -143,31 +143,31 @@ struct _PID_STRUCT{
   double P,I,D;
   double Error,LastError;
   double ErrorSum;
-  double Initial;   // 대기위치 (Idle Position)
-  double Current;   // 논리적 목표위치 (Logical Target position)
-  double Target;    // 물리적 목표위치 (Physical Target Position)
-  double Encoder;   // 물리적 현재위치 (Physical Current Position)
-  double Output;    // 모터 실출력값
-  double Max,Min;   // 모터출력값의 최대/최소
+  double Initial;   // Idle position
+  double Current;   // Logical target position
+  double Target;    // Physical target position
+  double Encoder;   // Physical current position
+  double Output;    // Actual motor output value
+  double Max,Min;   // Max/min of motor output value
 };
 
 struct _AXIS_CONFIG{
-  double LimitMin;        // 소프트웨어 -리미트
-  double LimitMax;        // 소프트웨어 +리미트
-  int EncoderDirection;   // 1:정방향 , 0:역방향
-  int MotorDirection;     // 1:정방향 , 0:역방향
+  double LimitMin;        // Software -limit
+  double LimitMax;        // Software +limit
+  int EncoderDirection;   // 1: forward, 0: reverse
+  int MotorDirection;     // 1: forward, 0: reverse
 };
 
 struct _AXIS_TRAPEZOID_MOVE{
-  int nStep;              // 모션시퀜스번호
-  double TargetPosition;  // 목표위치
-  double Speed;           // 등속 시 순간 이동값
-  double Accel;           // 가감속 시 순간이동값
-  double Distance;        // 이동거리(부호포함)
-  double DecelPosition;   // 감속시작위치
-  double MovingFactor;    // 가감속 현재순간값
-  int MovingDirection;    // 이동방향 1:Plus , -1:Minus
-  bool bRun;              // 이동시작
+  int nStep;              // Motion sequence number
+  double TargetPosition;  // Target position
+  double Speed;           // Instantaneous movement value at constant velocity
+  double Accel;           // Instantaneous movement value during acceleration/deceleration
+  double Distance;        // Movement distance (signed)
+  double DecelPosition;   // Deceleration start position
+  double MovingFactor;    // Current instantaneous acceleration/deceleration value
+  int MovingDirection;    // Movement direction 1: Plus, -1: Minus
+  bool bRun;              // Start movement
 };
 
 _PID_STRUCT _PID[_MAX_AXES];
@@ -346,10 +346,10 @@ int NormalizeMotorPower(int AxisNo)
   if(AxisNo < 0 || AxisNo >= _MAX_AXES) return 0;
   int Output =  (int)(_PID[AxisNo].Output * OutputRatio);
 
-  if(_AxesConfig[AxisNo].MotorDirection == 0){//역방향
-    if(Output > 64) Output = 64;//아래로 내려갈 때 무게하중에 의해 힘을 약하게 해야함,
+  if(_AxesConfig[AxisNo].MotorDirection == 0){//Reverse
+    if(Output > 64) Output = 64;//When moving downward, the force must be weakened because of the weight load,
   }else{
-    if(Output < -64) Output = -64;//아래로 내려갈 때 무게하중에 의해 힘을 약하게 해야함,
+    if(Output < -64) Output = -64;//When moving downward, the force must be weakened because of the weight load,
   }
   return Output;
 }
@@ -360,7 +360,7 @@ void SetTargetPosition(int AxisNo,int Position)
   if(Position < 0) Position = 0;
   else if(Position > 255) Position = 255;
   _PID[AxisNo].Current = Position;
-  if(_AxesConfig[AxisNo].MotorDirection == 0) Position = 255 - Position;//역방향
+  if(_AxesConfig[AxisNo].MotorDirection == 0) Position = 255 - Position;//Reverse
   _PID[AxisNo].Target = Position;
 }
 
@@ -619,7 +619,7 @@ void setup()
   nProcessMode = 0;//Manual Mode
   nErrorNumber = 0;
   bError = false;
-  nCurrentSelectAxis = 0;//전체축
+  nCurrentSelectAxis = 0;//All axes
   nStep = nStepKP = nStepLP = nStepBZ = 0;
   nStepSW = 1000;
   bBuzzerOn = false;
@@ -660,8 +660,8 @@ void setup()
   #endif
 
   for(Index = 0;Index < _MAX_AXES;Index++){
-    _PID[Index].Initial = 94;//모터대기위치  각도기준:60도-10도~145도, 모터제저기준:94-0~255
-    _PID[Index].Target = 94;//_PID[Index].Encoder;//;//현재의 엔코더상태를 그대로 적용하여 현재위치에서 SERVO ON이 되도록
+    _PID[Index].Initial = 94;//Motor standby position  angle basis: 60 deg (range -10 to 145 deg), motor control basis: 94 (range 0-255)
+    _PID[Index].Target = 94;//_PID[Index].Encoder;//;//apply the current encoder state as is so that SERVO ON occurs at the current position
     _PID[Index].P = _PID_INIT_P;
     _PID[Index].I = _PID_INIT_I;
     _PID[Index].D = _PID_INIT_D;
@@ -675,17 +675,17 @@ void setup()
     preVal_filter[Index]  = 0;
     preVal_filter2[Index]  = 0;
 
-    // 각 축은 10도~ 145도 (실제는 8도~150도 까지 하드웨어적으로 충돌없이 이동가능하나 PID제어 시 약간의 튀는 현상을 고려하여 여유를 줌)
-    _AxesConfig[Index].LimitMin = 40;//34.133;//  10도:300도 = x : 1024 , x = 34.133, 가변저항은 최대 300도 회전하므로
-    _AxesConfig[Index].LimitMax = 455;//494.933;//145도:300도 = x : 1024 , x = 494.933
+    // Each axis is 10 to 145 deg (hardware can actually move 8 to 150 deg without collision, but margin is given to allow for slight jumping during PID control)
+    _AxesConfig[Index].LimitMin = 40;//34.133;//  10 deg:300 deg = x : 1024 , x = 34.133, since the potentiometer rotates a maximum of 300 deg
+    _AxesConfig[Index].LimitMax = 455;//494.933;//145 deg:300 deg = x : 1024 , x = 494.933
 
-    _AxesConfig[Index].EncoderDirection = 1;//정방향 
-    _AxesConfig[Index].MotorDirection = 1;//정방향 
+    _AxesConfig[Index].EncoderDirection = 1;//Forward 
+    _AxesConfig[Index].MotorDirection = 1;//Forward 
     
     bMotorInitializeDone[Index] = false;
   }
-  _AxesConfig[0].EncoderDirection = 0;//역방향
-  _AxesConfig[2].MotorDirection = 0;//역방향
+  _AxesConfig[0].EncoderDirection = 0;//Reverse
+  _AxesConfig[2].MotorDirection = 0;//Reverse
 
   MotionInitialize();
   EncoderProcess();
@@ -754,14 +754,14 @@ void SwitchProcess()
       _TimerReset(TimerSW);
       break;
     case 1003:
-      //전원 ON시 각축모터가 현위치에서 PID제어하기 위해 초기 Encoder값을 읽어 현재위치로 놓는다.
+      //At power ON, read the initial encoder value and set it as the current position so that each axis motor does PID control from its current position.
       EncoderProcess();
       if(_GetTimer(TimerSW) < 1000) return;
       for(Index = 0;Index < _MAX_AXES;Index++){
         _PID[Index].Initial = _PID[Index].Encoder;
         _PID[Index].Target = _PID[Index].Encoder;
 
-        if(_AxesConfig[Index].MotorDirection == 0) _PID[Index].Current = 255 - _PID[Index].Target;//역방향
+        if(_AxesConfig[Index].MotorDirection == 0) _PID[Index].Current = 255 - _PID[Index].Target;//Reverse
         else _PID[Index].Current = _PID[Index].Target;
       }
       bEnablePIDControl = true;
@@ -831,7 +831,7 @@ void SwitchProcess()
       _TimerReset(TimerSW);
       break;
     case 21:
-      if(_GetTimer(TimerSW) > 10000){//10초안에 대기위치로 이동되지 않으면 에러처리
+      if(_GetTimer(TimerSW) > 10000){//Error handling if it does not reach the standby position within 10 seconds
           bError = true;
           nErrorNumber = 1;//Motor Moving Error;
           break;
@@ -981,7 +981,7 @@ void SwitchProcess()
       if(nProcessMode == 0 || nProcessMode == 10){
         nCurrentSelectAxis++;
         if(nCurrentSelectAxis > _MAX_AXES) nCurrentSelectAxis = 0;
-        if(nProcessMode == 10 && nCurrentSelectAxis == 0) nCurrentSelectAxis = 1;//Setup모드에서 전체축을 설정하진 않는다.
+        if(nProcessMode == 10 && nCurrentSelectAxis == 0) nCurrentSelectAxis = 1;//All axes are not configured in Setup mode.
       }
       break;
     case 61:
@@ -1199,13 +1199,13 @@ void MotionProcess()
       case 1:
         SetTargetPosition(Index,_PID[Index].Current + _AxesMove[Index].MovingFactor);
         _AxesMove[Index].MovingFactor += _AxesMove[Index].Accel;
-        //최대 속도에 도달하였거나 이동거리의 반을 지나고 있다면 
+        //If the maximum speed has been reached or more than half of the travel distance has passed, 
         if(_AxesMove[Index].Speed < _AxesMove[Index].MovingFactor){
           _AxesMove[Index].DecelPosition = _AxesMove[Index].TargetPosition - (_PID[Index].Current - (_AxesMove[Index].TargetPosition - _AxesMove[Index].Distance)); 
           _AxesMove[Index].nStep++;
         }else{
           if((_AxesMove[Index].TargetPosition - _AxesMove[Index].Distance / 2) < _PID[Index].Current){
-            //현재의 가속상태에서 감속하여야한다.
+            //it must decelerate from the current acceleration state.
             _AxesMove[Index].nStep = 3;
             continue;
           }
@@ -1224,7 +1224,7 @@ void MotionProcess()
       case 3:
         SetTargetPosition(Index,_PID[Index].Current + _AxesMove[Index].MovingFactor);
         _AxesMove[Index].MovingFactor -= _AxesMove[Index].Accel;
-        //목표위치까지 도착하였거나 속도가 0면
+        //If the target position has been reached or the speed is 0
         if(_AxesMove[Index].MovingFactor < 0 
           ||  _AxesMove[Index].TargetPosition < _PID[Index].Current){
           SetTargetPosition(Index,_AxesMove[Index].TargetPosition);
@@ -1232,7 +1232,7 @@ void MotionProcess()
         }
         continue;
       case 4:
-        if(fabs(_PID[Index].Error) < 10){//목표위치에 접근하면
+        if(fabs(_PID[Index].Error) < 10){//When approaching the target position
           _AxesMove[Index].bRun = false;
           _AxesMove[Index].nStep = 0;
         }
@@ -1242,13 +1242,13 @@ void MotionProcess()
       case 5:
         SetTargetPosition(Index,_PID[Index].Current + _AxesMove[Index].MovingFactor);
         _AxesMove[Index].MovingFactor += _AxesMove[Index].Accel;
-        //최대 속도에 도달하였거나 이동거리의 반을 지나고 있다면 
+        //If the maximum speed has been reached or more than half of the travel distance has passed, 
         if(_AxesMove[Index].Speed > _AxesMove[Index].MovingFactor){
           _AxesMove[Index].DecelPosition = _AxesMove[Index].TargetPosition + ((_AxesMove[Index].TargetPosition - _AxesMove[Index].Distance) - _PID[Index].Current); 
           _AxesMove[Index].nStep++;
         }else{
           if((_AxesMove[Index].TargetPosition - _AxesMove[Index].Distance / 2) > _PID[Index].Current){
-            //현재의 가속상태에서 감속하여야한다.
+            //it must decelerate from the current acceleration state.
             _AxesMove[Index].nStep = 7;
             continue;
           }
@@ -1267,7 +1267,7 @@ void MotionProcess()
       case 7:
         SetTargetPosition(Index,_PID[Index].Current + _AxesMove[Index].MovingFactor);
         _AxesMove[Index].MovingFactor -= _AxesMove[Index].Accel;
-        //목표위치까지 도착하였거나 속도가 0면
+        //If the target position has been reached or the speed is 0
         if(_AxesMove[Index].MovingFactor > 0 
           ||  _AxesMove[Index].TargetPosition > _PID[Index].Current){
           SetTargetPosition(Index,_AxesMove[Index].TargetPosition);
@@ -1276,7 +1276,7 @@ void MotionProcess()
         }
         continue;
       case 8:
-        if(fabs(_PID[Index].Error) < 10){//목표위치에 접근하면
+        if(fabs(_PID[Index].Error) < 10){//When approaching the target position
           _AxesMove[Index].bRun = false;
           _AxesMove[Index].nStep = 0;
         }

@@ -32,7 +32,7 @@ USE OR PERFORMANCE OF THIS SOFTWARE.
 class MotionControl
 {
 public:
-  // 상승과 하강의 제어힘이 다르므로 다른 튜닝값을 가져야 한다.
+  // Rising and falling control forces differ, so separate tuning values are needed
   #define _PID_UP_P 3 //2
   #define _PID_UP_I 0.18  //0.05
   #define _PID_UP_D 0 
@@ -41,9 +41,9 @@ public:
   #define _PID_DOWN_I 0.18  //0.05
   #define _PID_DOWN_D 0
 
-  #define _INPOSITION_RANGE 20  //목표위치와 20이하로 접급하면 이동완료한것으로 간주
+  #define _INPOSITION_RANGE 20  //Consider the move complete when within 20 of the target position
 
-  #define _MAX_POWER_LIMIT  60 //기구물의 하중에 따라 출력제한을 건다. 출력이 너무 높을 경우 드라이버가 다운
+  #define _MAX_POWER_LIMIT  60 //Limit the output according to the load of the mechanism. Too high an output can bring the driver down
 
 #if defined(ARDUINO_ARCH_SAMD) 
   #define _ENCODER_RESOULTION 4095  //1023  //
@@ -55,39 +55,39 @@ public:
     float P,I,D;
     float Error,LastError;
     float ErrorSum;
-    float Initial;   // 대기위치 (Idle Position)
-    float Current;   // 논리적 목표위치 (Logical Target position)
-    float Target;    // 물리적 목표위치 (Physical Target Position)
-    float Encoder;   // 물리적 현재위치 (Physical Current Position)
-    float prevEncoder;//이전 엔코더위치
-    bool  bOverloadCheck;//overload인식되어 검사시작
-    float Output;    // 모터 실출력값
+    float Initial;   // Idle Position
+    float Current;   // Logical Target position
+    float Target;    // Physical Target Position
+    float Encoder;   // Physical Current Position
+    float prevEncoder;//Previous encoder position
+    bool  bOverloadCheck;//Overload detected, start checking
+    float Output;    // Actual motor output value
     int   DeadZone; // Dead Zone
     int   DeadZoneScale;
-    float Max,Min;   // 모터출력값의 최대/최소
-    bool  bRun;      // PID 실행 (만약 에러 발생시 bRun이 False된다.)
-    unsigned int TrackingTime; // 목표위치의 오차가 발생할 때 2초간 엔코더의 변화가 발생되지 않을 때 에러발생
+    float Max,Min;   // Maximum/minimum motor output value
+    bool  bRun;      // Run PID (bRun becomes False if an error occurs)
+    unsigned int TrackingTime; // Error if the encoder does not change for 2 seconds while there is a target position error
   };
 
   struct _AXIS_CONFIG{
-    float LimitMin;        // 소프트웨어 -리미트
-    float LimitMax;        // 소프트웨어 +리미트
-    int EncoderDirection;   // 1:정방향 , 0:역방향
-    int MotorDirection;     // 1:정방향 , 0:역방향
+    float LimitMin;        // Software -limit
+    float LimitMax;        // Software +limit
+    int EncoderDirection;   // 1: forward, 0: reverse
+    int MotorDirection;     // 1: forward, 0: reverse
   };
 
   struct _AXIS_TRAPEZOID_MOVE{
-    int nStep;              // 모션 시퀜스 스텝번호
-    float TargetPosition;  // 목표위치
-    float Speed;           // 등속 시 순간 이동값
-    float Accel;           // 가감속 시 순간이동값
-    float Distance;        // 이동거리(부호포함)
-    float DecelPosition;   // 감속시작위치
-    float MovingFactor;    // 가감속 현재순간값
-    int MovingDirection;    // 이동방향 1:Plus , -1:Minus
-    bool bRun;              // 이동시작
-    bool bError;            // 에러
-    unsigned long TimeStamp;// 처리시간
+    int nStep;              // Motion sequence step number
+    float TargetPosition;  // Target position
+    float Speed;           // Instantaneous move value at constant velocity
+    float Accel;           // Instantaneous move value during acceleration/deceleration
+    float Distance;        // Move distance (signed)
+    float DecelPosition;   // Deceleration start position
+    float MovingFactor;    // Current instantaneous acceleration/deceleration value
+    int MovingDirection;    // Move direction 1:Plus , -1:Minus
+    bool bRun;              // Start move
+    bool bError;            // Error
+    unsigned long TimeStamp;// Processing time
   };
 
 	MotionControl();
@@ -133,7 +133,7 @@ public:
   int m_EncoderErrorCount[_MAX_AXES];
   bool m_bMotorInitializeDone[_MAX_AXES];
   unsigned long m_SamplingTimer,m_SamplingErrorTime;
-  unsigned long m_EncoderCheckTimer;//엔코더 체크주기타이머
+  unsigned long m_EncoderCheckTimer;//Encoder check period timer
   float m_PID_DT_Correction;
   float m_OutputRatio;
   
@@ -148,21 +148,21 @@ public:
 
   int Index;
   float m_PID_UP_P[_MAX_AXES];
-  float m_PID_UP_I[_MAX_AXES];//위치결정시간
-  float m_PID_UP_D[_MAX_AXES];//응답성
+  float m_PID_UP_I[_MAX_AXES];//Positioning time
+  float m_PID_UP_D[_MAX_AXES];//Responsiveness
   
   float m_PID_DOWN_P[_MAX_AXES];
-  float m_PID_DOWN_I[_MAX_AXES];//위치결정시간
-  float m_PID_DOWN_D[_MAX_AXES];//응답성
+  float m_PID_DOWN_I[_MAX_AXES];//Positioning time
+  float m_PID_DOWN_D[_MAX_AXES];//Responsiveness
 
   float m_MaxPowerLimit[_MAX_AXES];
 
-  // 30초이상 동작하지 않을 경우 모터제어를 정지한다. 목표위치와 엔코더위치가 차이가 발생될 때 모터제어를 시작한다.
+  // Stop motor control if there is no operation for 30 seconds or more. Start motor control when a difference arises between the target position and the encoder position.
   unsigned long m_TimerPowerSave;
   bool m_bPowerSaveMove;
 
 private:
-  float m_PID_DT;//제어주기
+  float m_PID_DT;//Control period
   void (*m_pFuncErrorEventHandler)(int);
 
 };

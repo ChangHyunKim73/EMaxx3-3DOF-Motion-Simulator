@@ -166,11 +166,11 @@ void CPluginKartKraft::OnReceive(int nErrorCode)
 					}
 				}
 
-				// tacking loss 처리
+				// tracking loss handling
 				m_Geometry.m_TractionLoss = m_TelemetryData.TractionLoss * _CONVERT_RAD_ROLL;
 
-				// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
-				// 점프 중에는 노면에 닿아 있지 않으므로 진동처리를 하지 않는다.
+				// While driving at 60 km or more, generate fine vibration to handle sections of road where no vibration occurs at all
+				// Do not apply vibration while jumping since the car is not touching the road surface
 				if (m_MotionFilter.m_bJumpEffect == false && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 					double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.Speed);
 					if (speed > 60) {

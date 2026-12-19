@@ -1,4 +1,4 @@
-﻿// PanelSetup.cpp : 구현 파일입니다.
+﻿// PanelSetup.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "SerialComm.h"
 
 
-// CPanelSetup 대화 상자입니다.
+// CPanelSetup dialog
 
 IMPLEMENT_DYNAMIC(CPanelSetup, CMSPanel)
 
@@ -54,14 +54,14 @@ BEGIN_MESSAGE_MAP(CPanelSetup, CMSPanel)
 END_MESSAGE_MAP()
 
 
-// CPanelSetup 메시지 처리기입니다.
+// CPanelSetup message handlers
 
 
 BOOL CPanelSetup::OnInitDialog()
 {
 	CMSPanel::OnInitDialog();
 
-	// TODO:  여기에 추가 초기화 작업을 추가합니다.
+	// TODO:  Add extra initialization here
 	int Index;
 	CString tmp;
 
@@ -90,13 +90,13 @@ BOOL CPanelSetup::OnInitDialog()
 
 	ListupParameter();
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
+				  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 void CPanelSetup::PostNcDestroy()
 {
-	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
+	// TODO: Add your specialized code here and/or call the base class
 	delete this;
 	CMSPanel::PostNcDestroy();
 }
@@ -143,20 +143,20 @@ bool CPanelSetup::ClosePanel()
 
 void CPanelSetup::OnChangeData()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	m_bModify = true;
 }
 
 
 void CPanelSetup::OnBnClickedButtonConfig()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 }
 
 
 void CPanelSetup::OnBnClickedButtonUpdate()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CFileDialog dlg(TRUE, _T("hex"), NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Program (*.hex)||"), NULL);
 	CString sPath = gINI.m_strPath + _T("\\Firmware");
 	dlg.m_ofn.lpstrInitialDir = sPath;
@@ -250,7 +250,7 @@ void CPanelSetup::OnBnClickedButtonUpdate()
 
 void CPanelSetup::OnBnClickedButtonVersion()
 {
-	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	// TODO: Add your control notification handler code here
 	CWaitCursor cur;
 	gMotion->GetVersion();
 	while (gMotion->m_bProcessingCommand && gMotion->m_nError == 0) Sleep(10);

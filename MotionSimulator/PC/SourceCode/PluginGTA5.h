@@ -3,10 +3,10 @@
 
 //
 // Patch
-// "c:\Users\NoteChang2\Documents\My Games\DiRT Rally\hardwaresettings\hardware_settings_config.xml" 파일안에서 다음과 같이 수정
+// "c:\Users\NoteChang2\Documents\My Games\DiRT Rally\hardwaresettings\hardware_settings_config.xml" -- modify the file as follows
 //	<motion_platform>
 //		<udp enabled = "true" extradata = "3" ip = "127.0.0.1" port = "20777" delay = "1" / >
-// DirtRally_UDP-output-setup.pdf 참조
+// See DirtRally_UDP-output-setup.pdf
 //
 
 class CPluginGTA5 :

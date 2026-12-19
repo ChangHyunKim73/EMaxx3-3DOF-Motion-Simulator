@@ -5,28 +5,28 @@
 
 #include "global.h"
 
-// MODE버튼을 누른채 전원이 ON되면 SETUP MODE로 전환된다.
-// 정산적인 전원 ON시 MANUAL MODE로 진입한다.
-// MODE버튼을 계속 누르면 MANUAL MODE <-> AUTO-MODE로 전환된다. 단 AUTO-MODE에서 RUN중일 때 MODE전환이 안된다.
+// If power is turned ON while holding the MODE button, it switches to SETUP MODE.
+// On normal power ON, it enters MANUAL MODE.
+// Holding the MODE button switches between MANUAL MODE <-> AUTO-MODE. However, MODE cannot be switched while RUN in AUTO-MODE.
 // -- MANUAL MODE --
-// 1. RUN램프가 현재 선택된 축을 지시한다. 모든축:램프 ON, #1축:주기적으로 램프 1번점멸, #2축:주기적으로 램프2번 점멸, #3축:주기적으로 램프3번 점멸
-// 2. 축의 선택은 ENTER키를 누를 때 마다 모든축->#1->#2->#3->모든축 으로 순환된다.
-// 3. Up/Down키는 현재 선택된 축을 올리거나 내린다.
-// 4. START+STOP버튼을 2초간 계속 누르면 모든축이 대기위치로 이동한다.
+// 1. The RUN lamp indicates the currently selected axis. All axes: lamp ON, axis #1: lamp blinks once periodically, axis #2: lamp blinks twice periodically, axis #3: lamp blinks three times periodically
+// 2. Each press of the ENTER key cycles the axis selection: all axes -> #1 -> #2 -> #3 -> all axes
+// 3. The Up/Down keys raise or lower the currently selected axis.
+// 4. Holding the START+STOP buttons for 2 seconds moves all axes to the standby position.
 // -- AUTO MODE --
-// 1. AUTO-LAMP가 켜진다.
-// 2. START버튼을 누르면 RUN램프가 ON되어 RUN상태가 되며 대기위치로 이동하고 게임PC로 부터 데이터를 받아 모션처리를 수행한다.
-// 3. STOP버튼을 누르면 모션처리를 정지하고 대기위치로 이동한다.
+// 1. The AUTO-LAMP turns on.
+// 2. Pressing the START button turns the RUN lamp ON to enter the RUN state, moves to the standby position, receives data from the game PC and performs motion processing.
+// 3. Pressing the STOP button stops motion processing and moves to the standby position.
 // -- SETUP-MODE --
-// 1. AUTO LAMP가 0.5초간격으로 점멸하여 SETUP MODE임을 알린다.
-// 2. RUN램프가 현재 선택된 축을 지시한다. #1축:주기적으로 램프 1번점멸, #2축:주기적으로 램프2번 점멸, #3축:주기적으로 램프3번 점멸
-// 2. 축의 선택은 ENTER키를 누를 때 마다 모든축->#1->#2->#3->모든축 으로 순환된다.
-// 3. Up/Down키는 현재 선택된 축을 올리거나 내린다.
-// 4. SETUP MODE로 진입하면 각 축의 이동영역을 설정한다. 
-// 5. -LIMIT -> +LIMIT -> 대기위치의 순서로 설정하며 각 단계의 상태는 ERROR램프로 확인할 수 있다. -LIMIT:1번점멸, +LIMIT:2번점멸 , 대기위치:3번점멸
-// 6. 각 단계의 전환을 위해 ESC버튼을 사용한다.
-// 7. SETUP모드에서 영역설정할 때 엔코더를 사용한 PID제어는 하지 않고 조그버튼 누르는 동안만 모터를 천천히 동작시킨다.
-//    이동이 멈췄을 때 엔코더값을 읽어 위치설정을 한다.
+// 1. The AUTO LAMP blinks at 0.5 second intervals to indicate SETUP MODE.
+// 2. The RUN lamp indicates the currently selected axis. Axis #1: lamp blinks once periodically, axis #2: lamp blinks twice periodically, axis #3: lamp blinks three times periodically
+// 2. Each press of the ENTER key cycles the axis selection: all axes -> #1 -> #2 -> #3 -> all axes
+// 3. The Up/Down keys raise or lower the currently selected axis.
+// 4. Entering SETUP MODE sets the movement range of each axis. 
+// 5. Set in the order -LIMIT -> +LIMIT -> standby position; the state of each step can be checked on the ERROR lamp. -LIMIT: 1 blink, +LIMIT: 2 blinks, standby position: 3 blinks
+// 6. The ESC button is used to switch between steps.
+// 7. When setting the range in SETUP mode, PID control using the encoder is not performed; the motor runs slowly only while the jog button is pressed.
+//    When movement stops, the encoder value is read to set the position.
 
 int nStep,nStepKP,nStepSW,nStepLP,nStepLP2,nStepBZ,nStepMT;  //Sequence control Step number
 unsigned long Timer1,Timer2,TimerMotion,TimerKP,TimerSW,TimerLP,TimerLP2,TimerBZ,TimerMT,TimerFlag100,TimerFlag200,TimerFlag500,TimerFlag1000;
@@ -51,7 +51,7 @@ void setup()
   nProcessMode = 0;//Manual Mode
   nErrorNumber = 0;
   bError = false;
-  nCurrentSelectAxis = 0;//전체축
+  nCurrentSelectAxis = 0;//All axes
   nStep = nStepKP = nStepLP = nStepBZ = 0;
   nStepSW = 1000;
   bBuzzerOn = false;
@@ -569,7 +569,7 @@ void SwitchProcess()
         case 10:
           if(nCurrentSelectAxis > 0 && nCurrentSelectAxis <= _MAX_AXES){
             Index = nCurrentSelectAxis - 1;
-            // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
+            // May be used for emergencies, so it must operate regardless of the encoder.
             gMotion.m_PID[Index].Output = 60;
             nStepSW = 45;
             return;
@@ -582,7 +582,7 @@ void SwitchProcess()
       if(_GetTimer(TimerSW) > 20) nStepSW = 0;
       return;
     case 45:
-      // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
+      // May be used for emergencies, so it must operate regardless of the encoder.
       if(GetJogUpSwitch() == true) return;
       _TimerReset(TimerSW);
       break;
@@ -617,7 +617,7 @@ void SwitchProcess()
         case 10:
           if(nCurrentSelectAxis > 0 && nCurrentSelectAxis <= _MAX_AXES){
             Index = nCurrentSelectAxis - 1;
-            // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
+            // May be used for emergencies, so it must operate regardless of the encoder.
             gMotion.m_PID[Index].Output = -60;
             nStepSW = 55;
             return;
@@ -630,7 +630,7 @@ void SwitchProcess()
       if(_GetTimer(TimerSW) > 20) nStepSW = 0;
       return;
     case 55:
-      // 비상용으로 사용할 수 있으므로 엔코더에 관계없이 동작되어야 한다.
+      // May be used for emergencies, so it must operate regardless of the encoder.
       if(GetJogDownSwitch() == true) return;
       _TimerReset(TimerSW);
       break;
@@ -657,7 +657,7 @@ void SwitchProcess()
       if(nProcessMode == 0 || nProcessMode == 10){
         nCurrentSelectAxis++;
         if(nCurrentSelectAxis > _MAX_AXES) nCurrentSelectAxis = 0;
-        if(nProcessMode == 10 && nCurrentSelectAxis == 0) nCurrentSelectAxis = 1;//Setup모드에서 전체축을 설정하진 않는다.
+        if(nProcessMode == 10 && nCurrentSelectAxis == 0) nCurrentSelectAxis = 1;//All axes are not configured in Setup mode.
       }
       break;
     case 61:
@@ -737,7 +737,7 @@ void SwitchProcess()
       _TimerReset(TimerSW);
       break;
     case 1003:
-      //전원 ON시 각축모터가 현위치에서 PID제어하기 위해 초기 Encoder값을 읽어 현재위치로 놓는다.
+      //At power ON, read the initial encoder value and set it as the current position so that each axis motor does PID control from its current position.
       gMotion.EncoderProcess();
       if(_GetTimer(TimerSW) < 1000) return;
       for(Index = 0;Index < _MAX_AXES;Index++){

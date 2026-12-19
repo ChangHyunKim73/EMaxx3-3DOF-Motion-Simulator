@@ -25,7 +25,7 @@ public:
 	int				GetUserLevel();
 	void			SetUserLevel(int Level);
 
-	bool			m_bRecoverINIMode;//INI파일이 깨졌을 때 복구모드
+	bool			m_bRecoverINIMode;//Recovery mode when the INI file is corrupted
 	double			m_Version;
 	CString			m_strPath;
 	CString			m_strLanguage;
@@ -34,10 +34,10 @@ public:
 	CString			m_strMasterPassword;
 	CString			m_strEngineerPassword;
 
-	int				m_nCurrentPasswordLevel;//현사용자의 사용권한	0:Operator , 1:Engineer , 2:Master , 3:super
+	int				m_nCurrentPasswordLevel;//Current user's access level	0:Operator , 1:Engineer , 2:Master , 3:super
 
-	CString			m_Operator;				// 작업자 이름
-	CString			m_DeviceName;			// 디바이스 이름
+	CString			m_Operator;				// Operator name
+	CString			m_DeviceName;			// Device name
 };
 
 #endif // !defined(AFX_INI_H__898C0BD0_EFF3_4416_921A_E704F2D5B361__INCLUDED_)

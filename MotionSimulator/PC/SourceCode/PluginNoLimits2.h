@@ -3,7 +3,7 @@
 
 //
 // PATCH
-// 1) Steam을 사용할 때 NoLimits2의 속성->시작옵션에 '--telemetry' 를 삽입
+// 1) When using Steam, insert '--telemetry' into NoLimits2 Properties -> Launch Options
 class CPluginNoLimits2 :
 	public CPluginGame , public CAsyncSocket
 {

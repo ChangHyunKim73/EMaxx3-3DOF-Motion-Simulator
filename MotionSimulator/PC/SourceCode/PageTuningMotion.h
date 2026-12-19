@@ -1,14 +1,14 @@
 ﻿#pragma once
 #include "MSControl/MSButton8.h"
 
-// CPageTuningMotion 대화 상자입니다.
+// CPageTuningMotion dialog
 
 class CPageTuningMotion : public CMSTabPage
 {
 	DECLARE_DYNAMIC(CPageTuningMotion)
 
 public:
-	CPageTuningMotion(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CPageTuningMotion(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CPageTuningMotion();
 
 	void ListupParameter();
@@ -26,13 +26,13 @@ public:
 	CMSLabel *m_plblMotionFilter[4];
 	CMSLabel *m_plblWindEffect[4];
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PAGE_TUNING_MOTION };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

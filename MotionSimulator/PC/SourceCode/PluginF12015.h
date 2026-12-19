@@ -3,7 +3,7 @@
 
 //
 // Patch
-// "c:\Users\NoteChang2\Documents\My Games\F1 2015\hardwaresettings\hardware_settings_config.xml" 파일안에서 다음과 같이 수정
+// "c:\Users\NoteChang2\Documents\My Games\F1 2015\hardwaresettings\hardware_settings_config.xml" modify the file as follows
 //	<motion_platform>
 //		<udp enabled = "true" ip = "127.0.0.1" port = "20777"  / >
 // 

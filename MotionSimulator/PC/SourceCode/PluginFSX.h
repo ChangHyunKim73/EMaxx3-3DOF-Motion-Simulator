@@ -42,7 +42,7 @@ public:
 		double PlanePitch;
 		double PlaneRoll;//bank angle
 		double EnginRPM;
-		double PlaneOnGround;//현재 땅위에 있는가?
+		double PlaneOnGround;//Is it currently on the ground?
 		double WindVelocityX;
 		double WindVelocityY;
 		double WindVelocityZ;

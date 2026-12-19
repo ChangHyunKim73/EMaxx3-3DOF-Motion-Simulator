@@ -7,14 +7,14 @@
 #include "MSControl/MSButton8.h"
 
 
-// CPanelMonitor 대화 상자입니다.
+// CPanelMonitor dialog
 
 class CPanelMonitor : public CMSPanel
 {
 	DECLARE_DYNAMIC(CPanelMonitor)
 
 public:
-	CPanelMonitor(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CPanelMonitor(CWnd* pParent = NULL);   // Standard constructor
 	virtual ~CPanelMonitor();
 
 	void ListupData(bool bOnlyMotorParameter = false);
@@ -25,13 +25,13 @@ public:
 
 	CWnd *m_pWndCurrentGame;
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_PANEL_MONITOR };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

@@ -3,7 +3,7 @@
 
 //
 // Patch
-// ProjectCars2 실행 후 설정에서 UDP옵션을 '1'로 설정
+// After running ProjectCars2, set the UDP option to '1' in the settings
 //
 
 CPluginProjectCars2::CPluginProjectCars2()
@@ -20,7 +20,7 @@ CPluginProjectCars2::CPluginProjectCars2()
 	memset(&m_TelemetryData, 0, sizeof(sTelemetryData));
 
 
-	m_MotionFilter.m_LowPassFilterRatio[9] = 0.1;//경사 및 비탈길 경사용 필터
+	m_MotionFilter.m_LowPassFilterRatio[9] = 0.1;//Filter for slopes and hills
 
 	m_MotionFilter.m_TractionLossHomingSpeed = 0.8;
 
@@ -151,11 +151,11 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 					double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData.sLocalAcceleration[2] * 0.4);
 					m_Geometry.m_Pitch = sus_pitch + MainPitch + CollisionPitch + 128;
 					
-					// 경사 또는 비탈길의 느낌처리
+					// Handle the feel of slopes and hills
 					m_Geometry.m_Roll += (m_TelemetryData.sOrientation[2] * _CONVERT_RAD_ROLL);
 					m_Geometry.m_Pitch -= (m_TelemetryData.sOrientation[0] * _CONVERT_RAD_PITCH);
 
-					// 충돌상황이 아닐 때 급브레이크를 밟으면 최대의 피치로 처리되어 잔진동처리가 묻히는 문제를 보완
+					// Fix the problem where hard braking outside a collision gives maximum pitch and buries the small vibration handling
 					if (fabs(CollisionPitch) < 64) {
 						if (m_Geometry.m_Pitch > 255) m_Geometry.m_Pitch = 255 - (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 						else if (m_Geometry.m_Pitch < 0) m_Geometry.m_Pitch = 0 + (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
@@ -164,9 +164,9 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 						m_MotionFilter.Do_HighPassFilter(2,(((m_TelemetryData.sSuspensionTravel[2] + m_TelemetryData.sSuspensionTravel[1] + m_TelemetryData.sSuspensionTravel[3]) / 3.0) * 10000) * -1) +
 						m_TelemetryData.sLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.sLocalAcceleration[1] * 0.6) + 128;
 
-					// tacking loss 처리
+					// Traction loss handling
 
-					// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
+					// When driving at 60 km/h or more, generate fine vibration so that road sections with no vibration at all are handled
 					if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 						double speed = _CONVERT_SPEED_MILE_KM(m_TelemetryData.sSpeed);
 						if (speed > 60) {
@@ -179,7 +179,7 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 
 					DoEvent(this, CPluginGame::PM_TELEMETRYDATA, (LPARAM)&m_TelemetryData, NULL);
 					//m_GameStatus >= 80 : Competition game
-					//m_GameStatus >= 90 : Time trial game, lap time은 항상 -1
+					//m_GameStatus >= 90 : Time trial game, lap time is always -1
 					if (m_GameStatus < 90) {
 						if (m_CurrentTime > 0 && m_PreviousTime == m_CurrentTime) {
 							if (_GetTimer(m_Timer) > gINI.m_GameData[gINI.m_PlayMode].DetectStanbyTime) {
@@ -201,7 +201,7 @@ void CPluginProjectCars2::OnReceive(int nErrorCode)
 						else {
 							_TimerReset(m_Timer);
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Express the car's vibration when releasing the accelerator at the starting line before the start
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.sRpm > 0)
 										m_Geometry.m_Pitch = 128 +

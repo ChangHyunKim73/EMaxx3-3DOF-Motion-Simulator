@@ -30,7 +30,7 @@ extern TCHAR						gWorkingDirectory[];
 #define _TimerReset(ReferenceTime)	ReferenceTime = GetTickCount()
 #define _GetTimer(ReferenceTime)	(unsigned long)(GetTickCount() - (unsigned long)ReferenceTime)
 /*
-// 사용방법
+// Usage
 case 0:
 	_TimerReset(ReferenceTime);
 	break;

@@ -4,14 +4,14 @@
 #include "PageTuningGraph.h"
 
 
-// CPanelTuning 대화 상자입니다.
+// CPanelTuning dialog
 
 class CPanelTuning : public CMSPanel
 {
 	DECLARE_DYNAMIC(CPanelTuning)
 
 public:
-	CPanelTuning(CWnd* pParent = NULL);   // 표준 생성자입니다.
+	CPanelTuning(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CPanelTuning();
 
 	void ListupParameter();
@@ -23,13 +23,13 @@ public:
 	CPageTuningMotion	m_PageTuningMotion;
 	CPageTuningGraph	m_PageTuningGraph;
 
-// 대화 상자 데이터입니다.
+// Dialog Data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDC_PANEL_TUNING };
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
 	DECLARE_MESSAGE_MAP()
 public:

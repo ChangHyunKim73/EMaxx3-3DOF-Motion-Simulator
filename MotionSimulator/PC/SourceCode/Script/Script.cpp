@@ -132,12 +132,12 @@ unsigned CCScript::ThreadFunction(void)
 	//	Extension Device,
 
 	//  ** Sequence Control **
-	//  퍼지가 OFF된 후 퍼지노즐에에 뭍은 용액이 충분히 떨어질 수 있도록 10초의 시간을 더 준다
-	//  별도로 추가된 탱크에서 밸브로 용액이 공급될 때 I/O를 제어한다.
+	//  After the purge is turned OFF, allow an additional 10 seconds so the solution on the purge nozzle can drip off completely
+	//  Controls the I/O when solution is supplied to the valve from the separately added tank.
 	//
 	//  ** Situation Event **
-	//  시작 후 Dispenser에 작업을 넘기기 전까지 제품을 핸들링하는 이벤트 (예:  BeltConveyor, Shuttle Conveyor , Fliiper, Vacuum unit)
-	//  제품을 받는 Interface, 디스펜싱 후 제품을 넘기는 Interface (SMEMA interface ,  상위장비와 interface)
+	//  Events that handle the product after start until the job is handed over to the Dispenser (e.g. BeltConveyor, Shuttle Conveyor, Flipper, Vacuum unit)
+	//  Interface that receives the product, and interface that hands the product over after dispensing (SMEMA interface, interface with upstream equipment)
 	//
 	//------------------------------------------------
 	//   SMEMA Interface in Lua
@@ -161,7 +161,7 @@ unsigned CCScript::ThreadFunction(void)
 	//		end
 	//		SMEMA_SetMachineReady(0)
 	//		if Proc_IsTimeOver(10) == 0 then
-	//			-- 제품진입성공
+	//			-- product entry successful
 	//		end
 	//	until Proc_GetRunMode() == 1
 	//	
@@ -173,8 +173,8 @@ unsigned CCScript::ThreadFunction(void)
 	}
 	
 	if(m_strScriptFileName != ""){
-		// 매번 파일을 읽어 처리
-		// 매번 파일을 읽기위해 새로 Lua가 생성되므로 Lua에서 선언된 변수는 한번만 사용할 수 있으므로 시퀜스의 Step으로 사용할 수 없다.
+		// Read the file and process it every time
+		// Lua is newly created each time to read the file, so variables declared in Lua can be used only once and cannot be used as a sequence Step.
 		do{
 			m_L = luaL_newstate();
 			if (m_L) {
@@ -188,7 +188,7 @@ unsigned CCScript::ThreadFunction(void)
 					return FALSE;
 				}
 				/*
-				//Lua에서 사용자가 정의한 EVENT_ReceiveDevice 함수가 있으면 실행
+				//Run the user-defined EVENT_ReceiveDevice function if it exists in Lua
 				lua_getglobal(m_L, "EVENT_ReceiveDevice");
 				if (!lua_isfunction(m_L, -1)) {
 					lua_close(m_L);
@@ -215,7 +215,7 @@ unsigned CCScript::ThreadFunction(void)
 		}while(IsStopped() == FALSE && m_bExitScript == false && m_RunIntervalTime > 0);
 		return TRUE;
 
-		// 한번읽어 계속처리함. 내부 변수를 사용가능
+		// Read once and keep processing. Internal variables can be used
 		/*
 		m_L = luaL_newstate();
 		if (m_L) {
@@ -290,12 +290,12 @@ int  CCScript::func_IsScriptEnd(lua_State *L)
 //			Input Status (integer) , 0: OFF, 1:ON
 int CCScript::func_IO_GetInputStatus(lua_State *L)
 {
-	// 순간적인 노이즈를 제거하기 위한 필터를 자체적으로 제공한다.
+	// Provides its own filter to remove momentary noise.
 	if(lua_gettop(L) > 0){
 		int input_no = lua_tointeger(L, 1);
 		int OnCount = 0,OffCount = 0;
 		int count = 0;
-		while(count++ < 10){	//10msec동안 센서신호 상태를 모니터링한다.
+		while(count++ < 10){	//Monitors the sensor signal state for 10 msec.
 			Sleep(1);
 		}
 		lua_pushinteger(L, OnCount > OffCount ? 1 : 0);

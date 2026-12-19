@@ -68,12 +68,12 @@ struct _IXYZT{
 #define _PI	3.14159265358979
 #define DEC2RAD(A)	(A * _PI / 180.0)
 #define RAD2DEC(A)	(A * 180.0 / _PI)
-//#define _SIMULATOR_SPEC_ROLL	30.0	//30도
-//#define _SIMULATOR_SPEC_PITCH	18.0	//18도
+//#define _SIMULATOR_SPEC_ROLL	30.0	//30 deg
+//#define _SIMULATOR_SPEC_PITCH	18.0	//18 deg
 //#define _SIMULATOR_SPEC_HEAVE	120		//120mm
 #define _SIMULATOR_SPEC_DOF_RESOLUTION	128	// +/- 128STEP
 
-//각도(Radian)을 실제 스크롤바(0~128)의 입력에 맞도록 변환
+//Convert the angle (radians) to fit the actual scroll bar (0~128) input
 #define _CONVERT_RAD_ROLL (180 / _PI * _SIMULATOR_SPEC_DOF_RESOLUTION / _SIMULATOR_SPEC_ROLL)
 #define _CONVERT_RAD_PITCH (180 / _PI * _SIMULATOR_SPEC_DOF_RESOLUTION / _SIMULATOR_SPEC_PITCH)
 #define _CONVERT_SPEED_MILE_KM(MILE)	(MILE * 3.6)

@@ -96,14 +96,14 @@ unsigned CHMDInterface::ThreadFunction()
 		} while (((end.QuadPart - start.QuadPart) * 1000000L / freq.QuadPart) < 100L);//scan interval : 100usec
 	}
 	
-	// 처리중인 명령이 완료될 때 까지 기다림
+	// Wait until the command being processed completes
 	while (m_bIsProcessing) {
 		Process();
 		Parser();
 		Sleep(1);
 	}
 
-	// Bulk모드일 수 있으니 
+	// It may be in bulk mode, so 
 	StopBulkMode();
 
 	while (m_bResponseOK == false) {

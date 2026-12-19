@@ -70,11 +70,11 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						double CollisionPitch = m_MotionFilter.Do_CollisionFilter(1, m_TelemetryData.mLocalAcceleration[2] * 0.4);
 						m_Geometry.m_Pitch = sus_pitch + MainPitch + CollisionPitch + 128;
 
-						// 경사 또는 비탈길의 느낌처리
+						// Handle the feel of slopes and hills
 						m_Geometry.m_Roll += (m_TelemetryData.mOrientation[2] * _CONVERT_RAD_ROLL);
 						m_Geometry.m_Pitch -= (m_TelemetryData.mOrientation[0] * _CONVERT_RAD_PITCH);
 
-						// 충돌상황이 아닐 때 급브레이크를 밟으면 최대의 피치로 처리되어 잔진동처리가 묻히는 문제를 보완
+						// Fix the problem where hard braking outside a collision gives maximum pitch and buries the small vibration handling
 						if (fabs(CollisionPitch) < 64) {
 							if (m_Geometry.m_Pitch > 255) m_Geometry.m_Pitch = 255 - (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
 							else if (m_Geometry.m_Pitch < 0) m_Geometry.m_Pitch = 0 + (m_MotionFilter.GetHighPassFilterActualLimit(1) * 2) + sus_pitch;
@@ -83,7 +83,7 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 							m_MotionFilter.Do_HighPassFilter(2, (((m_TelemetryData.mSuspensionTravel[0] + m_TelemetryData.mSuspensionTravel[2] + m_TelemetryData.mSuspensionTravel[1] + m_TelemetryData.mSuspensionTravel[3]) / 4.0) * 10000) * -1) +
 							m_TelemetryData.mLocalAcceleration[1] * 0.1 + m_MotionFilter.Do_CollisionFilter(2, m_TelemetryData.mLocalAcceleration[1] * 0.6) + 128;
 
-						// tacking loss 처리
+						// Traction loss handling
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData.mTyreSlipSpeed[0] + m_TelemetryData.mTyreSlipSpeed[1] + m_TelemetryData.mTyreSlipSpeed[2] + m_TelemetryData.mTyreSlipSpeed[3]) / 4.0, m_Geometry.m_Roll) + 128;
 
@@ -101,7 +101,7 @@ unsigned int CPluginProjectCars_SharedMemory::ThreadFunction()
 						}
 						else {
 							m_PreviousTime = m_CurrentTime;
-							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//출발전 정지선에서 악셀발을 때 차의 진동을 표현
+							if (m_CurrentTime <= 0 && gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle != 0) {//Express the car's vibration when releasing the accelerator at the starting line before the start
 								if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInIdle > 0) {
 									if (m_TelemetryData.mRpm > 0)
 										m_Geometry.m_Pitch = 128 +

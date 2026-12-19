@@ -170,7 +170,7 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 
 						m_Geometry.m_Surge = CollisionPitch + m_MotionFilter.Do_LowPassFilter(_DOF_SURGE, (m_TelemetryData->accG[2] * -40));
 						
-						// 경사 또는 비탈길의 느낌처리   - (m_TelemetryData->pitch * 300)
+						// Handle the feel of slopes or hills   - (m_TelemetryData->pitch * 300)
 						m_Geometry.m_Roll = -(m_TelemetryData->roll * _CONVERT_RAD_ROLL);//_CONVERT_RAD_ROLL_HALF  2020/03/13
 						m_Geometry.m_Pitch = -(m_TelemetryData->pitch * _CONVERT_RAD_PITCH);
 						m_Geometry.m_Pitch += m_Geometry.m_SuspensionPitch;
@@ -187,11 +187,11 @@ unsigned int CPluginAssettoCorsa::ThreadFunction()
 							m_TelemetryData->accG[1] * 50 + m_MotionFilter.Do_CollisionFilter(_DOF_HEAVE, m_TelemetryData->accG[1] * 20);
 
 
-						// tacking loss 처리
+						// Tracking loss handling
 						m_Geometry.m_TractionLoss = m_MotionFilter.Do_TractionLossFilterTireSlipSpeed(
 							(double)(m_TelemetryData->wheelSlip[0] + m_TelemetryData->wheelSlip[1] + m_TelemetryData->wheelSlip[2] + m_TelemetryData->wheelSlip[3]) / 4.0, (int)(m_TelemetryData->accG[0] * 80));
 
-						// 속도가 60km이상 주행 중일 때 미세한 진동을 발생시켜 도로에 따라 전혀 진동이 발생되지 않는 구간을 처리한다.
+						// When driving at 60 km/h or more, generate fine vibration to handle road sections that would otherwise have no vibration at all.
 						if (gINI.m_GameData[gINI.m_PlayMode].VibrationRateInRacing > 0) {
 							double speed = m_TelemetryData->speedKmh;
 							if (speed > 60) {

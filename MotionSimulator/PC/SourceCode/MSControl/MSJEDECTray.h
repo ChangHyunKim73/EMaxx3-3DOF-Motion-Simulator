@@ -20,14 +20,14 @@ public:
 
 // Attributes
 public:
-	int		m_optTrayCorner;//Device의 꼭지점 R
-	double	m_optTrayUnitSpace;// Unit와 Unit간이 여유공간
-	double	m_optTrayMargin;//Tray와 Unit간의 여백
-	int		m_optTrayOrietationSize;//Corner의 Orientation표시의 크기
+	int		m_optTrayCorner;//Corner radius of the device
+	double	m_optTrayUnitSpace;// Clearance between units
+	double	m_optTrayMargin;//Margin between tray and unit
+	int		m_optTrayOrietationSize;//Size of the corner orientation mark
 
 	bool	m_bRedraw;
 
-	//2005/09/07 추가
+	//Added 2005/09/07
 	int		m_SelectUnitX;
 	int		m_SelectUnitY;
 
